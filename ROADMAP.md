@@ -2,6 +2,10 @@
 
 Plan for the WP12 Site Photo Report, from pilot test to use by all CST, WPC and SOR site staff. Dates are targets and may move; changes are noted in the [change log](CHANGELOG.md).
 
+## v1.2.8 maintenance update
+
+This release adds save-before-share PDF handling, shorter team/month/type folders where supported, persistent retry controls, offline PDF dependencies, accurate page counts, a remembered summary-table choice, Copy reference and documentation help links. The public documentation homepage and the app keep separate addresses; installed shortcuts and existing QR/loading links keep opening the app. Phone-specific folder and sharing behavior still needs checking on Android Chrome and iPhone Safari before rollout.
+
 ## Pilot and rollout, Oct – Dec 2026
 
 | Phase | Dates | What happens | Moves on when |

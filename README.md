@@ -4,9 +4,11 @@ A web app for recording site work with photos on **Projek Lebuhraya Pan Borneo S
 
 Take or add the day's photos, tag each one with the activity (BQ item), chainage, structure and RFI number, then produce a captioned PDF report and photo set to share on WhatsApp and keep on record. It works on iPhone, Android and laptop, in the browser, with nothing to install from an app store.
 
-**Open the app:** [cstwp12-admin.github.io/wp12-sdr](https://cstwp12-admin.github.io/wp12-sdr/) (also under **About** at the top right of this page). **New to the app?** Read the [user guide](GUIDE.md).
+**Project homepage:** [WP12 SDR documentation](https://cstwp12-admin.github.io/wp12-sdr/docs/index.html).
 
-**News:** [From site photos to an RFI photo record: a worked example](posts/2026-10-22-rfi-photo-records.md) · [Effective daily reporting with the app (v1.2.5)](posts/2026-10-13-effective-daily-reporting.md) · [The pilot starts on 13 October](posts/2026-10-12-pilot-starts.md)
+**Open the app:** [cstwp12-admin.github.io/wp12-sdr](https://cstwp12-admin.github.io/wp12-sdr/) **New to the app?** Read the [user guide](GUIDE.md).
+
+**News:** [Effective daily reporting with the app (v1.2.5)](posts/2026-10-13-effective-daily-reporting.md) · [The pilot starts on 13 October](posts/2026-10-12-pilot-starts.md)
 
 <p>
   <img src="screenshot-app.png" alt="The app on a phone: report details, photo list with GPS chainage and activity" width="280">
@@ -66,6 +68,7 @@ It replaces forwarding loose photos to WhatsApp groups. Those photos are hard to
 | **Period report (experimental)** | Report type *Period* keeps collecting photos over several days, then makes one report for the week or month: a progress table (latest status and progress for each activity and place), then the photos day by day. |
 | **RFI inspection list (experimental, for WPC)** | The daily RFI summary list for the next day's inspections: paste the rows from Excel or add RFIs one by one (with the activity list, chainage, structure, PIC and time), then share it as an A4 PDF in the same layout as the Excel list, as WhatsApp text or as a CSV. On the inspection day, RFI nos. typed on photo cards are suggested from the list, and the RFI photo record takes its description. |
 | **Register log** | Every report saved or shared is logged on the device, with Reports, RFIs and Photos views, filters and CSV export (opens in Excel). Logs from other users can be imported. |
+| **Save and share PDF** | Saves a PDF copy before sharing, with no Settings setup. A supported browser asks for a folder on first use, remembers it where permitted, and creates folders by team, report month and report type. Changed files keep a revision suffix. Other browsers, including iPhone Safari, request a download to the browser’s usual location; automatic custom folders are unavailable there. A folder ZIP is available under More save options. |
 | **Works offline** | Once opened, it works without signal on site. Drafts are kept if the phone closes the browser. The app asks the browser to keep its data, and reminds you to export the register if it has not been exported for 7 days. |
 | **Feedback** | Setup → **Send feedback on WhatsApp** opens a message with the app version and phone type filled in, ready to post in the RFI coordination group. |
 
@@ -86,7 +89,7 @@ It replaces forwarding loose photos to WhatsApp groups. Those photos are hard to
 1. **Take photo** at site, or **Add photos** from the gallery afterwards.
 2. For each photo, or for several selected together, choose the **activity** (one or more) and check the **chainage** and **side** (tap **+ Chainage to** for a stretch of work). Add the level or element (e.g. *Berm 3*, *Layer 2*, *P2*), structure, status, RFI no. and remarks where needed.
 3. Tap **Generate report**, check the list of photos still missing an activity or chainage, choose 2 or 4 photos per page and, if wanted, the alignment diagram, then:
-   - **Save PDF** or **Share PDF** (pick WhatsApp and the group);
+   - **Save PDF** or **Save & share PDF** (the app saves a copy first, then opens the sharing menu; pick WhatsApp and the group);
    - **Share photos**: the captioned photos;
    - **Copy text**: the WhatsApp summary;
    - **Make RFI photo records**: one per RFI, to attach to the RFI form (shown at the top when any photo has an RFI no.);
@@ -138,7 +141,7 @@ Step-by-step instructions with screenshots are in [GUIDE.md](GUIDE.md); in the a
 
 | File | What it is |
 |---|---|
-| `index.html` | The app, built from `src/` by `tools/build.py` (not edited by hand) |
+| `index.html` | The published app, rebuilt from the separately maintained source package (not edited by hand) |
 | `setup.json` | Project setup: logos, zones, activities, structures, centreline |
 | `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` | Let the app install on a phone and work offline |
 | `heic2any.min.js` | Converts HEIC / HEIF photos (loaded only when one is added) |
@@ -149,14 +152,12 @@ Step-by-step instructions with screenshots are in [GUIDE.md](GUIDE.md); in the a
 | `ROADMAP.md` | Pilot and rollout plan, future features |
 | `TEAM_REGISTER.md`, `Code.gs` | Optional: guide and script for a team register in Google Sheets |
 | `screenshot-*.png` | Pictures used on this page |
-| `src/` | The app's source: code in `src/js/`, page template `src/app.html`, project data in `src/config/` |
-| `tools/` | `build.py` builds the app from `src/`; `make_setup.py` refreshes `setup.json` |
-| `tests/` | Automatic checks of the app (`test_app.py`) with sample photos |
-| `CLAUDE.md`, `DEVELOPING.md` | How changes are made, checked and published |
+
+The upload/app folder contains the published files above. The maintainer source package contains `src/`, `tools/`, `tests/`, `CLAUDE.md` and `DEVELOPING.md`; these are not required to run the deployed app. Keep the source package with each release so the app can be rebuilt.
 
 ## Ringkasan (BM)
 
-Aplikasi web untuk merekod kerja tapak, pemeriksaan, pemerhatian dan lawatan tapak WP12 menggunakan foto. Setiap foto ditanda dengan aktiviti (item BQ), rantaian (chainage), struktur dan no. RFI. Aplikasi kemudian menghasilkan laporan PDF (4 foto setiap muka surat), foto berkapsyen, rekod foto RFI dan log daftar. Ia boleh digunakan oleh CST, WPC dan SOR pada iPhone, Android dan komputer riba. Semua data disimpan dalam peranti pengguna sendiri.
+Aplikasi web untuk merekod kerja tapak, pemeriksaan, pemerhatian dan lawatan tapak WP12 menggunakan foto. Setiap foto ditanda dengan aktiviti (item BQ), rantaian (chainage), struktur dan no. RFI. Aplikasi kemudian menghasilkan laporan PDF (2 atau 4 foto setiap muka surat; lalai 2), foto berkapsyen, rekod foto RFI dan log daftar. Ia boleh digunakan oleh CST, WPC dan SOR pada iPhone, Android dan komputer riba. Semua data disimpan dalam peranti pengguna sendiri.
 
 ---
 

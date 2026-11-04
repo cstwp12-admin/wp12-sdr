@@ -1,6 +1,6 @@
 # WP12 Site Photo Report – User Guide
 
-For app version 1.2.7. **Open the app:** [cstwp12-admin.github.io/wp12-sdr](https://cstwp12-admin.github.io/wp12-sdr/). The link is also under **About** on the [repository page](README.md), pinned in the WP12 RFI coordination WhatsApp group, and as a QR code in Setup → **Share this app**.
+For app version 1.2.8. **Project homepage:** [WP12 SDR documentation](https://cstwp12-admin.github.io/wp12-sdr/docs/index.html). **Open the app:** [cstwp12-admin.github.io/wp12-sdr](https://cstwp12-admin.github.io/wp12-sdr/). The **About** link on the [repository page](README.md) opens the project documentation. The app address is pinned in the WP12 RFI coordination WhatsApp group and appears as a QR code in Setup → **Share this app**.
 
 Photos and logos in the screenshots are blurred.
 
@@ -14,7 +14,7 @@ A daily photo report takes three steps: add the photos, tag each one, then gener
 
 1. **Add photos.** Tap **Take photo** on site, or **Add photos** to pick them from the gallery afterwards.
 2. **Tag each photo.** Choose the **activity**, check the **chainage** and **side**, then add the element or level (e.g. *Berm 3*), status and RFI no. where they apply. Every photo needs at least an activity and a chainage (or a place, for photos away from the road).
-3. **Generate and share.** Tap **Generate report**, fix anything in *Check before you share*, then **Save PDF** or **Share PDF** to the WhatsApp group. Inspection photos also get an **RFI photo record**.
+3. **Generate and share.** Tap **Generate report**, fix anything in *Check before you share*, then **Save PDF** or **Save & share PDF** to the WhatsApp group. Inspection photos also get an **RFI photo record**.
 
 The app keeps your draft if the phone closes the browser. Start the next report with **New report** (the red button beside *Sort by chainage*; tap it twice). It clears the photos, so share or save the report first; it sets the report type back to Daily and gives the next report no.
 
@@ -151,8 +151,8 @@ The phone remembers these choices.
 
 Each button makes its file the first time and reuses it after:
 
-- **Preview** (beside the PDF button): the pages in the app before sending them. **Share PDF** at the bottom of the preview sends the same file. (The preview downloads its PDF viewer the first time, so do it once with signal.)
-- **Save PDF** puts the file in Downloads or Files; **Share PDF** opens the share menu: pick WhatsApp, then the group. Once made, its size shows in the PDF row.
+- **Preview** (beside the PDF button): the pages in the app before sending them. **Save & share PDF** at the bottom of the preview sends the same file. (The preview downloads its PDF viewer the first time, so do it once with signal.)
+- **Save PDF** saves a copy; **Save & share PDF** saves first, then opens the share menu: pick WhatsApp, then the group. Supported browsers use your selected folder; other browsers request a download to Downloads or Files. Once made, its size shows in the PDF row.
 - **Captioned photos**: each photo with its caption, renamed in order. **Preview** shows them first. *Caption*: **On the photo** (as before) or **Below the photo** (the photo whole, the caption as a table under it). *Show*: tap the parts to leave out or add, e.g. the **photo no.** (off by default), the **team**, **your name**, the BQ / QC ref. or the location strip. The same choices apply to Quick post.
 - **Copy text**: a short list of activities and chainages to paste with the PDF.
 - **Save Word** (experimental): the same report as an editable Word file (.docx), set out like the PDF, saved to the phone (Downloads, or Files on iPhone). Open it in Word or WPS, edit, then send it from there. **Share Word** opens the share menu instead. If nothing appears, tap **Save again** in the bar at the bottom.
@@ -201,6 +201,29 @@ For a weekly or monthly report, set **Report type** to *Period* in Report detail
 Photos with no camera date show a **Date taken** box in orange (section 2); *Check before you share* lists photos whose date is not confirmed or outside the period. The photos stay on this phone until you start a New report, so keep the app on the Home Screen and **Save ZIP** at least once a week.
 
 Saving or sharing a report also logs it in the **Register** (section 7).
+
+The app remembers your **Include summary table on page 1** choice on this device, as it does the photo layout. **Copy reference** beside the report reference copies the reference for WhatsApp or file searches; if copying is unavailable, the reference is selected for manual copying.
+
+<p><img src="guide/pdf-report-options.png" alt="Report output: Copy reference with manual selection fallback, page-layout counts and remembered summary-table choice" width="300"></p>
+
+### Saving a PDF copy before sharing
+
+**Save & share PDF** prepares one PDF, saves a copy, then opens the phone’s sharing menu. This applies to daily and period reports, RFI photo records, RFI lists and board PDFs, including the PDF preview. No Settings setup is needed.
+
+On a browser that supports folder access, the first use asks you to choose a parent folder. Allow access there; the app remembers that folder where the browser permits it. It creates a structure such as:
+
+```text
+Documents/WP12 SDR/CST/2026-11/Reports/
+  WP12-CST-WPN-20261104-1_SDR.pdf
+```
+
+The month comes from the report date (inspection date for RFI lists). The full date stays in the filename. There are no separate year or day folders. Existing archived files are left where they are. Period reports and RFI photo records have their own folders. An identical file is reused; changed content gets a suffix such as `_rev2.pdf` so an earlier copy is kept.
+
+On browsers without folder access, including iPhone Safari, the app requests a PDF download to the browser’s usual location. **Download requested** does not confirm that the phone finished saving it: check Downloads or Files. A web app cannot silently create custom folders on every phone. Under **More save options**, **Download folder ZIP** packages the PDF in the suggested structure; extract it where you keep your reports.
+
+The save/share screen stays open with the filename and save result. If a slow build used up the phone’s tap permission, tap **Share PDF** there. Cancelling sharing does not remove a saved copy or cancel a requested download; retrying sharing does not save another copy. If folder selection is cancelled or saving fails, sharing waits until you **Retry save**, **Choose another folder**, or **Download PDF copy**. A browser may ask for folder access again after restarting or revoking permission.
+
+<p><img src="guide/pdf-save-folder.png" alt="Save and share PDF: selected folder path, confirmed save result and persistent Share PDF action" width="300"> <img src="guide/pdf-save-download.png" alt="Download fallback: a download request is shown separately from the sharing result" width="300"></p>
 
 ## 5. Drawings and references: step by step (experimental)
 
@@ -304,7 +327,7 @@ The **RFI inspection list** button is on the main screen, under Report details, 
 3. **Check the list.** Use **Edit**, **↑ / ↓** and **×** on each row. **Sort: by time** or **by RFI no. (trade)**.
 4. **Layout and options** (in step 2, folded under the share buttons): choose the **PDF layout**: **Table (Excel layout)**, as WPC's Excel list, or **Schedule**: the RFIs in time order, grouped *Morning* and *Afternoon*, with the time in large type and a location strip for each RFI. Tick **Line diagram above the table** to show each RFI's location along the alignment, marked with its list no. and time of inspection (e.g. *01 · 9.30 AM*), and tick the **structure lines** to show (bridges, culverts, RS walls). RFIs elsewhere, such as the site laboratory, are listed under the diagram. Each RFI can also have **Remarks** (in the Add / Edit form), printed in their own column.
 5. **Share the list** (step 2):
-   - **Save PDF** or **Share PDF** (A4 landscape, in the layout chosen above), with **Preview** beside them. Save puts the file in Downloads or Files; Share opens the phone's share menu (pick WhatsApp);
+   - **Save PDF** or **Save & share PDF** (A4 landscape, in the layout chosen above), with **Preview** beside them. Both save a copy using the selected folder where supported, or request a download otherwise. Save & share then opens the phone's share menu (pick WhatsApp);
    - **Save Word** (or **Share Word**): the same list as an editable Word file;
    - **Copy text**: a short list to paste in the WhatsApp group;
    - **Save CSV (Excel)**.
@@ -404,7 +427,7 @@ Experimental features are working, but still being tried during the pilot. Tell 
 
 ## 11. Updates, feedback and common problems
 
-**Updates** arrive by themselves: open the app with signal and it loads the newest version. After an update, a short notice on the main screen says what changed; tap **See what changed** for the full list, then **OK**. The version number is at the bottom of **Setup**, and Setup → **What changed** opens the list of changes ([CHANGELOG.md](CHANGELOG.md)) at any time.
+**Updates** arrive by themselves: open the app with signal and it loads the newest version. After an update, a short notice on the main screen says what changed; tap **See what changed** for the full list, then **OK**. The version number is at the bottom of **Setup**, and Setup → **What changed** opens the documentation change history ([What changed](https://cstwp12-admin.github.io/wp12-sdr/docs/changelog.html)) at any time.
 
 **Share the app:** Setup → **Share this app** shows a QR code: a colleague scans it with the phone camera to open the app, then adds it to the Home Screen. **Share link** sends the address in WhatsApp.
 

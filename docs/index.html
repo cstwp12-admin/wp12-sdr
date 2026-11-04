@@ -94,7 +94,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 @media print{.top,nav.side,aside.toc,.pn,footer .no-print{display:none}.layout{display:block}body{background:#fff}}
 </style></head><body>
 <header class="top"><button class="btn menu" id="menu" type="button" aria-label="Menu">☰</button>
-<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.2.7</span><span class="sp"></span>
+<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.2.8</span><span class="sp"></span>
 <input type="search" id="q" style="flex:0 1 auto" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off"><div id="res"></div>
 <button class="btn" id="theme" type="button" aria-label="Light or dark">◐</button><a class="btn acc hide-s" href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></header>
 <div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p on" href="index.html">Home</a><ol><li><a href="#what-it-is-for">What it is for</a></li><li><a href="#what-it-does">What it does</a></li><li><a href="#getting-started">Getting started</a></li><li><a href="#daily-use">Daily use</a></li><li><a href="#records-and-data">Records and data</a></li><li><a href="#accuracy-notes">Accuracy notes</a></li><li><a href="#updating-the-setup">Updating the setup</a></li><li><a href="#using-it-on-other-work-packages">Using it on other work packages</a></li><li><a href="#user-guide-version-history-and-roadmap">User guide, version history and roadmap</a></li><li><a href="#files">Files</a></li><li><a href="#ringkasan-bm">Ringkasan (BM)</a></li></ol><a class="p" href="user-guide.html">User guide</a><a class="p" href="roadmap.html">Roadmap</a><a class="p" href="changelog.html">What changed</a><a class="p" href="licences.html">Licences</a></nav>
@@ -108,8 +108,9 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <div class="card"><div class="n">03</div><b>RFI list</b><span>Next-day list, request tickets and Today's RFIs for the inspectors.</span></div>
 <div class="card"><div class="n">04</div><b>Scan a page</b><span>Straighten a photographed letter or drawing into a flat page.</span></div></div><p>A web app for recording site work with photos on <strong>Projek Lebuhraya Pan Borneo Sabah Fasa 1B, Work Package 12 (Sarang – Temuno, CH 62+700 to 77+508)</strong>.</p>
 <p>Take or add the day's photos, tag each one with the activity (BQ item), chainage, structure and RFI number, then produce a captioned PDF report and photo set to share on WhatsApp and keep on record. It works on iPhone, Android and laptop, in the browser, with nothing to install from an app store.</p>
-<p><strong>Open the app:</strong> <a href="https://cstwp12-admin.github.io/wp12-sdr/">cstwp12-admin.github.io/wp12-sdr</a> (also under <strong>About</strong> at the top right of this page). <strong>New to the app?</strong> Read the <a href="user-guide.html">user guide</a>.</p>
-<p><strong>News:</strong> <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-10-22-rfi-photo-records.md">From site photos to an RFI photo record: a worked example</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-10-13-effective-daily-reporting.md">Effective daily reporting with the app (v1.2.5)</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-10-12-pilot-starts.md">The pilot starts on 13 October</a></p>
+<p><strong>Project homepage:</strong> <a href="https://cstwp12-admin.github.io/wp12-sdr/docs/index.html">WP12 SDR documentation</a>.</p>
+<p><strong>Open the app:</strong> <a href="https://cstwp12-admin.github.io/wp12-sdr/">cstwp12-admin.github.io/wp12-sdr</a> <strong>New to the app?</strong> Read the <a href="user-guide.html">user guide</a>.</p>
+<p><strong>News:</strong> <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-10-13-effective-daily-reporting.md">Effective daily reporting with the app (v1.2.5)</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-10-12-pilot-starts.md">The pilot starts on 13 October</a></p>
 <p>
   <img loading="lazy" src="../screenshot-app.png" alt="The app on a phone: report details, photo list with GPS chainage and activity" width="280">
   &nbsp;
@@ -276,6 +277,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <td>Every report saved or shared is logged on the device, with Reports, RFIs and Photos views, filters and CSV export (opens in Excel). Logs from other users can be imported.</td>
 </tr>
 <tr>
+<td><strong>Save and share PDF</strong></td>
+<td>Saves a PDF copy before sharing, with no Settings setup. A supported browser asks for a folder on first use, remembers it where permitted, and creates folders by team, report month and report type. Changed files keep a revision suffix. Other browsers, including iPhone Safari, request a download to the browser’s usual location; automatic custom folders are unavailable there. A folder ZIP is available under More save options.</td>
+</tr>
+<tr>
 <td><strong>Works offline</strong></td>
 <td>Once opened, it works without signal on site. Drafts are kept if the phone closes the browser. The app asks the browser to keep its data, and reminds you to export the register if it has not been exported for 7 days.</td>
 </tr>
@@ -302,7 +307,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <li><strong>Take photo</strong> at site, or <strong>Add photos</strong> from the gallery afterwards.</li>
 <li>For each photo, or for several selected together, choose the <strong>activity</strong> (one or more) and check the <strong>chainage</strong> and <strong>side</strong> (tap <strong>+ Chainage to</strong> for a stretch of work). Add the level or element (e.g. <em>Berm 3</em>, <em>Layer 2</em>, <em>P2</em>), structure, status, RFI no. and remarks where needed.</li>
 <li>Tap <strong>Generate report</strong>, check the list of photos still missing an activity or chainage, choose 2 or 4 photos per page and, if wanted, the alignment diagram, then:
-   - <strong>Save PDF</strong> or <strong>Share PDF</strong> (pick WhatsApp and the group);
+   - <strong>Save PDF</strong> or <strong>Save &amp; share PDF</strong> (the app saves a copy first, then opens the sharing menu; pick WhatsApp and the group);
    - <strong>Share photos</strong>: the captioned photos;
    - <strong>Copy text</strong>: the WhatsApp summary;
    - <strong>Make RFI photo records</strong>: one per RFI, to attach to the RFI form (shown at the top when any photo has an RFI no.);
@@ -355,7 +360,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <tbody>
 <tr>
 <td><code>index.html</code></td>
-<td>The app, built from <code>src/</code> by <code>tools/build.py</code> (not edited by hand)</td>
+<td>The published app, rebuilt from the separately maintained source package (not edited by hand)</td>
 </tr>
 <tr>
 <td><code>setup.json</code></td>
@@ -397,26 +402,11 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <td><code>screenshot-*.png</code></td>
 <td>Pictures used on this page</td>
 </tr>
-<tr>
-<td><code>src/</code></td>
-<td>The app's source: code in <code>src/js/</code>, page template <code>src/app.html</code>, project data in <code>src/config/</code></td>
-</tr>
-<tr>
-<td><code>tools/</code></td>
-<td><code>build.py</code> builds the app from <code>src/</code>; <code>make_setup.py</code> refreshes <code>setup.json</code></td>
-</tr>
-<tr>
-<td><code>tests/</code></td>
-<td>Automatic checks of the app (<code>test_app.py</code>) with sample photos</td>
-</tr>
-<tr>
-<td><code>CLAUDE.md</code>, <code>DEVELOPING.md</code></td>
-<td>How changes are made, checked and published</td>
-</tr>
 </tbody>
 </table></div>
+<p>The upload/app folder contains the published files above. The maintainer source package contains <code>src/</code>, <code>tools/</code>, <code>tests/</code>, <code>CLAUDE.md</code> and <code>DEVELOPING.md</code>; these are not required to run the deployed app. Keep the source package with each release so the app can be rebuilt.</p>
 <h2 id="ringkasan-bm">Ringkasan (BM)</h2>
-<p>Aplikasi web untuk merekod kerja tapak, pemeriksaan, pemerhatian dan lawatan tapak WP12 menggunakan foto. Setiap foto ditanda dengan aktiviti (item BQ), rantaian (chainage), struktur dan no. RFI. Aplikasi kemudian menghasilkan laporan PDF (4 foto setiap muka surat), foto berkapsyen, rekod foto RFI dan log daftar. Ia boleh digunakan oleh CST, WPC dan SOR pada iPhone, Android dan komputer riba. Semua data disimpan dalam peranti pengguna sendiri.</p>
+<p>Aplikasi web untuk merekod kerja tapak, pemeriksaan, pemerhatian dan lawatan tapak WP12 menggunakan foto. Setiap foto ditanda dengan aktiviti (item BQ), rantaian (chainage), struktur dan no. RFI. Aplikasi kemudian menghasilkan laporan PDF (2 atau 4 foto setiap muka surat; lalai 2), foto berkapsyen, rekod foto RFI dan log daftar. Ia boleh digunakan oleh CST, WPC dan SOR pada iPhone, Android dan komputer riba. Semua data disimpan dalam peranti pengguna sendiri.</p>
 <hr />
 <p>Developed for the WP12 Consultant Supervision Team. Maintained by WPN.</p>
 <div class="pn"><span></span><a href="user-guide.html"><small>Next</small><b>User guide</b></a></div>

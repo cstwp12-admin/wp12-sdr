@@ -380,7 +380,7 @@ a.btn.acc{color:var(--accent-ink)}
       <ol class="steps">
         <li><span>Add the day's photos. Photos with GPS get their chainage worked out from the WP12 centreline.</span></li>
         <li><span>Tag each photo, or select several and tag them together: activity (with BQ item), structure, chainage, side, RFI no.</span></li>
-        <li><span>Generate the PDF report (4 photos per page) and captioned photos, then share them to the WhatsApp group.</span></li>
+        <li><span>Generate the PDF report (2 or 4 photos per page; 2 by default) and captioned photos, then share them to the WhatsApp group.</span></li>
         <li><span><b>For an RFI inspection:</b> type the RFI no. on the photos. The app then makes an <b>RFI photo record</b>, one PDF for each RFI, to attach to the JKR RFI form.</span></li>
       </ol>
       <div><button class="btn" id="btn-sample" type="button">Try it with 4 sample photos</button></div>
@@ -468,7 +468,7 @@ a.btn.acc{color:var(--accent-ink)}
     <div class="sheet-h"><h3 id="out-title">Report output</h3><button class="btn" data-close type="button">Close</button></div>
     <div class="sheet-b">
       <div id="out-summary" class="small"></div>
-      <div class="refrow"><label class="lbl" for="out-ref">Report ref. no.</label><input type="text" id="out-ref" class="mono" autocomplete="off" autocapitalize="characters"></div>
+      <div class="refrow"><label class="lbl" for="out-ref">Report ref. no.</label><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="text" id="out-ref" class="mono" style="flex:1 1 220px;min-width:0" autocomplete="off" autocapitalize="characters"><button class="btn" type="button" id="out-copyref">Copy reference</button></div><span class="small muted" id="out-ref-status" role="status" aria-live="polite"></span></div>
       <div id="out-period" class="small" hidden><span class="tag">Experimental</span> <b>Period report:</b> a progress table for the period, then the photos day by day. The photos stay on this phone until you start a New report, so keep the app on your Home Screen and save the ZIP (Everything) at least once a week.</div>
       <div id="out-warn"></div>
       <div id="out-rfibar"></div>
@@ -715,7 +715,7 @@ a.btn.acc{color:var(--accent-ink)}
         <div class="panel" style="display:grid;gap:10px">
           <b>Share the list</b>
           <span class="small muted">The inspection list as an A4 PDF (landscape), to post in the WhatsApp group.</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rl-pdf" type="button">Save PDF</button><button class="btn acc" id="rl-pdfshare" type="button" hidden>Share PDF</button><button class="btn" id="rl-pv" type="button">Preview</button></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rl-pdf" type="button">Save PDF</button><button class="btn acc" id="rl-pdfshare" type="button" hidden>Save &amp; share PDF</button><button class="btn" id="rl-pv" type="button">Preview</button></div>
           <div id="rl-rev" class="small muted"></div>
           <div class="small muted" style="margin-top:2px">Other formats</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rl-word" type="button">Save Word</button><button class="btn" id="rl-wordshare" type="button" hidden>Share Word</button><button class="btn" id="rl-copy" type="button">Copy text</button><button class="btn" id="rl-csv" type="button">Save CSV (Excel)</button></div>
@@ -735,7 +735,7 @@ a.btn.acc{color:var(--accent-ink)}
           <div style="display:grid;gap:8px;margin-top:8px">
             <span class="small muted">The RFIs as clean pages in time order, up to 8 per page, with an alignment strip. The message carries a link that loads the list in the app (Today's RFIs).</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rl-bpv" type="button">Preview</button><button class="btn" id="rl-boardsave" type="button">Save images</button><button class="btn acc" id="rl-board" type="button">Share images</button></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rl-boardpdf" type="button">Save board PDF</button><button class="btn" id="rl-boardpdfshare" type="button" hidden>Share board PDF</button></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rl-boardpdf" type="button">Save board PDF</button><button class="btn" id="rl-boardpdfshare" type="button" hidden>Save &amp; share board PDF</button></div>
           </div>
         </details>
       </div>
@@ -866,6 +866,28 @@ a.btn.acc{color:var(--accent-ink)}
 <datalist id="place-list"></datalist>
 
 <div class="toast" id="toast" hidden><span id="toast-msg"></span><button id="toast-btn" type="button" hidden></button></div>
+
+
+<!-- PDF save and share: persistent actions, no Settings setup -->
+<div class="sheet" id="pdf-send" hidden role="dialog" aria-modal="true" aria-labelledby="pdf-send-title">
+  <div class="box">
+    <div class="sheet-h"><h3 id="pdf-send-title">Save &amp; share PDF</h3><button class="btn" id="pdf-send-close" data-close type="button">Close</button></div>
+    <div class="sheet-b" style="gap:14px">
+      <strong id="pdf-send-name" style="overflow-wrap:anywhere"></strong>
+      <p id="pdf-send-path" class="small muted" style="margin:0;overflow-wrap:anywhere"></p>
+      <div role="status" aria-live="polite"><p id="pdf-send-status" style="margin:0"></p><p id="pdf-send-share-status" style="margin:8px 0 0"></p></div>
+      <button class="btn acc" id="pdf-send-share" type="button" disabled>Share PDF</button>
+      <button class="btn" id="pdf-send-save" type="button" disabled>Retry save</button>
+      <p class="small muted" id="pdf-send-note" style="margin:0">Pick WhatsApp in the sharing menu.</p>
+      <details><summary>More save options</summary><div style="display:grid;gap:10px;margin-top:10px">
+        <button class="btn" id="pdf-send-folder" type="button">Choose another folder</button>
+        <button class="btn" id="pdf-send-download" type="button">Download PDF copy</button>
+        <button class="btn" id="pdf-send-zip" type="button">Download folder ZIP</button>
+        <p class="small muted" style="margin:0">Folder saving needs a supported browser and permission. Otherwise the PDF goes to your browser's download location. A folder ZIP keeps the suggested structure when extracted; it does not move the downloaded PDF.</p>
+      </div></details>
+    </div>
+  </div>
+</div>
 
 <script>/** @license
  *
@@ -1288,7 +1310,7 @@ const DEFAULT_CONFIG = {"version":7,"projectCode":"WP12","projectTitle":"PROJEK 
 <script>
 "use strict";
 /* ============ WP12 Site Photo Report ============ */
-const APP_VERSION = "1.2.7 (22 Oct 2026)";
+const APP_VERSION = "1.2.8 (04 Nov 2026)";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -2515,7 +2537,7 @@ let lastFocus = null;
 let zTop = 40;
 function openSheet(s) { lastFocus = document.activeElement; const el = $(s); el.style.zIndex = ++zTop; el.hidden = false; document.body.style.overflow = "hidden"; }
 const onSheetClose = {};   // e.g. the scanner stops the camera when its sheet closes
-function closeSheet(s) { $(s).hidden = true; if (onSheetClose[s]) try { onSheetClose[s](); } catch (e) {} if ($$(".sheet").every(x => x.hidden)) document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+function closeSheet(s) { if (s === "#pdf-send" && pdfSendBusy) return; $(s).hidden = true; if (onSheetClose[s]) try { onSheetClose[s](); } catch (e) {} if ($$(".sheet").every(x => x.hidden)) document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
 document.addEventListener("click", e => {
   if (e.target.matches("[data-close]")) closeSheet("#" + e.target.closest(".sheet").id);
   else if (e.target.classList.contains("sheet")) closeSheet("#" + e.target.id);
@@ -3698,6 +3720,8 @@ function renderOutSummary() {
   $("#out-layers").innerHTML = `<span class="small muted" style="width:100%">Structure lines under the diagram (optional):</span>` + DIAG_LAYERS.filter(key => CFG.structures.some(s => structLayer(s) === key)).map(key => `<label class="lychk"><input type="checkbox" data-ly="${key}"${settings.diagLayers && settings.diagLayers[key] ? " checked" : ""}> ${esc(L.en["ly" + key])}</label>`).join("");
 }
 function openOutput() {
+  $("#out-sumpage").checked = settings.pdfSummary !== false;
+  $("#out-ref-status").textContent = "";
   renderOutSummary(); $("#out-ref").value = reportRef();
   assignRef().then(r => { $("#out-ref").value = r; });
   const goBtns = list => list.slice(0, 20).map(([i, p]) => `<button type="button" class="gobtn" data-goto="${p.id}">${pad(i + 1)}</button>`).join("") + (list.length > 20 ? " …" : "");
@@ -3745,8 +3769,14 @@ $("#out-rfibar").addEventListener("click", e => {
   const first = $("#out-rfi details"); if (first) first.open = true;
   $("#out-rfi").scrollIntoView({ behavior: "smooth", block: "start" });
 });
-$("#out-ref").addEventListener("input", e => { const v = e.target.value.trim().toUpperCase().replace(/\s+/g, "-"); if (v) { report.refNo = v; report.refManual = true; saveDraft(); } });
+$("#out-ref").addEventListener("input", e => { $("#out-ref-status").textContent = ""; const v = e.target.value.trim().toUpperCase().replace(/\s+/g, "-"); if (v) { report.refNo = v; report.refManual = true; saveDraft(); } });
 $("#out-ref").addEventListener("change", async e => { if (!e.target.value.trim()) { report.refNo = ""; report.refManual = false; e.target.value = await assignRef(); } else e.target.value = report.refNo; });
+$("#out-copyref").addEventListener("click", async () => {
+  const input = $("#out-ref"), reference = input.value.trim();
+  if (!reference) { input.focus(); return; }
+  try { await navigator.clipboard.writeText(reference); $("#out-ref-status").textContent = "Reference copied."; }
+  catch (e) { input.focus(); input.select(); $("#out-ref-status").textContent = "Copy the selected reference."; }
+});
 $("#out-dwgfit").addEventListener("click", e => { const b = e.target.closest("[data-fit]"); if (!b) return; settings.dwgFit = b.dataset.fit; saveDraft(); renderOutSummary(); });
 $("#out-orig").addEventListener("change", e => { settings.zipOrig = e.target.checked; saveDraft(); });
 $("#out-diag").addEventListener("change", e => { settings.diagram = e.target.checked; saveDraft(); renderOutSummary(); renderOutActions(); });
@@ -3770,7 +3800,7 @@ function renderOutActions() {
   acts.push(["text", "WhatsApp message", "Short list of activities and chainages to paste with the PDF.", "Copy text"]);
   acts.push(["word", "Word document <span class=\"tag\">Experimental</span>", "The same report as an editable Word file (.docx), set out like the PDF: details, summary, photos with captions and drawing references.", "Save Word"]);
   acts.push(["zip", "Everything (archive)", "PDF, captioned photos, RFI photo records and a CSV photo log in one ZIP for your own records.", "Save ZIP"]);
-  $("#out-actions").innerHTML = acts.map(([k, t, d, b]) => `<div class="oa"><b>${t}</b><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${k === "pdf" ? `<button class="btn" type="button" data-out="preview">Preview</button>` : k === "stamped" ? `<button class="btn" type="button" data-out="stpreview">Preview</button>` : ""}${k === "pdf" || k === "stamped" ? `<button class="btn ${share ? "" : "acc"}" type="button" data-out="${k}">${b}</button>${share ? `<button class="btn acc" type="button" data-out="${k}share">${k === "pdf" ? "Share PDF" : "Share photos"}</button>` : ""}` : `<button class="btn" type="button" data-out="${k}">${b}</button>`}${k === "word" && share ? `<button class="btn" type="button" data-out="wordshare">Share Word</button>` : ""}</span><p style="grid-column:1/-1">${d}${k === "pdf" ? `<b id="out-pdfinfo" style="font-size:inherit;color:var(--ink)"></b>` : ""}</p>${k === "stamped" ? `<div class="capopts capsty" style="grid-column:1/-1"><span class="small muted">Caption:</span><div class="seg" role="group" aria-label="Caption style"><button type="button" data-capstyle="on" aria-pressed="${settings.capStyle !== "below"}">On the photo</button><button type="button" data-capstyle="below" aria-pressed="${settings.capStyle === "below"}">Below the photo</button></div></div><div class="capopts capshow" style="grid-column:1/-1"><span class="small muted">Show:</span><div class="chips capchips">${capChips(["time", "team", "by", "no", "loc", "act", "ref", "rfi", "dwg", "status", "rem", "strip", "link"].filter(x => x !== "dwg" || dwgOn()))}</div></div>` : ""}</div>`).join("")
+  $("#out-actions").innerHTML = acts.map(([k, t, d, b]) => `<div class="oa"><b>${t}</b><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${k === "pdf" ? `<button class="btn" type="button" data-out="preview">Preview</button>` : k === "stamped" ? `<button class="btn" type="button" data-out="stpreview">Preview</button>` : ""}${k === "pdf" || k === "stamped" ? `<button class="btn ${share ? "" : "acc"}" type="button" data-out="${k}">${b}</button>${share ? `<button class="btn acc" type="button" data-out="${k}share">${k === "pdf" ? "Save &amp; share PDF" : "Share photos"}</button>` : ""}` : `<button class="btn" type="button" data-out="${k}">${b}</button>`}${k === "word" && share ? `<button class="btn" type="button" data-out="wordshare">Share Word</button>` : ""}</span><p style="grid-column:1/-1">${d}${k === "pdf" ? `<b id="out-pdfinfo" style="font-size:inherit;color:var(--ink)"></b>` : ""}</p>${k === "stamped" ? `<div class="capopts capsty" style="grid-column:1/-1"><span class="small muted">Caption:</span><div class="seg" role="group" aria-label="Caption style"><button type="button" data-capstyle="on" aria-pressed="${settings.capStyle !== "below"}">On the photo</button><button type="button" data-capstyle="below" aria-pressed="${settings.capStyle === "below"}">Below the photo</button></div></div><div class="capopts capshow" style="grid-column:1/-1"><span class="small muted">Show:</span><div class="chips capchips">${capChips(["time", "team", "by", "no", "loc", "act", "ref", "rfi", "dwg", "status", "rem", "strip", "link"].filter(x => x !== "dwg" || dwgOn()))}</div></div>` : ""}</div>`).join("")
     + (share ? `<p class="muted small" style="margin:0">Share opens your phone's share menu. Pick WhatsApp, then the group.</p>` : "")
     + (IN_CLAUDE ? `<p class="muted small" style="margin:0">Each save asks you to confirm. On a phone, open the saved file and share it to WhatsApp from there.</p>` : "")
     + `<p class="muted small" style="margin:0">Saving or sharing a report also logs it in the Register.</p>`
@@ -3792,7 +3822,7 @@ function renderRfiSection() {
         <div class="small muted">Location from the photos: ${esc(a.loc || "–")}</div>
         <div><label class="lbl">Description of works</label><textarea data-rf="desc" rows="2" placeholder="${esc(rflDescFor(code) || a.desc)}">${esc(inf.desc)}</textarea></div>
         <div><label class="lbl">Comments</label><textarea data-rf="com" rows="2">${esc(inf.com)}</textarea></div>
-        <div style="display:grid;gap:6px"><div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;align-items:center"><span class="small muted" style="margin-right:auto">PDF</span><button class="btn" type="button" data-rfipv="${esc(code)}">Preview</button><button class="btn ${share ? "" : "acc"}" type="button" data-rfiout="${esc(code)}">Save PDF</button>${share ? `<button class="btn acc" type="button" data-rfishare="${esc(code)}">Share PDF</button>` : ""}</div><div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;align-items:center"><span class="small muted" style="margin-right:auto">Word (editable)</span><button class="btn" type="button" data-rfiword="${esc(code)}">Save Word</button>${share ? `<button class="btn" type="button" data-rfiword="${esc(code)}" data-wshare="1">Share Word</button>` : ""}</div></div>
+        <div style="display:grid;gap:6px"><div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;align-items:center"><span class="small muted" style="margin-right:auto">PDF</span><button class="btn" type="button" data-rfipv="${esc(code)}">Preview</button><button class="btn ${share ? "" : "acc"}" type="button" data-rfiout="${esc(code)}">Save PDF</button>${share ? `<button class="btn acc" type="button" data-rfishare="${esc(code)}">Save &amp; share PDF</button>` : ""}</div><div style="display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;align-items:center"><span class="small muted" style="margin-right:auto">Word (editable)</span><button class="btn" type="button" data-rfiword="${esc(code)}">Save Word</button>${share ? `<button class="btn" type="button" data-rfiword="${esc(code)}" data-wshare="1">Share Word</button>` : ""}</div></div>
       </div></details>`;
   }
   if (g.size > 1) html += `<div style="display:flex;justify-content:flex-end"><button class="btn" type="button" data-rfiall="1">Save all ${g.size} RFI records (ZIP)</button></div>`;
@@ -3803,7 +3833,7 @@ $("#out-rfi").addEventListener("input", e => {
   const code = e.target.closest("[data-code]").dataset.code;
   rfiInfo(code)[f] = e.target.value; saveDraft();
 });
-$("#out-sumpage").addEventListener("change", renderOutActions);
+$("#out-sumpage").addEventListener("change", e => { settings.pdfSummary = e.target.checked; saveDraft(); renderOutSummary(); renderOutActions(); });
 function prog(on, done, total, label) {
   $("#out-prog").hidden = !on;
   if (on) $("#out-prog i").style.width = Math.round(done / Math.max(1, total) * 100) + "%";
@@ -3895,6 +3925,10 @@ $("#out-actions").addEventListener("click", async e => {
     catch (err) { ta.focus(); ta.select(); $("#out-status").textContent = "Select the text below and copy it."; }
     return;
   }
+  if (k === "pdf" || k === "pdfshare") {
+    startPdfSend(async () => { await assignRef(); const blob = await getPDF(); prog(false, 0, 0, ""); return { blob, name: baseName() + ".pdf" }; }, pdfMeta(), k === "pdfshare", async receipt => afterSave(receipt.mode === "folder" ? "PDF saved to the selected folder." : "PDF download requested."));
+    return;
+  }
   runOut(b, async () => {
     if (k === "stpreview") { const list = await getStamped(); prog(false, 0, 0, ""); openPhotoPreview(list); return; }
     if (k === "preview") { const pdf = await getPDF(); prog(false, 0, 0, ""); await openPreview(pdf, baseName() + ".pdf", "report"); return; }
@@ -3907,13 +3941,7 @@ $("#out-actions").addEventListener("click", async e => {
       if (m) await afterSave(m);
       return;
     }
-    if (k === "pdf" || k === "pdfshare") {
-      const pdf = await getPDF(); const name = baseName() + ".pdf";
-      prog(false, 0, 0, "");
-      if (k === "pdf") { await saveFile(pdf, name); toast(`Saved ${name}. Find it in Downloads or Files.`, 6000); await afterSave(`Saved ${name} (${(pdf.size / 1048576).toFixed(1)} MB).`); return; }
-      const r = await shareOrSave(pdf, name, "application/pdf", `WP12 site photo report ${dateText()}`);
-      if (r === "shared" || r === "saved") await afterSave(r === "shared" ? "Shared." : `Saved ${name} (${(pdf.size / 1048576).toFixed(1)} MB).`);
-    } else if (k === "stamped" || k === "stampedshare") {
+    if (k === "stamped" || k === "stampedshare") {
       const list = await getStamped(); prog(false, 0, 0, "");
       const m = await outStamped(list, k === "stamped"); if (m) await afterSave(m);
     } else if (k === "zip") {
@@ -3940,22 +3968,173 @@ $("#out-rfi").addEventListener("click", e => {
   if (pv) { runOut(pv, async () => { const code = pv.dataset.rfipv, blob = await getRfiPDF(code); prog(false, 0, 0, ""); await openPreview(blob, rfiFileName(code), "rfi", code); }); return; }
   const one = e.target.closest("[data-rfiout], [data-rfishare]"), all = e.target.closest("[data-rfiall]");
   if (!one && !all) return;
-  runOut(one || all, async () => {
-    if (one) {
-      const code = one.dataset.rfiout || one.dataset.rfishare, blob = await getRfiPDF(code), name = rfiFileName(code);
-      prog(false, 0, 0, "");
-      if (one.dataset.rfiout) { await saveFile(blob, name); toast(`Saved ${name}. Find it in Downloads or Files.`, 6000); await afterSave(`Saved ${name}.`); return; }
-      const r = await shareOrSave(blob, name, "application/pdf");
-      if (r === "shared" || r === "saved") await afterSave(r === "shared" ? "Shared." : `Saved ${name}.`);
-    } else {
-      const zip = new JSZip();
-      for (const code of rfiGroups().keys()) zip.file(rfiFileName(code), await getRfiPDF(code));
-      const z = await zip.generateAsync({ type: "blob", compression: "STORE" });
-      prog(false); await saveFile(z, `${ymd()}_RFI_photo_records.zip`); await afterSave("Saved RFI photo records (ZIP).");
-    }
+  if (one) {
+    const code = one.dataset.rfiout || one.dataset.rfishare;
+    startPdfSend(async () => { await assignRef(); const blob = await getRfiPDF(code); prog(false, 0, 0, ""); return { blob, name: rfiFileName(code) }; }, pdfMeta("rfi", code), !!one.dataset.rfishare,
+      async receipt => afterSave(receipt.mode === "folder" ? "RFI PDF saved to the selected folder." : "RFI PDF download requested."));
+    return;
+  }
+  runOut(all, async () => {
+    const zip = new JSZip();
+    for (const code of rfiGroups().keys()) zip.file(rfiFileName(code), await getRfiPDF(code));
+    const z = await zip.generateAsync({ type: "blob", compression: "STORE" });
+    prog(false); await saveFile(z, `${ymd()}_RFI_photo_records.zip`); await afterSave("Saved RFI photo records (ZIP).");
   });
 });
-
+/* ---------- PDF copy on the phone, before sharing (v1.2.8) ---------- */
+// Folder permission belongs to the browser. Downloads are requests, never verified folder writes.
+let pdfRoot = null, pdfSend = null, pdfSendBusy = false;
+async function loadPdfFolder() {
+  try { pdfRoot = await sget("kv", "pdf-save-folder") || null; } catch (e) { pdfRoot = null; }
+}
+function pdfSafeName(value, fallback) {
+  const n = String(value || "").replace(/[<>:"/\\|?*\u0000-\u001f\u007f]/g, "_").replace(/^\.+|[. ]+$/g, "").trim();
+  return (n || fallback).slice(0, 150);
+}
+function pdfArchiveParts(meta) {
+  const d = String(meta.date || ""), parsed = new Date(d + "T12:00:00Z");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(parsed) || parsed.toISOString().slice(0, 10) !== d) throw new Error("Check the report date before saving.");
+  const kind = { report: "Reports", period: "Period Reports", rfi: "RFI Records", rfl: "RFI Lists", board: "RFI Lists" }[meta.kind] || "Reports";
+  return [pdfSafeName(meta.project, "Project") + " SDR", pdfSafeName(meta.team, "TEAM"), d.slice(0, 7), kind];
+}
+function pdfMeta(kind = "report", code) {
+  return { project: CFG.projectCode || "WP12", team: report.team || "TEAM", kind: kind === "report" && report.kind === "period" ? "period" : kind,
+    date: kind === "rfl" || kind === "board" ? (RFL.insp || today()) : kind === "rfi" ? rfiDay(code) : (report.date || today()) };
+}
+async function pdfDestination() {
+  if (IN_CLAUDE || typeof window.showDirectoryPicker !== "function") return null;
+  if (pdfRoot) {
+    const opts = { mode: "readwrite" };
+    if (await pdfRoot.queryPermission(opts) === "granted" || await pdfRoot.requestPermission(opts) === "granted") return pdfRoot;
+    throw new Error("Folder permission was not granted. Choose a folder or download a copy.");
+  }
+  // Called directly by the user's button, before building the PDF can consume the tap permission.
+  const root = await window.showDirectoryPicker({ id: "wp12-sdr-pdf", mode: "readwrite", startIn: "documents" });
+  pdfRoot = root;
+  await sput("kv", "pdf-save-folder", root).catch(() => false);
+  return root;
+}
+async function writePdfArchive(root, meta, filename, blob) {
+  // Web Locks coordinate this origin's tabs, including revision selection and the final close.
+  if (navigator.locks && navigator.locks.request) return navigator.locks.request("wp12sdr-pdf-archive", () => writePdfArchiveUnlocked(root, meta, filename, blob));
+  return writePdfArchiveUnlocked(root, meta, filename, blob);
+}
+async function writePdfArchiveUnlocked(root, meta, filename, blob) {
+  const parts = pdfArchiveParts(meta), original = pdfSafeName(filename, "report.pdf");
+  let dir = root;
+  for (const p of parts) dir = await dir.getDirectoryHandle(p, { create: true });
+  let name = original;
+  for (let revision = 1; revision <= 9999; revision++) {
+    name = revision === 1 ? original : original.replace(/(\.pdf)?$/i, `_rev${revision}.pdf`);
+    try {
+      const existing = await (await dir.getFileHandle(name)).getFile();
+      if (existing.size === blob.size) {
+        const a = new Uint8Array(await existing.arrayBuffer()), b = new Uint8Array(await blob.arrayBuffer());
+        if (a.every((v, i) => v === b[i])) return { mode: "folder", name, path: [root.name, ...parts, name].join("/") };
+      }
+      continue;
+    } catch (e) { if (e.name !== "NotFoundError") throw e; }
+    const file = await dir.getFileHandle(name, { create: true });
+    let stream;
+    try { stream = await file.createWritable(); await stream.write(blob); await stream.close(); }
+    catch (e) { if (stream) await stream.abort().catch(() => {}); await dir.removeEntry(name).catch(() => {}); throw e; }
+    return { mode: "folder", name, path: [root.name, ...parts, name].join("/") };
+  }
+  throw new Error("Too many versions of this PDF. Choose another folder.");
+}
+function renderPdfSend() {
+  const s = pdfSend; if (!s) return;
+  $("#pdf-send-name").textContent = s.receipt ? s.receipt.name : s.name || "Preparing PDF…";
+  let suggested = "Check the report date before saving.";
+  try { suggested = "Suggested folder: " + pdfArchiveParts(s.meta).join("/"); } catch (e) {}
+  $("#pdf-send-path").textContent = s.receipt && s.receipt.mode === "folder" ? s.receipt.path : suggested;
+  $("#pdf-send-status").textContent = s.status || "Preparing PDF…";
+  $("#pdf-send-share-status").textContent = s.shareStatus || "";
+  $("#pdf-send-note").textContent = s.receipt && s.receipt.mode === "folder" ? "Pick WhatsApp in the sharing menu. Cancelling sharing keeps your saved copy." : "Pick WhatsApp in the sharing menu. Check Downloads or Files for the downloaded copy.";
+  $("#pdf-send-share").disabled = pdfSendBusy || !s.receipt || !canShareFiles([new File([s.blob || ""], s.name || "report.pdf", { type: "application/pdf" })]);
+  $("#pdf-send-save").disabled = pdfSendBusy || !s.blob;
+  $("#pdf-send-save").hidden = !!s.receipt;
+  $("#pdf-send-folder").hidden = IN_CLAUDE || typeof window.showDirectoryPicker !== "function";
+  $("#pdf-send-folder").disabled = pdfSendBusy || !s.blob;
+  $("#pdf-send-download").disabled = pdfSendBusy || !s.blob;
+  $("#pdf-send-zip").disabled = pdfSendBusy || !s.blob;
+  $("#pdf-send-close").disabled = pdfSendBusy;
+}
+async function storePreparedPdf(root) {
+  const s = pdfSend; pdfArchiveParts(s.meta);
+  let receipt;
+  if (root) receipt = await writePdfArchive(root, s.meta, s.name, s.blob);
+  else { await saveFile(s.blob, s.name); receipt = { mode: "download", name: s.name }; }
+  s.receipt = receipt;
+  s.status = receipt.mode === "folder" ? "Saved to the selected folder." : "Download requested. Check Downloads or Files. This browser controls the destination folder.";
+  if (!s.logged && s.onSaved) { s.logged = true; try { await s.onSaved(receipt); } catch (e) {} }
+}
+function pdfSaveFailure(e) {
+  if (!pdfSend.blob) {
+    pdfSend.status = "The PDF could not be prepared. " + saveErr(e);
+    pdfSend.shareStatus = "Close this screen and try again from the report.";
+    return;
+  }
+  pdfSend.status = e && e.name === "AbortError" ? "Folder selection cancelled. Choose a folder or download a copy before sharing." : "The PDF was not saved. " + saveErr(e);
+  pdfSend.shareStatus = "The prepared PDF is still available. Retry saving below.";
+}
+async function startPdfSend(build, meta, share = true, onSaved) {
+  if (pdfSendBusy) return;
+  pdfSendBusy = true;
+  // Catch immediately: a cancelled picker must not become an unhandled rejection during a slow build.
+  const destination = pdfDestination().then(root => ({ root }), error => ({ error }));
+  pdfSend = { meta, onSaved, share, status: "Preparing PDF…" };
+  $("#toast").hidden = true;
+  openSheet("#pdf-send");
+  try {
+    renderPdfSend();
+    const result = await build(); pdfSend.blob = result.blob; pdfSend.name = pdfSafeName(result.name, "report.pdf");
+    pdfSend.status = "Saving a copy…"; renderPdfSend();
+    const dest = await destination; if (dest.error) throw dest.error;
+    await storePreparedPdf(dest.root);
+  } catch (e) { pdfSaveFailure(e); }
+  finally { pdfSendBusy = false; renderPdfSend(); }
+  if (pdfSend.receipt && share) await sharePreparedPdf();
+}
+async function retryPdfSave(download = false, changeFolder = false) {
+  if (pdfSendBusy || !pdfSend || !pdfSend.blob) return;
+  if (changeFolder) pdfRoot = null;
+  const destination = download ? Promise.resolve(null) : pdfDestination();
+  pdfSendBusy = true; pdfSend.status = "Saving a copy…"; renderPdfSend();
+  try { await storePreparedPdf(await destination); pdfSend.shareStatus = "Ready. Tap Share PDF to choose WhatsApp."; }
+  catch (e) { pdfSaveFailure(e); }
+  finally { pdfSendBusy = false; renderPdfSend(); }
+}
+async function sharePreparedPdf() {
+  const s = pdfSend;
+  if (pdfSendBusy || !s || !s.receipt || !s.blob) return;
+  const file = new File([s.blob], s.receipt.name, { type: "application/pdf" });
+  if (!canShareFiles([file])) { s.shareStatus = "Open the saved PDF in Files or Downloads to share it to WhatsApp."; renderPdfSend(); return; }
+  pdfSendBusy = true;
+  try {
+    // Invoke immediately on retry taps; do not await storage, rendering or a PDF rebuild first.
+    const sharing = navigator.share({ files: [file], title: s.receipt.name });
+    s.shareStatus = "Sharing…"; renderPdfSend(); await sharing;
+    s.shareStatus = "PDF handed to the sharing menu. Delivery is handled by the selected app.";
+  } catch (e) {
+    const kept = s.receipt.mode === "folder" ? "Your saved copy is kept." : "Check Downloads or Files for the downloaded copy.";
+    s.shareStatus = e && e.name === "AbortError" ? "Sharing cancelled. " + kept : e && e.name === "NotAllowedError" ? "Ready. Tap Share PDF to choose WhatsApp." : "Sharing could not start. " + kept + " Tap Share PDF to retry.";
+  } finally { pdfSendBusy = false; renderPdfSend(); }
+}
+$("#pdf-send-share").addEventListener("click", sharePreparedPdf);
+$("#pdf-send-save").addEventListener("click", () => retryPdfSave());
+$("#pdf-send-folder").addEventListener("click", () => retryPdfSave(false, true));
+$("#pdf-send-download").addEventListener("click", () => retryPdfSave(true));
+$("#pdf-send-zip").addEventListener("click", async () => {
+  if (pdfSendBusy || !pdfSend || !pdfSend.blob) return;
+  pdfSendBusy = true; renderPdfSend();
+  try {
+    const s = pdfSend, zip = new JSZip(); zip.file([...pdfArchiveParts(s.meta), s.name].join("/"), s.blob);
+    await saveFile(await zip.generateAsync({ type: "blob", compression: "STORE" }), s.name.replace(/\.pdf$/i, "_folders.zip"));
+    s.shareStatus = "Folder ZIP download requested. Extract it to keep the suggested folder structure.";
+  } catch (e) { pdfSend.shareStatus = saveErr(e); }
+  finally { pdfSendBusy = false; renderPdfSend(); }
+});
 /* ---------- RFI inspection list ---------- */
 // Experimental (v1.2.3): the next-day RFI summary list that WPC posts each day, made in the app.
 // One working list (kv "rfilist") plus earlier lists by inspection date (kv "rfilists").
@@ -4530,15 +4709,10 @@ async function rflRun(fn) {
   try { await fn(); } catch (err) { const m = err && err.name === "NotAllowedError" ? "Ready. Tap the same button again to share." : saveErr(err); $("#rl-status").textContent = m; toast(m, 10000); console.warn(err); }
   finally { rflBusy = false; $$("#rl-out button").forEach(x => x.disabled = false); }
 }
-["#rl-pdf", "#rl-pdfshare"].forEach(id => $(id).addEventListener("click", () => rflRun(async () => {
-  $("#rl-status").textContent = "Making the PDF…";
-  const blob = await buildRflPDF(report.lang || "en"), name = rflFileBase() + ".pdf";
-  rflKeep();
-  if (id === "#rl-pdf") { await saveFile(blob, name); rflShared(); toast(`Saved ${name}. Find it in Downloads or Files.`, 6000); $("#rl-status").textContent = `Saved ${name}.`; return; }
-  const r = await shareOrSave(blob, name, "application/pdf", `WP12 RFI summary list ${rflDateLong(RFL.insp)}`);
-  if (r === "shared" || r === "saved") rflShared();
-  $("#rl-status").textContent = r === "shared" ? "Shared." : r === "saved" ? `Saved ${name}.` : "";
-})));
+["#rl-pdf", "#rl-pdfshare"].forEach(id => $(id).addEventListener("click", () => {
+  if (rflBusy) return;
+  startPdfSend(async () => { const blob = await buildRflPDF(report.lang || "en"); rflKeep(); return { blob, name: rflFileBase() + ".pdf" }; }, pdfMeta("rfl"), id === "#rl-pdfshare", async () => rflShared());
+}));
 $("#rl-zcol").addEventListener("change", e => { settings.rflZones = e.target.checked; saveDraft(); renderRfl(); });
 $("#rl-diag").addEventListener("change", e => { settings.rflDiag = e.target.checked; saveDraft(); renderRflOpts(); });
 $("#rl-layers").addEventListener("change", e => { const k = e.target.dataset.ly; if (!k) return; settings.rflLayers = Object.assign({}, settings.rflLayers, { [k]: e.target.checked }); saveDraft(); });
@@ -4573,15 +4747,10 @@ function rflMessage(link) { const bm = (report.lang || "en") === "bm"; return rf
   for (const f of files) await saveFile(f, f.name);
   rflShared(); $("#rl-status").textContent = `Saved ${files.length} board page${files.length > 1 ? "s" : ""}. The message with the link is copied: paste it with the images.`;
 })));
-["#rl-boardpdf", "#rl-boardpdfshare"].forEach(id => $(id).addEventListener("click", () => rflRun(async () => {
-  $("#rl-status").textContent = "Making the board PDF…";
-  const pdf = await rflBoardPDF(await rflBoardPages()), name = rflFileBase() + "_board.pdf";
-  rflKeep();
-  if (id === "#rl-boardpdf") { await saveFile(pdf, name); rflShared(); toast(`Saved ${name}. Find it in Downloads or Files.`, 6000); $("#rl-status").textContent = `Saved ${name}.`; return; }
-  const r = await shareOrSave(pdf, name, "application/pdf", `WP12 RFI board ${rflDateLong(RFL.insp)}`);
-  if (r === "shared" || r === "saved") rflShared();
-  $("#rl-status").textContent = r === "shared" ? "Shared." : r === "saved" ? `Saved ${name}.` : "";
-})));
+["#rl-boardpdf", "#rl-boardpdfshare"].forEach(id => $(id).addEventListener("click", () => {
+  if (rflBusy) return;
+  startPdfSend(async () => { const blob = await rflBoardPDF(await rflBoardPages()); rflKeep(); return { blob, name: rflFileBase() + "_board.pdf" }; }, pdfMeta("board"), id === "#rl-boardpdfshare", async () => rflShared());
+}));
 $("#rl-layout").addEventListener("click", e => { const b = e.target.closest("[data-lay]"); if (!b) return; settings.rflLayout = b.dataset.lay; saveDraft(); renderRflOpts(); });
 $("#rl-pv").addEventListener("click", () => rflRun(async () => {
   $("#rl-status").textContent = "";
@@ -5667,11 +5836,12 @@ function repoUrl() {
   const repo = location.pathname.split("/").filter(Boolean)[0];
   return m && repo && !/\.html?$/.test(repo) ? `https://github.com/${m[1]}/${repo}` : REPO_URL;
 }
-function guideUrl() { return repoUrl() + "/blob/main/GUIDE.md"; }
-function changesUrl() { return repoUrl() + "/blob/main/CHANGELOG.md"; }
+function docsUrl(page = "index.html") { return appUrl() + "docs/" + page; }
+function guideUrl() { return docsUrl("user-guide.html"); }
+function changesUrl() { return docsUrl("changelog.html"); }
 function renderSettings() {
   $("#st-feedback").href = feedbackUrl();
-  $("#st-help").href = guideUrl(); $("#st-help").hidden = false; $("#st-changes").href = changesUrl(); $("#st-lic").href = repoUrl() + "/blob/main/THIRD_PARTY_LICENSES.md";
+  $("#st-help").href = guideUrl(); $("#st-help").hidden = false; $("#st-changes").href = changesUrl(); $("#st-lic").href = docsUrl("licences.html");
   $("#st-rfl").checked = rflShow(); $("#st-dwg").checked = dwgOn(); $("#st-docscan").checked = docScanOn(); renderDwgInfo();
   $("#st-qr").innerHTML = qrSVG(appUrl(), 124); $("#st-url").textContent = appUrl(); $("#st-pdfqr").checked = settings.pdfQR !== false; $("#st-recqr").checked = settings.recQR === true;
   $$("#st-savecopy [data-sc]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sc === (settings.saveCopy || "auto")));
@@ -6303,7 +6473,7 @@ let pvState = null;
 async function openPreview(blob, name, kind, code) {
   pvState = { blob, name, kind, code };
   $("#pv-title").textContent = kind === "rfi" ? `Preview: ${CFG.rfiPrefix}${code}` : kind === "rfl" ? "Preview: RFI list" : "Preview: report";
-  $("#pv-share").textContent = shareSupported() ? "Share PDF" : "Save PDF"; $("#pv-save").hidden = !shareSupported();
+  $("#pv-share").textContent = shareSupported() ? "Save & share PDF" : "Save PDF"; $("#pv-save").hidden = !shareSupported();
   $("#pv-pages").innerHTML = ""; $("#pv-info").textContent = "Opening the preview…";
   openSheet("#pv");
   try {
@@ -6318,7 +6488,7 @@ async function openPreview(blob, name, kind, code) {
       box.appendChild(cv); box.insertAdjacentHTML("beforeend", `<div class="pn">Page ${n} of ${pdf.numPages}</div>`);
     }
   } catch (err) {
-    $("#pv-info").textContent = "The preview could not be opened here (the PDF viewer needs internet the first time). You can still share the PDF and open it in your PDF app.";
+    $("#pv-info").textContent = "The preview could not be opened. Save the PDF and open it in your PDF app. If this is a new installation, reconnect once to finish downloading the offline files.";
   }
 }
 let pvUrls = [];
@@ -6339,8 +6509,9 @@ $("#pv-save").addEventListener("click", async () => {
     try { const m = await outStamped(pvState.list, true); if (m) { await afterSave(m); closeSheet("#pv"); } } catch (err) { toast(saveErr(err), 4000); }
     return;
   }
-  const { blob, name, kind } = pvState;
-  try { await saveFile(blob, name); toast(`Saved ${name}. Find it in Downloads or Files.`, 6000); if (kind === "rfl") rflKeep(); else await afterSave(`Saved ${name}.`); closeSheet("#pv"); } catch (err) { toast(saveErr(err), 4000); }
+  const { blob, name, kind, code } = pvState;
+  startPdfSend(async () => ({ blob, name }), pdfMeta(kind, code), false,
+    async receipt => { if (kind === "rfl") { rflKeep(); rflShared(); } else await afterSave(receipt.mode === "folder" ? "PDF saved to the selected folder." : "PDF download requested."); });
 });
 $("#pv-share").addEventListener("click", async () => {
   if (!pvState) return;
@@ -6349,11 +6520,9 @@ $("#pv-share").addEventListener("click", async () => {
     try { const m = await outStamped(pvState.list); if (m) { await afterSave(m); closeSheet("#pv"); } } catch (err) { toast(saveErr(err), 4000); }
     return;
   }
-  const { blob, name, kind } = pvState;
-  try {
-    const r = await shareOrSave(blob, name, "application/pdf");
-    if (r === "shared" || r === "saved") { if (kind === "rfl") rflKeep(); else await afterSave(r === "shared" ? "Shared." : `Saved ${name}.`); closeSheet("#pv"); }
-  } catch (err) { toast(saveErr(err), 4000); }
+  const { blob, name, kind, code } = pvState;
+  startPdfSend(async () => ({ blob, name }), pdfMeta(kind, code), true,
+    async receipt => { if (kind === "rfl") { rflKeep(); rflShared(); } else await afterSave(receipt.mode === "folder" ? "PDF saved to the selected folder." : "PDF download requested."); });
 });
 
 // Word document (experimental): the report as an editable .docx, built here with JSZip (no server).
@@ -6631,7 +6800,7 @@ $("#btn-sample").addEventListener("click", async () => {
 });
 
 /* ---------- notices ---------- */
-const WHATS_NEW = "New: Scan a document is on and finds the page edges by itself (then Rotate, Next and Add to report, with Brightness and Contrast sliders). Chainage to shows only when you tap it, in the RFI request too. The report screen is tidier and the RFI photo record is easier to find. Photo cards show what is missing (Needs activity, Needs location). Typing 71775 gives 71+775. A Sunlight screen theme for outdoors (the ◐ button). A waiting RFI request can be edited. HEIC photos that cannot be read now say why. Licences are listed under Setup → About and licences. See the user guide (Setup → User guide).";
+const WHATS_NEW = "Save & share PDF now saves a copy before opening the sharing menu. Supported browsers remember your chosen folder and organise PDFs by team, month and type; other browsers request a download. PDF preview and import are ready offline after installation, and page counts update when the summary changes. Help links open the documentation, the summary choice is remembered, and Copy reference is available on the report screen.";
 async function showNotices() {
   const ver = APP_VERSION.split(" ")[0], out = [];
   const existing = settings.seenVersion || settings.setupStamp || settings.name || photos.length;
@@ -6674,6 +6843,7 @@ async function keepStorage() {
   try { const s = await sget("kv", "settings"); if (s) settings = Object.assign(settings, s); } catch (e) {}
   if (!settings.pppV) { settings.ppp = 2; settings.pppV = 1; } // v1.2.5: 2 per page is the default for everyone, once
   try { const c = await sget("kv", "config"); if (c && Array.isArray(c.activities)) CFG = mergeCfg(c); } catch (e) {}
+  await loadPdfFolder();
   indexConfig();
   report = newReport();
   try {
