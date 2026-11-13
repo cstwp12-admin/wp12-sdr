@@ -1,10 +1,10 @@
 # WP12 Site Photo Report – User Guide
 
-For app version 1.2.8. **Project homepage:** [WP12 SDR documentation](https://cstwp12-admin.github.io/wp12-sdr/docs/index.html). **Open the app:** [cstwp12-admin.github.io/wp12-sdr](https://cstwp12-admin.github.io/wp12-sdr/). The **About** link on the [repository page](README.md) opens the project documentation. The app address is pinned in the WP12 RFI coordination WhatsApp group and appears as a QR code in Setup → **Share this app**.
+For app version 1.3.0, the first stable release after the pilot. **Project homepage:** [WP12 SDR documentation](https://cstwp12-admin.github.io/wp12-sdr/docs/index.html). **Open the app:** [cstwp12-admin.github.io/wp12-sdr](https://cstwp12-admin.github.io/wp12-sdr/). The **About** link on the [repository page](README.md) opens the project documentation. The app address is pinned in the WP12 RFI coordination WhatsApp group and appears as a QR code in Setup → **Share this app**.
 
 Photos and logos in the screenshots are blurred.
 
-**Contents:** [Quick guide](#quick-guide-the-3-daily-steps) · [Quick post](#quick-post-snap-caption-send) · [1. Install](#1-install-the-app-and-set-up-once) · [2. Add photos](#2-add-photos) · [3. Tag each photo](#3-tag-each-photo) · [4. Generate and share](#4-generate-and-share-the-report) · [5. Drawings and references](#5-drawings-and-references-step-by-step-experimental) · [6. RFI photo record](#6-rfi-photo-record) · [7. Register and backup](#7-register-and-backup) · [8. RFI inspection list, request tickets and Today's RFIs](#8-rfi-inspection-list-request-tickets-and-todays-rfis-experimental) · [9. QR codes: scan and share](#9-qr-codes-scan-and-share) · [10. Experimental features](#10-experimental-features) · [11. Updates, feedback and common problems](#11-updates-feedback-and-common-problems)
+**Contents:** [Quick guide](#quick-guide-the-3-daily-steps) · [Quick post](#quick-post-snap-caption-send) · [1. Install](#1-install-the-app-and-set-up-once) · [2. Add photos](#2-add-photos) · [3. Tag each photo](#3-tag-each-photo) · [4. Generate and share](#4-generate-and-share-the-report) · [5. Drawings and references](#5-drawings-and-references-step-by-step) · [6. RFI photo record](#6-rfi-photo-record) · [7. Register and backup](#7-register-and-backup) · [8. RFI inspection list, request tickets and Today's RFIs](#8-rfi-inspection-list-request-tickets-and-todays-rfis) · [9. QR codes: scan and share](#9-qr-codes-scan-and-share) · [10. Optional features](#10-optional-features) · [11. Updates, feedback and common problems](#11-updates-feedback-and-common-problems)
 
 ## Quick guide: the 3 daily steps
 
@@ -13,8 +13,10 @@ A daily photo report takes three steps: add the photos, tag each one, then gener
 <p><img src="guide/quick.png" alt="The three daily steps: Report details and the Take photo and Add photos buttons, a tagged photo card, and the report screen" width="720"></p>
 
 1. **Add photos.** Tap **Take photo** on site, or **Add photos** to pick them from the gallery afterwards.
-2. **Tag each photo.** Choose the **activity**, check the **chainage** and **side**, then add the element or level (e.g. *Berm 3*), status and RFI no. where they apply. Every photo needs at least an activity and a chainage (or a place, for photos away from the road).
+2. **Tag each photo.** Choose the **activity**, check the **chainage** and **side**, then add the element or level (e.g. *Berm 3*), status and RFI no. where they apply. Every photo needs at least an activity and a chainage (or a place, for photos away from the road). Tap **Done** and the card folds to one line.
 3. **Generate and share.** Tap **Generate report**, fix anything in *Check before you share*, then **Save PDF** or **Save & share PDF** to the WhatsApp group. Inspection photos also get an **RFI photo record**.
+
+**Moving around:** the phone's **Back** button (or a swipe back on iPhone) closes the screen that is open, such as Setup, the report screen or a preview, one at a time; it does not leave the app. In bright sun, **Setup → Screen → Theme: Sunlight** gives black on white.
 
 The app keeps your draft if the phone closes the browser. Start the next report with **New report** (the red button beside *Sort by chainage*; tap it twice). It clears the photos, so share or save the report first; it sets the report type back to Daily and gives the next report no.
 
@@ -51,7 +53,7 @@ The app runs in the phone's browser; there is nothing to download from an app st
    - **Android (Chrome):** menu ⋮ → *Install app* or *Add to home screen*.
    - **Laptop:** open the link in Chrome or Edge and bookmark it.
 3. Open the app from the home-screen icon. The project setup (logos, zones, activity list, structures, centreline) loads by itself the first time you open it with signal.
-4. In **Report details**, choose your **team** (CST, WPC or SOR) and type your **name**, **designation** and **initials** (used in the report ref. no., e.g. *SAM*). The app remembers them.
+4. In **Report details**, choose your **team** (CST, WPC or SOR) and type your **name**, **designation** and **initials** (used in the report ref. no., e.g. *SAM*). The app remembers them. Once the team and name are filled in, Report details open as **one line** (date · team · name · zone · weather) the next time; tap the line or **Edit** to change them.
 5. Choose the **caption language**: English, BM, or English + BM. Set the **weather** for the morning and afternoon.
 
 <p><img src="guide/main.png" alt="Report details: team, report type, date, zone, name, initials, designation, caption language and weather" width="300"></p>
@@ -100,7 +102,7 @@ Photos are sorted by the time taken. **Sort by chainage** puts them in order alo
 
 Every photo needs an activity and a location; the other fields are optional and only print when filled in.
 
-<p><img src="guide/card_picker.png" alt="A tagged photo card: GPS chainage, activity, element, side, status, RFI no. and drawing refs (left and middle), and the activity list with search (right)" width="720"></p>
+<p><img src="guide/card_picker.png" alt="A photo card: GPS chainage, activity, structure, chainage and side, status and RFI no. (left); More open with progress, drawings and remarks, then Done (middle); tagged photos as one line each (right)" width="720"></p>
 
 | Field | What to enter | Example |
 | --- | --- | --- |
@@ -112,12 +114,16 @@ Every photo needs an activity and a location; the other fields are optional and 
 | **Element / point** | The box is named for the activity. *Sampling point* for water, air and noise monitoring: type the point, e.g. *W1*. *Element* for bridges, culverts or a structure: *Abutment A*, *Pier 2*, *Base slab*. *Layer / level* for earthworks and pavement: *Layer 3*, *Berm 2*, *Subgrade*. | *W1*, *P2*, *Layer 3* |
 | **Status** | Choose one, or *Other…* to type your own. | *Inspected* |
 | **Test result** | Shown for testing and sampling activities. Passed, Failed, Retest required, Pending test result, Pending official test result, or *Other…*. Prints with the status, e.g. *Inspected, Result: Pending test result*. | *Pending test result* |
-| **Progress** | Optional estimate in %, beside *Status*. Prints with the status, e.g. *In progress, 60% complete*. | *60* |
+| **Progress** | Optional estimate in %, under **More** on the card. Prints with the status, e.g. *In progress, 60% complete*. | *60* |
 | **RFI no.** | Only for inspection photos. Type the trade code and number; the prefix *JKR-RFI-WP12-* is fixed. | *EW-215* |
-| **Drawing refs** (experimental) | The drawing the work was checked against. See section 5. | *D1 WD/JKR/WP12/CS/DR/PNP/002* |
-| **Remarks** | Tap *Remarks* to open. | *Boring for pile P2-3* |
+| **Drawing refs** | Under **More** on the card. The drawing the work was checked against. See section 5. | *D1 WD/JKR/WP12/CS/DR/PNP/002* |
+| **Remarks** | Under **More** on the card. The number beside *More* shows how many of progress, drawings and remarks are filled in. | *Boring for pile P2-3* |
 
 The statuses print in English and BM: In progress, Completed, Ready for inspection, Inspected, Re-inspection required, Rectification required, Observation.
+
+### Done, and one line per tagged photo
+
+When a photo has its activity and location, tap **Done** at the bottom of its card. The card folds to **one line** (photo, activity, time, chainage and status) and the next photo that still needs tags opens. Tap a folded line to open it again. When you add more photos, the photos already tagged fold by themselves, so the new ones are easy to find; photos that still need an activity or location stay open. **Collapse all / Expand all** above the list folds or opens every card. Under **Done**, the small row has **↑ / ↓** (move the photo), **Collapse** and **Remove**.
 
 ### Save time when photos share the same tags
 
@@ -141,11 +147,13 @@ Tap **Generate report** at the bottom of the screen. The report screen opens wit
 2. **Check before you share.** The box lists photos with no activity or no location. Tap a photo number to go straight to that photo, fix it, then tap **Generate report** again.
 3. **Photos per page.** **2 per page** (the default) gives larger, clearer photos; **4 per page** gives a shorter report. Each choice shows how many pages it makes.
 4. **Summary table.** Leave *Include summary table on page 1* ticked for a list of all photos on the first page.
-5. **Alignment diagram (experimental).** Tick *Include alignment diagram* to add a line of the whole alignment on page 1 (see below), with optional structure lines under it.
+5. **Alignment diagram.** Tick *Include alignment diagram* to add a line of the whole alignment on page 1 (see below), with optional structure lines under it.
 6. **Location strip on each photo.** *Under the caption* (the default), *Top of the photo* or *Off*. For team CST a second line under it shows the **CST sections** (CST-S1 to CST-S5, one IOW each) as a thin blue-grey line, apart from the project's zone bar above it, with the photo's section highlighted; a photo at a structure is also tagged *CST structures*. Setup → *Project* switches the sections line on or off, and lets you change the sections (names, from and to chainages, and the tag for photos at a structure); **Use project sections** goes back to the project's. Each photo gets a small line of the whole alignment, with its zone shaded and a marker at its chainage, e.g. *CH 70+120 RHS · Zone 3*, in the PDF and on the captioned photos. Photos marked *Elsewhere* show their place instead.
 7. **Drawing pages** (when photos have drawing refs): *Auto*, *1 per page*, *2 per page* or *4 per page* (section 5).
 
 The phone remembers these choices.
+
+**Preview, Save PDF and Save & share** stay in a bar at the bottom of the report screen while you scroll through the options, so you do not have to scroll down to find them. The bar disappears when the PDF row with the same buttons comes into view.
 
 ### Share
 
@@ -155,7 +163,7 @@ Each button makes its file the first time and reuses it after:
 - **Save PDF** saves a copy; **Save & share PDF** saves first, then opens the share menu: pick WhatsApp, then the group. Supported browsers use your selected folder; other browsers request a download to Downloads or Files. Once made, its size shows in the PDF row.
 - **Captioned photos**: each photo with its caption, renamed in order. **Preview** shows them first. *Caption*: **On the photo** (as before) or **Below the photo** (the photo whole, the caption as a table under it). *Show*: tap the parts to leave out or add, e.g. the **photo no.** (off by default), the **team**, **your name**, the BQ / QC ref. or the location strip. The same choices apply to Quick post.
 - **Copy text**: a short list of activities and chainages to paste with the PDF.
-- **Save Word** (experimental): the same report as an editable Word file (.docx), set out like the PDF, saved to the phone (Downloads, or Files on iPhone). Open it in Word or WPS, edit, then send it from there. **Share Word** opens the share menu instead. If nothing appears, tap **Save again** in the bar at the bottom.
+- **Save Word**: the same report as an editable Word file (.docx), set out like the PDF, saved to the phone (Downloads, or Files on iPhone). Open it in Word or WPS, edit, then send it from there. **Share Word** opens the share menu instead. If nothing appears, tap **Save again** in the bar at the bottom.
 - **Save ZIP**: the PDF, captioned photos, RFI photo records and a CSV photo log, for your own files.
 
 If a PDF takes a few seconds to make, the phone may not open the share menu straight away. The bar at the bottom then says *… is ready*: tap **Share** on it. On a laptop the share buttons save the files instead; send them from WhatsApp Web or Desktop.
@@ -175,7 +183,7 @@ Both can be switched off or on in Setup → *Share this app*.
 
 <p><img src="guide/stamp.jpg" alt="A captioned photo: date, time, team, chainage, activity, BQ ref, RFI no., drawing, status and the location strip printed on the photo" width="560"></p>
 
-### Alignment diagram (experimental)
+### Alignment diagram
 
 The diagram shows where the day's photos were taken along the whole alignment. Each marker carries the photo number:
 
@@ -190,7 +198,7 @@ The diagram shows where the day's photos were taken along the whole alignment. E
 
 <p><img src="guide/diagram.png" alt="Alignment diagram: zone lengths 2.10, 4.00, 3.55 and 5.16 km and the total length above the line, photo markers 1,6 on the line, 5 above and 2–4 below, with bridge and box culvert lines under it" width="720"></p>
 
-### Period report: a week or a month (experimental)
+### Period report: a week or a month
 
 For a weekly or monthly report, set **Report type** to *Period* in Report details. Keep adding photos day by day (do not start a New report in between); each photo keeps its own date. *From* and *To* fill in from the photos and can be changed. **Generate report** then makes:
 
@@ -202,7 +210,7 @@ Photos with no camera date show a **Date taken** box in orange (section 2); *Che
 
 Saving or sharing a report also logs it in the **Register** (section 7).
 
-The app remembers your **Include summary table on page 1** choice on this device, as it does the photo layout. **Copy reference** beside the report reference copies the reference for WhatsApp or file searches; if copying is unavailable, the reference is selected for manual copying.
+The app remembers your **Include summary table on page 1** choice on this device, as it does the photo layout. The **copy button** (two small squares) beside the report reference copies the reference for WhatsApp or file searches; if copying is unavailable, the reference is selected for manual copying.
 
 <p><img src="guide/pdf-report-options.png" alt="Report output: Copy reference with manual selection fallback, page-layout counts and remembered summary-table choice" width="300"></p>
 
@@ -225,7 +233,7 @@ The save/share screen stays open with the filename and save result. If a slow bu
 
 <p><img src="guide/pdf-save-folder.png" alt="Save and share PDF: selected folder path, confirmed save result and persistent Share PDF action" width="300"> <img src="guide/pdf-save-download.png" alt="Download fallback: a download request is shown separately from the sharing result" width="300"></p>
 
-## 5. Drawings and references: step by step (experimental)
+## 5. Drawings and references: step by step
 
 Attach the part of a drawing that a photo refers to, e.g. the drainage plan for a berm drain, or the culvert detail for a box culvert pour. In the RFI photo record this shows the drawing the work was inspected against, next to the photos, so the record attached to the RFI form is complete.
 
@@ -261,7 +269,7 @@ Good practice:
 - Use a PDF drawing where you can; it gives the sharpest print. For a screenshot, zoom in on the drawing first.
 - Keep the snippet to the part the photo shows: the drawing references go wherever the PDF is shared.
 - Snippets are for reference: the current issue of each drawing governs. Note the rev. so the reader can check it.
-- Setup → *Experimental features* → **Drawings and references** to edit or delete them, or to hide the feature.
+- Setup → *Optional features* → **Drawings and references** to edit or delete them, or to hide the feature.
 
 ### Other references: memos, specifications, letters
 
@@ -310,11 +318,11 @@ Every report you save or share is logged in the **Register** on your phone, so y
 
 A team that wants one shared register can connect the app to its own Google Sheet (Setup → *Team register*); the steps are in [TEAM_REGISTER.md](TEAM_REGISTER.md).
 
-## 8. RFI inspection list, request tickets and Today's RFIs (experimental)
+## 8. RFI inspection list, request tickets and Today's RFIs
 
 The daily RFI summary list that WPC posts for the next day's inspections can be made in the app, in the same layout as the Excel list: No., RFI reference no., issued date, inspection date, description, location, PIC and time of inspection.
 
-The **RFI inspection list** button is on the main screen, under Report details, when the team is **WPC**. The screen has two steps at the top: **1 RFIs** (dates and the RFIs, with *Requests* for late or extra inspections first) and **2 Share** (the PDF first, then other formats; *Layout and options* and the optional *Visual board* fold underneath). **Colour by zone** (under *Layout and options*) puts a coloured stripe and a legend by zone on the Schedule layouts and the board. Other teams can switch it on in Setup → *Experimental features*.
+The **RFI inspection list** button is on the main screen, under Report details, when the team is **WPC**. The screen has two steps at the top: **1 RFIs** (dates and the RFIs, with *Requests* for late or extra inspections first) and **2 Share** (the PDF first, then other formats; *Layout and options* and the optional *Visual board* fold underneath). **Colour by zone** (under *Layout and options*) puts a coloured stripe and a legend by zone on the Schedule layouts and the board. Other teams can switch it on in Setup → *Optional features*.
 
 <p><img src="guide/rfi_list_button.png" alt="Main screen for team WPC with the RFI inspection list button under Report details" width="300"></p>
 
@@ -397,33 +405,35 @@ The **Scan** button (top of the screen, beside Register) reads the QR codes the 
 - **Load from a PDF:** an RFI list or board PDF goes to *Today's RFIs*; a report PDF goes to your Register.
 - **Links:** tapping the link in the message opens the app at the same place. On an iPhone with the app on the Home Screen, the link may open in Safari instead; then use *Scan from image*.
 
-## 10. Experimental features
+## 10. Optional features
 
-Experimental features are working, but still being tried during the pilot. Tell us at the pilot review whether to keep, change or remove them.
+These features were tried during the pilot and are now part of the app. Each one can be hidden in **Setup → Optional features** (or left off) if you do not use it; hiding a feature keeps your data.
 
 | Feature | Where | Default |
 | --- | --- | --- |
-| Drawings and references | Photo card → *+ Drawing / ref.*; Setup → *Experimental features* | Shown |
+| Drawings and references | Photo card → *+ Drawing / ref.*; Setup → *Optional features* | Shown |
 | Alignment diagram and structure lines | Report screen → *Include alignment diagram* | Off |
 | Period report (week or month) | Report details → *Report type* | Daily |
 | Word document (report, RFI photo record, RFI list) | *Save Word* / *Share Word* buttons | – |
-| Scan a document or page | A button beside *Take photo* and a tile in Quick post; Setup → *Experimental features* switches it off | On |
-| RFI inspection list | Main screen for WPC; Setup → *Experimental features* | WPC only |
+| Scan a document or page | A button beside *Take photo* and a tile in Quick post; Setup → *Optional features* switches it off | On |
+| RFI inspection list | Main screen for WPC; Setup → *Optional features* | WPC only |
 | RFI list line diagram and structure lines | RFI inspection list → *List options* | Off |
 | RFI request tickets, board, Schedule layout and Today's RFIs | RFI inspection list; main screen after loading a list | Table layout |
 
-**Scan a document or page (experimental, on by default).** For a letter, a method statement or a page of a drawing book that belongs with the photos:
+**Scan a document or page (on by default).** For a letter, a method statement or a page of a drawing book that belongs with the photos:
 
-1. Tap **Scan a document or page** under *Take photo* (or *Scan page* in Quick post). Setup → *Experimental features* switches it off.
+1. Tap **Scan a document or page** under *Take photo* (or *Scan page* in Quick post). Setup → *Optional features* switches it off.
 2. Take a photo of the page, as flat and square-on as you can, with the whole page in view and a different colour behind it.
 3. The app looks for the page and puts the four round handles on its corners. Drag any handle that is off. If the page could not be found (for example white paper on a white table), drag the handles yourself, or tap **Find the page again** after turning the photo with **Rotate**.
 4. Tap **Next**.
 5. Check the straightened page. Choose the look: *Clean* (default, keeps colour and fine detail and evens out shadows), *Grey*, *Black and white* (like a photocopy, but harsh on small print) or *Original*. If it is too dark, pale or hard, use the **Brightness** and **Contrast** sliders (**Reset sliders** puts them back). **Add to report** keeps it; **Adjust corners** goes back. **Retake photo** starts again; *Use the whole photo* skips the straightening.
 6. The page is added as a photo with the tag *Scanned page*. Tag it like any other photo. It prints in the report like a photo.
 
-<p><img src="guide/setup_exp.png" alt="Setup, Experimental features: Show the RFI inspection list, Show Drawing references, and the Drawing library button" width="300"></p>
+<p><img src="guide/setup_exp.png" alt="Setup, Optional features: Show the RFI inspection list, Show Drawing references, and the Drawing library button" width="300"></p>
 
 **New in 1.2.7, in short:** a coloured chip on a photo card (*Needs activity*, *Needs location*) shows what still blocks that photo; typing `71775` in a chainage box gives `71+775`; **Chainage to** appears only when you tap *+ Chainage to* (photo card, Quick post, Tag selected, RFI request); the RFI request sheet has *On the alignment | Elsewhere*; the report screen is grouped into *Page layout* and *Save or share*; the **◐** button in the top bar changes the screen theme (Auto, Dark, Light, Sunlight, which is black on white for reading outdoors); a request still waiting in *My requests* has an **Edit** button (same ticket no., *Rev. 1*); Setup → *About and licences* lists the open-source parts the app uses.
+
+**New in 1.3.0, the stable release:** tagged photos fold to one line (**Done** on each card); progress, drawings and remarks sit under **More** on the card; Report details show as one line once filled in; the phone's **Back** button closes the open screen (Setup, the report screen, a preview) instead of leaving the app; Preview / Save PDF / Save & share stay at the bottom of the report screen; the screen theme (Auto, Dark, Light, Sunlight) moved to **Setup → Screen**; the *Experimental* labels are gone.
 
 ## 11. Updates, feedback and common problems
 
@@ -435,7 +445,7 @@ Experimental features are working, but still being tried during the pilot. Tell 
 
 **Feedback:** Setup → **Send feedback on WhatsApp** opens a message with the app version and your phone type already filled in. Add what you tried to do, what happened and a screenshot, then post it in the WP12 RFI coordination group.
 
-<p><img src="guide/setup.png" alt="Setup: Help and feedback, with Send feedback on WhatsApp, User guide and What changed" width="300"></p>
+<p><img src="guide/setup.png" alt="Setup: Screen (theme), Help and feedback, with Send feedback on WhatsApp, User guide and What changed" width="300"></p>
 
 | Problem | What to do |
 | --- | --- |
@@ -452,6 +462,6 @@ Experimental features are working, but still being tried during the pilot. Tell 
 
 ---
 
-The pilot and rollout plan is in [ROADMAP.md](ROADMAP.md).
+The rollout plan and what comes next (version 1.4) are in [ROADMAP.md](ROADMAP.md).
 
    - **Visual board (optional)**: the list as clean pages in time order, up to 8 RFIs per page (a long list gives several pages), each with an alignment card marking every RFI's list no. at its chainage. **Share images** (or **Save images**) sends the pages with a message that has the list as text and a **link** that loads it in the app (*Today's RFIs*, below); **Save board PDF** / **Share board PDF** is the same pages as one document.

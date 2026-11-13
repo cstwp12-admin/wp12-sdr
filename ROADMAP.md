@@ -1,61 +1,63 @@
 # Roadmap
 
-Plan for the WP12 Site Photo Report, from pilot test to use by all CST, WPC and SOR site staff. Dates are targets and may move; changes are noted in the [change log](CHANGELOG.md).
+Plan for the WP12 Site Photo Report after the pilot: the stable release, the rollout to all CST, WPC and SOR site staff, and what comes next. Dates are targets and may move; changes are noted in the [change log](CHANGELOG.md).
 
-## v1.2.8 maintenance update
+## Where we are: version 1.3.0, the stable release
 
-This release adds save-before-share PDF handling, shorter team/month/type folders where supported, persistent retry controls, offline PDF dependencies, accurate page counts, a remembered summary-table choice, Copy reference and documentation help links. The public documentation homepage and the app keep separate addresses; installed shortcuts and existing QR/loading links keep opening the app. Phone-specific folder and sharing behavior still needs checking on Android Chrome and iPhone Safari before rollout.
+The pilot ran from 12 October to 13 November 2026 on versions 1.2.3 to 1.2.8 and was judged successful ([the pilot in numbers](posts/2026-11-13-pilot-results.md)). Version 1.3.0 closes it:
 
-## Pilot and rollout, Oct – Dec 2026
+- the features tried during the pilot are part of the app; the *Experimental* labels are gone, and Setup → **Optional features** hides the ones a person does not use;
+- tidier screens: one line per tagged photo (**Done** on each card), progress, drawings and remarks under **More**, Report details as one line once filled in, the phone's **Back** button closes the open screen, Preview / Save PDF / Save & share at the bottom of the report screen, the screen theme in Setup → Screen;
+- no change to stored data: drafts, photos, the Register, RFI lists and request tickets made in earlier versions carry over (checked by an upgrade test from 1.2.8).
 
-| Phase | Dates | What happens | Moves on when |
+From 1.3.0 the app is maintained as a stable release: fixes come as 1.3.1, 1.3.2 …; new features wait for 1.4.
+
+## Rollout, Nov – Dec 2026
+
+| Phase | When | What happens | Moves on when |
 |---|---|---|---|
-| 1. Preparation | Fri 9 – Mon 12 Oct | v1.2.3 published and checked on iPhone, Android and laptop. Pilot users picked from CST and WPC. Hands-on briefing on Mon 12 Oct; everyone installs the app and makes a test report. | All pilot users have the app and have made a test report |
-| 2. Pilot | Tue 13 – Mon 26 Oct (2 weeks) | Pilot users make their daily report in the app and post its PDF in the WhatsApp group, in place of loose photos. RFI photo records from the first day. Mid-pilot check on Mon 19 Oct. Feedback and bugs posted in the existing WP12 RFI coordination WhatsApp group. | Reports on at least 8 of 10 working days per user, no data lost, no bug that stops a report being made |
-| 3. Pilot review discussion | Tue 27 Oct (one session) | CST and WPC pilot users go through the feedback and agree what is fixed now and what waits. | List of fixes for v1.3 agreed |
-| 4. Fix and improve | Wed 28 Oct – Tue 3 Nov | Fixes made and released as **v1.3**. Activity list and quick guide updated. | v1.3 published |
-| 5. Retrial | Wed 4 – Tue 10 Nov (1 week) | Same pilot group on v1.3; each fix confirmed with the person who reported it. Go / no-go meeting on Tue 10 Nov. | No blocking issues open; pilot users agree it is quicker than the old way |
-| 6. Full implementation | From Wed 11 Nov | App used by all CST, WPC and SOR site staff. Short briefing for each team. One-month review on Fri 11 Dec. | Then updated as needed, each change with a version number |
+| 1. Pilot | 12 Oct – 13 Nov (done) | 169 reports with 552 photos from 8 CST and 7 WPC users, and 31 RFIs with photo records; fixes released as 1.2.4 to 1.2.8. Results: [The pilot in numbers](posts/2026-11-13-pilot-results.md) | Pilot judged successful |
+| 2. Stable release | Nov 2026 | 1.3.0 checked on an Android phone, an iPhone and a laptop (Save PDF, Save & share, Preview offline, Scan, an RFI photo record, the Back button), then published | All checks done on the three devices |
+| 3. Full use | After 1.3.0 is published | All CST, WPC and SOR site staff use the app. Short briefing for each team with the one-page guide | Each team has made reports for a week |
+| 4. One-month review | Fri 11 Dec 2026 | Feedback gathered; the 1.4 list confirmed | List agreed |
 
 ## How feedback is handled
 
 | Priority | Meaning | Dealt with |
 |---|---|---|
-| Must fix | Stops a report being made, loses data, or prints wrong information (chainage, BQ, RFI) | Within 1–2 days during the pilot |
-| Should fix | Slows people down or confuses them, but there is a way round it | In v1.3 |
+| Must fix | Stops a report being made, loses data, or prints wrong information (chainage, BQ, RFI) | Within 1–2 days, as 1.3.1, 1.3.2 … |
+| Should fix | Slows people down or confuses them, but there is a way round it | In the next 1.3.x or in 1.4 |
 | Later | A new feature or a nice-to-have | Added to the list below |
 
-## Future features under consideration
+## Version 1.4: planned
+
+Version 1.4 is the first feature release after go-live. Each item is built behind a switch, tried with a few users first, and only then made the default. The details, with a picture of each, are in the post [What's coming in version 1.4](posts/2026-11-12-whats-next-1-4.md).
+
+| Feature | What it gives |
+|---|---|
+| New main screen with tabs | *Report*, *RFI* and *Register* tabs at the bottom of the screen, so each job has its own place. The classic layout stays available in Setup while people get used to it |
+| RFI tab | Everything about inspections in one place: Today's RFIs, the RFI inspection list, request tickets and the RFI photo records |
+| Photo mark-up and crop | Rotate, crop, and draw an arrow, a circle or a short note on a photo, to point at the defect or item |
+| Favourite activities | The activities a person uses most sit at the top of the activity list |
+| Report type and subject | *Daily progress*, *Inspection*, *Site observation* or *Site visit*, plus an optional subject (e.g. *Bored piling*), in the PDF title and file name |
+| Cover page (optional) | A first page with the preparer, a contents list, a summary and the report record QR code |
+| Register filters and weekly summary | Filter the Register by chainage range, zone, activity or status, and make a one-page weekly summary |
+| First-run setup | Three short steps the first time the app opens: team, name and initials, caption language |
+
+## Later
 
 Features are added only when users ask for them.
 
-| Feature | What it gives | When |
-|---|---|---|
-| Report type (daily progress, inspection, site observation, site visit) | The PDF title and file name show what the report is for | Soon after go-live |
-| Mark-up on photos (arrow, circle, short note) | Points to the defect or item in the photo itself | Soon after go-live |
-| Favourite activities per user | The activities a person uses most sit at the top of the list | Soon after go-live |
-| Next-day RFI inspection list (experimental in v1.2.3) | WPC prepares the daily RFI summary list in the app (paste from Excel or add one by one) and shares it as a PDF in the Excel list's layout | Feedback from WPC at the pilot review: keep, adjust the format, or remove |
-| Shared team register (Google Sheet) | One register for all reports, without collecting CSVs by hand | When a team asks for it |
-| Site observation memo | Turns selected photos into a site memo draft with photo attachments | Later |
-| Photo map by chainage | Photos for a period on a strip map or map view | Later |
-| Period report (experimental in v1.2.4) | One report for a week or month from photos collected over several days: progress table, then photos day by day | Feedback at the pilot review. Next step: compile a period report from several people's daily ZIPs (*report_data.json*) |
-| Alignment diagram (experimental in v1.2.3) | A line from the start to the end chainage with the zones, showing where each photo was taken, on the daily report and RFI photo record. Optional structure lines under it (bridges, pipe culverts, box culverts, junction culverts, RS walls), each ticked on its own | Feedback at the pilot review: which structure lines are used |
-| Alignment diagram: zoomed detail | A zoomed strip of the day's chainage range so photos close together are shown separately, with the structures in that range named in full | v1.3, if the pilot finds the diagram useful |
-| Alignment diagram preview | A small version of the diagram on the report screen, to check markers before sharing | v1.3 |
-| Diagram markers coloured by status | e.g. *Rectification required* in red, *Inspected* in green, with a one-line legend | v1.3 |
-| Register filter by chainage range or zone | e.g. every photo between CH 70+000 and 71+000 over the pilot weeks | v1.3 |
-| Weather by period | Optional time periods beside AM / PM, e.g. *08–10 Fine · 11–14 Heavy rain* | To be discussed at the pilot review |
-| Level / layer as its own field | Filter the register by berm level or layer, e.g. every *Berm 3* inspection over a chainage range | After the pilot, if needed |
-| Other work packages | A choice of project setups (WP12, WP13, …) from one app | When another package adopts it |
-| More photo layouts | *1 per page* (fit to the page) for defects and close-ups, and a *photo log* layout (photo left, caption table right, 3 per page); a choice to show the whole photo or fill the frame | v1.3 |
-| Report subject | An optional subject (e.g. *Bored piling*, *Safety observation*) under the title and in the file name, for teams that send separate reports by activity on the same day | v1.3 |
-| Location strip (v1.2.5, on by default) | A small line of the whole alignment on each photo with a marker at its chainage. Next step: a zoomed snippet (about ±500 m with nearby structures) | Feedback at the pilot review |
-| RFI list line diagram (experimental in v1.2.5) | Inspection locations and times along the alignment above the RFI summary list | Feedback from WPC at the pilot review |
-| Quick post, save to phone, RFI list steps (v1.2.6) | Snap, caption and share to WhatsApp in one screen; the photos also go into the day's report | Feedback at the pilot review: which caption style people use |
-| QR codes for sharing information (v1.2.6) | RFI request tickets, the RFI list as a board with a QR code (Today's RFIs), the report record on page 1 and Register → Import PDF | Next: dashboard and weekly / monthly summary from the Register (v1.3) |
-| Scan a document (experimental in v1.2.6, finds the page by itself and is on by default in v1.2.7) | Photograph a page; the corners are found by the app and can be dragged; clean, grey, black and white or original look with brightness and contrast; preview; added as a *Scanned page* photo | Feedback at the pilot review: how often the corners need correcting. Next step (v1.3): better detection on paper that is the same colour as the table |
-| Back button, "Same as above" clone and tidier photo cards (planned for the next batch) | The phone's Back button closes the open screen first; secondary fields folded on the card; a one-tap copy of the previous photo's tags | After the pilot review |
-| Video post | Share a short video with its caption as the message and a title card (a frame with the caption and location strip); later, the caption burned into the video | After the pilot review, in stages |
-| Photo editor | Rotate, fit / fill, crop and mark-up (arrow, circle, short note) on a photo; zoom in the drawing snippet editor | v1.3 |
-| Report cover page | Optional cover with the preparer, a table of contents, the report record QR code and a summary | v1.3 |
-| App name and look | A short app name with a plain descriptor (site photo reports and RFI records), icon and About screen; the web address stays the same | Decided during the pilot, applied in v1.3 for go-live |
+| Feature | What it gives |
+|---|---|
+| Alignment diagram: zoomed detail, preview and colours by status | A zoomed strip of the day's chainage range; a small preview on the report screen; *Rectification required* in red, *Inspected* in green |
+| More photo layouts | *1 per page* for defects and close-ups, and a *photo log* layout (photo left, caption table right, 3 per page) |
+| Shared team register (Google Sheet) | One register for all reports, without collecting CSVs by hand |
+| Compile a period report from several people | One weekly or monthly report from the daily ZIPs (*report_data.json*) of a team |
+| Site observation memo | Turns selected photos into a site memo draft with photo attachments |
+| Photo map by chainage | Photos for a period on a strip map or map view |
+| Weather by period | Optional time periods beside AM / PM, e.g. *08–10 Fine · 11–14 Heavy rain* |
+| Level / layer as its own field | Filter the register by berm level or layer |
+| Video post | A short video with its caption as the message and a title card |
+| Scan a document: better page finding | Better detection on paper that is the same colour as the table |
+| Other work packages | A choice of project setups (WP12, WP13, …) from one app |

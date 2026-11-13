@@ -94,59 +94,53 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 @media print{.top,nav.side,aside.toc,.pn,footer .no-print{display:none}.layout{display:block}body{background:#fff}}
 </style></head><body>
 <header class="top"><button class="btn menu" id="menu" type="button" aria-label="Menu">☰</button>
-<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.2.8</span><span class="sp"></span>
+<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.0</span><span class="sp"></span>
 <input type="search" id="q" style="flex:0 1 auto" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off"><div id="res"></div>
 <button class="btn" id="theme" type="button" aria-label="Light or dark">◐</button><a class="btn acc hide-s" href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></header>
-<div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p" href="user-guide.html">User guide</a><a class="p on" href="roadmap.html">Roadmap</a><ol><li><a href="#v128-maintenance-update">v1.2.8 maintenance update</a></li><li><a href="#pilot-and-rollout-oct-dec-2026">Pilot and rollout, Oct – Dec 2026</a></li><li><a href="#how-feedback-is-handled">How feedback is handled</a></li><li><a href="#future-features-under-consideration">Future features under consideration</a></li></ol><a class="p" href="changelog.html">What changed</a><a class="p" href="licences.html">Licences</a></nav>
-<main><article><h1>Roadmap</h1><p class=lead>What is planned and what is being tried</p><p>Plan for the WP12 Site Photo Report, from pilot test to use by all CST, WPC and SOR site staff. Dates are targets and may move; changes are noted in the <a href="changelog.html">change log</a>.</p>
-<h2 id="v128-maintenance-update">v1.2.8 maintenance update</h2>
-<p>This release adds save-before-share PDF handling, shorter team/month/type folders where supported, persistent retry controls, offline PDF dependencies, accurate page counts, a remembered summary-table choice, Copy reference and documentation help links. The public documentation homepage and the app keep separate addresses; installed shortcuts and existing QR/loading links keep opening the app. Phone-specific folder and sharing behavior still needs checking on Android Chrome and iPhone Safari before rollout.</p>
-<h2 id="pilot-and-rollout-oct-dec-2026">Pilot and rollout, Oct – Dec 2026</h2>
+<div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p" href="user-guide.html">User guide</a><a class="p on" href="roadmap.html">Roadmap</a><ol><li><a href="#where-we-are-version-130-the-stable-release">Where we are: version 1.3.0, the stable release</a></li><li><a href="#rollout-nov-dec-2026">Rollout, Nov – Dec 2026</a></li><li><a href="#how-feedback-is-handled">How feedback is handled</a></li><li><a href="#version-14-planned">Version 1.4: planned</a></li><li><a href="#later">Later</a></li></ol><a class="p" href="changelog.html">What changed</a><a class="p" href="licences.html">Licences</a></nav>
+<main><article><h1>Roadmap</h1><p class=lead>What is planned and what is being tried</p><p>Plan for the WP12 Site Photo Report after the pilot: the stable release, the rollout to all CST, WPC and SOR site staff, and what comes next. Dates are targets and may move; changes are noted in the <a href="changelog.html">change log</a>.</p>
+<h2 id="where-we-are-version-130-the-stable-release">Where we are: version 1.3.0, the stable release</h2>
+<p>The pilot ran from 12 October to 13 November 2026 on versions 1.2.3 to 1.2.8 and was judged successful (<a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-11-13-pilot-results.md">the pilot in numbers</a>). Version 1.3.0 closes it:</p>
+<ul>
+<li>the features tried during the pilot are part of the app; the <em>Experimental</em> labels are gone, and Setup → <strong>Optional features</strong> hides the ones a person does not use;</li>
+<li>tidier screens: one line per tagged photo (<strong>Done</strong> on each card), progress, drawings and remarks under <strong>More</strong>, Report details as one line once filled in, the phone's <strong>Back</strong> button closes the open screen, Preview / Save PDF / Save &amp; share at the bottom of the report screen, the screen theme in Setup → Screen;</li>
+<li>no change to stored data: drafts, photos, the Register, RFI lists and request tickets made in earlier versions carry over (checked by an upgrade test from 1.2.8).</li>
+</ul>
+<p>From 1.3.0 the app is maintained as a stable release: fixes come as 1.3.1, 1.3.2 …; new features wait for 1.4.</p>
+<h2 id="rollout-nov-dec-2026">Rollout, Nov – Dec 2026</h2>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Phase</th>
-<th>Dates</th>
+<th>When</th>
 <th>What happens</th>
 <th>Moves on when</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1. Preparation</td>
-<td>Fri 9 – Mon 12 Oct</td>
-<td>v1.2.3 published and checked on iPhone, Android and laptop. Pilot users picked from CST and WPC. Hands-on briefing on Mon 12 Oct; everyone installs the app and makes a test report.</td>
-<td>All pilot users have the app and have made a test report</td>
+<td>1. Pilot</td>
+<td>12 Oct – 13 Nov (done)</td>
+<td>169 reports with 552 photos from 8 CST and 7 WPC users, and 31 RFIs with photo records; fixes released as 1.2.4 to 1.2.8. Results: <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-11-13-pilot-results.md">The pilot in numbers</a></td>
+<td>Pilot judged successful</td>
 </tr>
 <tr>
-<td>2. Pilot</td>
-<td>Tue 13 – Mon 26 Oct (2 weeks)</td>
-<td>Pilot users make their daily report in the app and post its PDF in the WhatsApp group, in place of loose photos. RFI photo records from the first day. Mid-pilot check on Mon 19 Oct. Feedback and bugs posted in the existing WP12 RFI coordination WhatsApp group.</td>
-<td>Reports on at least 8 of 10 working days per user, no data lost, no bug that stops a report being made</td>
+<td>2. Stable release</td>
+<td>Nov 2026</td>
+<td>1.3.0 checked on an Android phone, an iPhone and a laptop (Save PDF, Save &amp; share, Preview offline, Scan, an RFI photo record, the Back button), then published</td>
+<td>All checks done on the three devices</td>
 </tr>
 <tr>
-<td>3. Pilot review discussion</td>
-<td>Tue 27 Oct (one session)</td>
-<td>CST and WPC pilot users go through the feedback and agree what is fixed now and what waits.</td>
-<td>List of fixes for v1.3 agreed</td>
+<td>3. Full use</td>
+<td>After 1.3.0 is published</td>
+<td>All CST, WPC and SOR site staff use the app. Short briefing for each team with the one-page guide</td>
+<td>Each team has made reports for a week</td>
 </tr>
 <tr>
-<td>4. Fix and improve</td>
-<td>Wed 28 Oct – Tue 3 Nov</td>
-<td>Fixes made and released as <strong>v1.3</strong>. Activity list and quick guide updated.</td>
-<td>v1.3 published</td>
-</tr>
-<tr>
-<td>5. Retrial</td>
-<td>Wed 4 – Tue 10 Nov (1 week)</td>
-<td>Same pilot group on v1.3; each fix confirmed with the person who reported it. Go / no-go meeting on Tue 10 Nov.</td>
-<td>No blocking issues open; pilot users agree it is quicker than the old way</td>
-</tr>
-<tr>
-<td>6. Full implementation</td>
-<td>From Wed 11 Nov</td>
-<td>App used by all CST, WPC and SOR site staff. Short briefing for each team. One-month review on Fri 11 Dec.</td>
-<td>Then updated as needed, each change with a version number</td>
+<td>4. One-month review</td>
+<td>Fri 11 Dec 2026</td>
+<td>Feedback gathered; the 1.4 list confirmed</td>
+<td>List agreed</td>
 </tr>
 </tbody>
 </table></div>
@@ -163,12 +157,12 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <tr>
 <td>Must fix</td>
 <td>Stops a report being made, loses data, or prints wrong information (chainage, BQ, RFI)</td>
-<td>Within 1–2 days during the pilot</td>
+<td>Within 1–2 days, as 1.3.1, 1.3.2 …</td>
 </tr>
 <tr>
 <td>Should fix</td>
 <td>Slows people down or confuses them, but there is a way round it</td>
-<td>In v1.3</td>
+<td>In the next 1.3.x or in 1.4</td>
 </tr>
 <tr>
 <td>Later</td>
@@ -177,162 +171,109 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </tr>
 </tbody>
 </table></div>
-<h2 id="future-features-under-consideration">Future features under consideration</h2>
+<h2 id="version-14-planned">Version 1.4: planned</h2>
+<p>Version 1.4 is the first feature release after go-live. Each item is built behind a switch, tried with a few users first, and only then made the default. The details, with a picture of each, are in the post <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-11-12-whats-next-1-4.md">What's coming in version 1.4</a>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New main screen with tabs</td>
+<td><em>Report</em>, <em>RFI</em> and <em>Register</em> tabs at the bottom of the screen, so each job has its own place. The classic layout stays available in Setup while people get used to it</td>
+</tr>
+<tr>
+<td>RFI tab</td>
+<td>Everything about inspections in one place: Today's RFIs, the RFI inspection list, request tickets and the RFI photo records</td>
+</tr>
+<tr>
+<td>Photo mark-up and crop</td>
+<td>Rotate, crop, and draw an arrow, a circle or a short note on a photo, to point at the defect or item</td>
+</tr>
+<tr>
+<td>Favourite activities</td>
+<td>The activities a person uses most sit at the top of the activity list</td>
+</tr>
+<tr>
+<td>Report type and subject</td>
+<td><em>Daily progress</em>, <em>Inspection</em>, <em>Site observation</em> or <em>Site visit</em>, plus an optional subject (e.g. <em>Bored piling</em>), in the PDF title and file name</td>
+</tr>
+<tr>
+<td>Cover page (optional)</td>
+<td>A first page with the preparer, a contents list, a summary and the report record QR code</td>
+</tr>
+<tr>
+<td>Register filters and weekly summary</td>
+<td>Filter the Register by chainage range, zone, activity or status, and make a one-page weekly summary</td>
+</tr>
+<tr>
+<td>First-run setup</td>
+<td>Three short steps the first time the app opens: team, name and initials, caption language</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="later">Later</h2>
 <p>Features are added only when users ask for them.</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Feature</th>
 <th>What it gives</th>
-<th>When</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Report type (daily progress, inspection, site observation, site visit)</td>
-<td>The PDF title and file name show what the report is for</td>
-<td>Soon after go-live</td>
+<td>Alignment diagram: zoomed detail, preview and colours by status</td>
+<td>A zoomed strip of the day's chainage range; a small preview on the report screen; <em>Rectification required</em> in red, <em>Inspected</em> in green</td>
 </tr>
 <tr>
-<td>Mark-up on photos (arrow, circle, short note)</td>
-<td>Points to the defect or item in the photo itself</td>
-<td>Soon after go-live</td>
-</tr>
-<tr>
-<td>Favourite activities per user</td>
-<td>The activities a person uses most sit at the top of the list</td>
-<td>Soon after go-live</td>
-</tr>
-<tr>
-<td>Next-day RFI inspection list (experimental in v1.2.3)</td>
-<td>WPC prepares the daily RFI summary list in the app (paste from Excel or add one by one) and shares it as a PDF in the Excel list's layout</td>
-<td>Feedback from WPC at the pilot review: keep, adjust the format, or remove</td>
+<td>More photo layouts</td>
+<td><em>1 per page</em> for defects and close-ups, and a <em>photo log</em> layout (photo left, caption table right, 3 per page)</td>
 </tr>
 <tr>
 <td>Shared team register (Google Sheet)</td>
 <td>One register for all reports, without collecting CSVs by hand</td>
-<td>When a team asks for it</td>
+</tr>
+<tr>
+<td>Compile a period report from several people</td>
+<td>One weekly or monthly report from the daily ZIPs (<em>report_data.json</em>) of a team</td>
 </tr>
 <tr>
 <td>Site observation memo</td>
 <td>Turns selected photos into a site memo draft with photo attachments</td>
-<td>Later</td>
 </tr>
 <tr>
 <td>Photo map by chainage</td>
 <td>Photos for a period on a strip map or map view</td>
-<td>Later</td>
-</tr>
-<tr>
-<td>Period report (experimental in v1.2.4)</td>
-<td>One report for a week or month from photos collected over several days: progress table, then photos day by day</td>
-<td>Feedback at the pilot review. Next step: compile a period report from several people's daily ZIPs (<em>report_data.json</em>)</td>
-</tr>
-<tr>
-<td>Alignment diagram (experimental in v1.2.3)</td>
-<td>A line from the start to the end chainage with the zones, showing where each photo was taken, on the daily report and RFI photo record. Optional structure lines under it (bridges, pipe culverts, box culverts, junction culverts, RS walls), each ticked on its own</td>
-<td>Feedback at the pilot review: which structure lines are used</td>
-</tr>
-<tr>
-<td>Alignment diagram: zoomed detail</td>
-<td>A zoomed strip of the day's chainage range so photos close together are shown separately, with the structures in that range named in full</td>
-<td>v1.3, if the pilot finds the diagram useful</td>
-</tr>
-<tr>
-<td>Alignment diagram preview</td>
-<td>A small version of the diagram on the report screen, to check markers before sharing</td>
-<td>v1.3</td>
-</tr>
-<tr>
-<td>Diagram markers coloured by status</td>
-<td>e.g. <em>Rectification required</em> in red, <em>Inspected</em> in green, with a one-line legend</td>
-<td>v1.3</td>
-</tr>
-<tr>
-<td>Register filter by chainage range or zone</td>
-<td>e.g. every photo between CH 70+000 and 71+000 over the pilot weeks</td>
-<td>v1.3</td>
 </tr>
 <tr>
 <td>Weather by period</td>
 <td>Optional time periods beside AM / PM, e.g. <em>08–10 Fine · 11–14 Heavy rain</em></td>
-<td>To be discussed at the pilot review</td>
 </tr>
 <tr>
 <td>Level / layer as its own field</td>
-<td>Filter the register by berm level or layer, e.g. every <em>Berm 3</em> inspection over a chainage range</td>
-<td>After the pilot, if needed</td>
+<td>Filter the register by berm level or layer</td>
+</tr>
+<tr>
+<td>Video post</td>
+<td>A short video with its caption as the message and a title card</td>
+</tr>
+<tr>
+<td>Scan a document: better page finding</td>
+<td>Better detection on paper that is the same colour as the table</td>
 </tr>
 <tr>
 <td>Other work packages</td>
 <td>A choice of project setups (WP12, WP13, …) from one app</td>
-<td>When another package adopts it</td>
-</tr>
-<tr>
-<td>More photo layouts</td>
-<td><em>1 per page</em> (fit to the page) for defects and close-ups, and a <em>photo log</em> layout (photo left, caption table right, 3 per page); a choice to show the whole photo or fill the frame</td>
-<td>v1.3</td>
-</tr>
-<tr>
-<td>Report subject</td>
-<td>An optional subject (e.g. <em>Bored piling</em>, <em>Safety observation</em>) under the title and in the file name, for teams that send separate reports by activity on the same day</td>
-<td>v1.3</td>
-</tr>
-<tr>
-<td>Location strip (v1.2.5, on by default)</td>
-<td>A small line of the whole alignment on each photo with a marker at its chainage. Next step: a zoomed snippet (about ±500 m with nearby structures)</td>
-<td>Feedback at the pilot review</td>
-</tr>
-<tr>
-<td>RFI list line diagram (experimental in v1.2.5)</td>
-<td>Inspection locations and times along the alignment above the RFI summary list</td>
-<td>Feedback from WPC at the pilot review</td>
-</tr>
-<tr>
-<td>Quick post, save to phone, RFI list steps (v1.2.6)</td>
-<td>Snap, caption and share to WhatsApp in one screen; the photos also go into the day's report</td>
-<td>Feedback at the pilot review: which caption style people use</td>
-</tr>
-<tr>
-<td>QR codes for sharing information (v1.2.6)</td>
-<td>RFI request tickets, the RFI list as a board with a QR code (Today's RFIs), the report record on page 1 and Register → Import PDF</td>
-<td>Next: dashboard and weekly / monthly summary from the Register (v1.3)</td>
-</tr>
-<tr>
-<td>Scan a document (experimental in v1.2.6, finds the page by itself and is on by default in v1.2.7)</td>
-<td>Photograph a page; the corners are found by the app and can be dragged; clean, grey, black and white or original look with brightness and contrast; preview; added as a <em>Scanned page</em> photo</td>
-<td>Feedback at the pilot review: how often the corners need correcting. Next step (v1.3): better detection on paper that is the same colour as the table</td>
-</tr>
-<tr>
-<td>Back button, "Same as above" clone and tidier photo cards (planned for the next batch)</td>
-<td>The phone's Back button closes the open screen first; secondary fields folded on the card; a one-tap copy of the previous photo's tags</td>
-<td>After the pilot review</td>
-</tr>
-<tr>
-<td>Video post</td>
-<td>Share a short video with its caption as the message and a title card (a frame with the caption and location strip); later, the caption burned into the video</td>
-<td>After the pilot review, in stages</td>
-</tr>
-<tr>
-<td>Photo editor</td>
-<td>Rotate, fit / fill, crop and mark-up (arrow, circle, short note) on a photo; zoom in the drawing snippet editor</td>
-<td>v1.3</td>
-</tr>
-<tr>
-<td>Report cover page</td>
-<td>Optional cover with the preparer, a table of contents, the report record QR code and a summary</td>
-<td>v1.3</td>
-</tr>
-<tr>
-<td>App name and look</td>
-<td>A short app name with a plain descriptor (site photo reports and RFI records), icon and About screen; the web address stays the same</td>
-<td>Decided during the pilot, applied in v1.3 for go-live</td>
 </tr>
 </tbody>
 </table></div>
 <div class="pn"><a href="user-guide.html"><small>Previous</small><b>User guide</b></a><a href="changelog.html"><small>Next</small><b>What changed</b></a></div>
 <footer><span>Made by WPN.</span><span><a href="licences.html">Licences</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr">Repository</a> · <a href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></span></footer></article></main>
-<aside class="toc"><b>On this page</b><a href="#v128-maintenance-update">v1.2.8 maintenance update</a><a href="#pilot-and-rollout-oct-dec-2026">Pilot and rollout, Oct – Dec 2026</a><a href="#how-feedback-is-handled">How feedback is handled</a><a href="#future-features-under-consideration">Future features under consideration</a></aside></div><script>
+<aside class="toc"><b>On this page</b><a href="#where-we-are-version-130-the-stable-release">Where we are: version 1.3.0, the stable release</a><a href="#rollout-nov-dec-2026">Rollout, Nov – Dec 2026</a><a href="#how-feedback-is-handled">How feedback is handled</a><a href="#version-14-planned">Version 1.4: planned</a><a href="#later">Later</a></aside></div><script>
 (function(){
 var d=document,b=d.body,r=d.documentElement;
 try{var t=localStorage.getItem('wp12doc-theme');if(t)r.setAttribute('data-theme',t)}catch(e){}

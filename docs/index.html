@@ -94,7 +94,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 @media print{.top,nav.side,aside.toc,.pn,footer .no-print{display:none}.layout{display:block}body{background:#fff}}
 </style></head><body>
 <header class="top"><button class="btn menu" id="menu" type="button" aria-label="Menu">☰</button>
-<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.2.8</span><span class="sp"></span>
+<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.0</span><span class="sp"></span>
 <input type="search" id="q" style="flex:0 1 auto" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off"><div id="res"></div>
 <button class="btn" id="theme" type="button" aria-label="Light or dark">◐</button><a class="btn acc hide-s" href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></header>
 <div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p on" href="index.html">Home</a><ol><li><a href="#what-it-is-for">What it is for</a></li><li><a href="#what-it-does">What it does</a></li><li><a href="#getting-started">Getting started</a></li><li><a href="#daily-use">Daily use</a></li><li><a href="#records-and-data">Records and data</a></li><li><a href="#accuracy-notes">Accuracy notes</a></li><li><a href="#updating-the-setup">Updating the setup</a></li><li><a href="#using-it-on-other-work-packages">Using it on other work packages</a></li><li><a href="#user-guide-version-history-and-roadmap">User guide, version history and roadmap</a></li><li><a href="#files">Files</a></li><li><a href="#ringkasan-bm">Ringkasan (BM)</a></li></ol><a class="p" href="user-guide.html">User guide</a><a class="p" href="roadmap.html">Roadmap</a><a class="p" href="changelog.html">What changed</a><a class="p" href="licences.html">Licences</a></nav>
@@ -110,7 +110,8 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <p>Take or add the day's photos, tag each one with the activity (BQ item), chainage, structure and RFI number, then produce a captioned PDF report and photo set to share on WhatsApp and keep on record. It works on iPhone, Android and laptop, in the browser, with nothing to install from an app store.</p>
 <p><strong>Project homepage:</strong> <a href="https://cstwp12-admin.github.io/wp12-sdr/docs/index.html">WP12 SDR documentation</a>.</p>
 <p><strong>Open the app:</strong> <a href="https://cstwp12-admin.github.io/wp12-sdr/">cstwp12-admin.github.io/wp12-sdr</a> <strong>New to the app?</strong> Read the <a href="user-guide.html">user guide</a>.</p>
-<p><strong>News:</strong> <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-10-13-effective-daily-reporting.md">Effective daily reporting with the app (v1.2.5)</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-10-12-pilot-starts.md">The pilot starts on 13 October</a></p>
+<p><strong>Status:</strong> version 1.3.0, the first stable release after the October 2026 pilot.</p>
+<p><strong>News:</strong> <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-11-13-pilot-results.md">The pilot in numbers: report card</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-11-12-whats-next-1-4.md">What's coming in version 1.4</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-10-22-rfi-photo-records.md">From site photos to an RFI photo record: a worked example</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-10-13-effective-daily-reporting.md">Effective daily reporting with the app (v1.2.5)</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/posts/2026-10-12-pilot-starts.md">The pilot starts on 13 October</a></p>
 <p>
   <img loading="lazy" src="../screenshot-app.png" alt="The app on a phone: report details, photo list with GPS chainage and activity" width="280">
   &nbsp;
@@ -185,6 +186,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <td>Photos are in the order taken; <strong>Sort by chainage</strong> puts them in order along the alignment instead, matching the diagram.</td>
 </tr>
 <tr>
+<td><strong>One line per tagged photo</strong></td>
+<td><strong>Done</strong> on a card folds it to one line (photo, activity, chainage, status); photos already tagged fold by themselves when more are added. Progress, drawings and remarks sit under <strong>More</strong> on the card. Report details show as one line once filled in. The phone's <strong>Back</strong> button closes the open screen instead of leaving the app.</td>
+</tr>
+<tr>
 <td><strong>Tag many photos at once</strong></td>
 <td>Select several photos and apply the same activity, chainage, side, status, RFI no. or remarks in one step. <strong>Same as previous</strong> copies the tags and remarks from the photo above, but keeps a photo's own GPS chainage.</td>
 </tr>
@@ -237,7 +242,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <td>One PDF per RFI no., set out to accompany the JKR Sabah <em>Request For Inspection</em> form (Arahan Jabatan Bil. 11/2026). It is an attachment, so it carries what the photos show: location, description, activities with their BQ / QC refs, structure and level, a photo index with each photo's status, comments, sign-off blocks for <strong>Prepared by (WPC)</strong> and <strong>Checked by (CST)</strong>, and the photos. The drawing reference, stage and result stay on the signed RFI form.</td>
 </tr>
 <tr>
-<td><strong>Alignment diagram (experimental)</strong></td>
+<td><strong>Alignment diagram</strong></td>
 <td>An optional line from CH 62+700 to 77+508 with the zones, showing where each photo was taken, with the length of each zone and the total length: above the line for LHS, on it for CL, below it for RHS. Photos close together share one marker, and a line under it gives the chainage range covered. Optional structure lines under it show the bridges, pipe culverts, box culverts, junction culverts and RS walls, each ticked on its own. Tick it on the report screen; it is added to page 1 of the daily report and of each RFI photo record.</td>
 </tr>
 <tr>
@@ -253,23 +258,23 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <td>A short list of activities and chainages to paste with the PDF.</td>
 </tr>
 <tr>
-<td><strong>Drawings and references (experimental)</strong></td>
+<td><strong>Drawings and references</strong></td>
 <td>Attach a snippet of a drawing (layout plan, structure detail, schedule), or of a memo, specification, letter or method statement, to a photo. Snippets are kept in a drawing library on the phone, suggested for photos at the same structure or chainage, named in the photo caption (<em>Drawing: D1 WD/JKR/WP12/…</em>) and printed on Drawing reference pages at the end of the report and the RFI photo record.</td>
 </tr>
 <tr>
-<td><strong>Scan a document (experimental, on by default)</strong></td>
-<td>Photograph a page; the app finds its corners, straightens it into a flat page, with a clean, grey, black-and-white or original look and brightness / contrast sliders, and shows a preview before it is added as a photo marked <em>Scanned page</em>. The button sits beside <em>Take photo</em> and in Quick post; Setup → Experimental features switches it off.</td>
+<td><strong>Scan a document (on by default)</strong></td>
+<td>Photograph a page; the app finds its corners, straightens it into a flat page, with a clean, grey, black-and-white or original look and brightness / contrast sliders, and shows a preview before it is added as a photo marked <em>Scanned page</em>. The button sits beside <em>Take photo</em> and in Quick post; Setup → Optional features switches it off.</td>
 </tr>
 <tr>
 <td><strong>Preview and Word</strong></td>
-<td><em>Preview</em> shows the PDF in the app before sharing. <em>Save Word</em> (experimental) saves the same report, RFI photo record or RFI inspection list as an editable Word file set out like the PDF.</td>
+<td><em>Preview</em> shows the PDF in the app before sharing. <em>Save Word</em> saves the same report, RFI photo record or RFI inspection list as an editable Word file set out like the PDF.</td>
 </tr>
 <tr>
-<td><strong>Period report (experimental)</strong></td>
+<td><strong>Period report</strong></td>
 <td>Report type <em>Period</em> keeps collecting photos over several days, then makes one report for the week or month: a progress table (latest status and progress for each activity and place), then the photos day by day.</td>
 </tr>
 <tr>
-<td><strong>RFI inspection list (experimental, for WPC)</strong></td>
+<td><strong>RFI inspection list (for WPC)</strong></td>
 <td>The daily RFI summary list for the next day's inspections: paste the rows from Excel or add RFIs one by one (with the activity list, chainage, structure, PIC and time), then share it as an A4 PDF in the same layout as the Excel list, as WhatsApp text or as a CSV. On the inspection day, RFI nos. typed on photo cards are suggested from the list, and the RFI photo record takes its description.</td>
 </tr>
 <tr>
@@ -384,7 +389,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </tr>
 <tr>
 <td><code>posts/</code></td>
-<td>News posts, e.g. the pilot announcement</td>
+<td>News posts: the pilot announcement, how-to posts, what comes next</td>
 </tr>
 <tr>
 <td><code>CHANGELOG.md</code></td>
@@ -392,7 +397,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </tr>
 <tr>
 <td><code>ROADMAP.md</code></td>
-<td>Pilot and rollout plan, future features</td>
+<td>Rollout plan, what comes in version 1.4, future features</td>
 </tr>
 <tr>
 <td><code>TEAM_REGISTER.md</code>, <code>Code.gs</code></td>

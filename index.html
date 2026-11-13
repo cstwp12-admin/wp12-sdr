@@ -95,7 +95,7 @@ select{appearance:auto}
 .listhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .listhead h2{font-size:19px}
 .dsl{display:grid;grid-template-columns:90px minmax(0,1fr) 36px;gap:8px;align-items:center}.dsl label{font-weight:600;font-size:14px}.dsl input{width:100%;accent-color:var(--accent)}.dsl output{font:600 13px var(--f-mono);text-align:right}
-.listbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px;scrollbar-width:none}.listbar::-webkit-scrollbar{display:none}
+.listbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px;scrollbar-width:none}.listbar.fade{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}.listbar::-webkit-scrollbar{display:none}
 .chipbtn{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:600;font-size:13.5px;min-height:36px;white-space:nowrap}
 .chipbtn.danger{color:var(--warn);border-color:var(--warn)}
 .listbar:not(:has(.chipbtn:not([hidden]))){display:none}
@@ -172,6 +172,13 @@ select{appearance:auto}
 .rfi span{font-family:var(--f-mono);font-size:13px;padding:0 8px;display:flex;align-items:center;background:var(--chip);color:var(--muted);white-space:nowrap}
 .rfi input{border:none;border-radius:0;font-family:var(--f-mono);text-transform:uppercase;min-width:0}
 .tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.tools .done{margin-left:auto;background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:96px}
+.tools2{margin-top:-4px}.tools2 .tbtn{min-height:32px;padding:4px 10px;font-size:13px;color:var(--muted)}.tools2 .tbtn.danger{color:var(--accent)}
+.mcount{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--sunk);color:var(--ink);font-size:12px;text-align:center;margin-left:4px}
+#report-summary{cursor:pointer}
+.btn.icon{padding:0;width:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+.outquick{align-items:center;justify-content:flex-end;flex-wrap:nowrap;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}.outquick .small{margin-right:auto;white-space:nowrap}.outquick .btn{white-space:nowrap}
+@media (max-width:400px){.outquick .small{display:none}.outquick{gap:6px}.outquick .btn{padding-left:10px;padding-right:10px}}
 .tbtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:13.5px;font-weight:600;min-height:36px}
 .tbtn.danger{color:var(--accent)}
 details.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);padding:2px 0}
@@ -312,7 +319,6 @@ a.btn.acc{color:var(--accent-ink)}
     <span class="plate">WP12</span>
     <h1><span class="h1full">Site Photo Report</span><span class="h1short">SDR</span></h1>
     <button class="iconbtn scanbtn" id="btn-scan" type="button" aria-label="Scan a QR code" title="Scan a QR code"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 7h4v4H7zM13 13h4v4h-4zM13 7h4v2h-4zM7 15h2v2H7z" fill="currentColor"/></svg><span class="scanlbl">Scan</span></button>
-    <button class="iconbtn themebtn" id="btn-theme" type="button" aria-label="Screen theme: Auto" title="Screen theme: Auto">◐</button>
     <button class="iconbtn" id="btn-register" type="button">Register</button>
     <button class="iconbtn" id="btn-settings" type="button">Setup</button>
   </div>
@@ -320,7 +326,7 @@ a.btn.acc{color:var(--accent-ink)}
 
 <main class="wrap">
   <div id="notices" aria-live="polite"></div>
-  <button class="qpbtn" id="btn-qp" type="button"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 10.5A2.5 2.5 0 0 1 6.5 8h3l2-3h7l2 3h3A2.5 2.5 0 0 1 26 10.5V14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 10.5v11A2.5 2.5 0 0 0 6.5 24H15" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="14" cy="15.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M19 21.5l9-4.5-3.2 10-2-3.6z" fill="currentColor"/></svg><span class="qpt"><b>Quick post</b><span>Snap, caption, send to WhatsApp</span></span><span class="tag">New</span></button>
+  <button class="qpbtn" id="btn-qp" type="button"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 10.5A2.5 2.5 0 0 1 6.5 8h3l2-3h7l2 3h3A2.5 2.5 0 0 1 26 10.5V14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 10.5v11A2.5 2.5 0 0 0 6.5 24H15" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="14" cy="15.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M19 21.5l9-4.5-3.2 10-2-3.6z" fill="currentColor"/></svg><span class="qpt"><b>Quick post</b><span>Snap, caption, send to WhatsApp</span></span></button>
   <section class="panel" id="sec-report" aria-labelledby="h-report">
     <div class="panel-h">
       <h2 id="h-report">Report details</h2>
@@ -329,7 +335,7 @@ a.btn.acc{color:var(--accent-ink)}
     <div id="report-summary" class="collapsed-summary" hidden></div>
     <div id="report-form" class="grid g3">
       <div class="span2-sm"><span class="lbl">Team</span><div class="seg" id="r-team" role="group" aria-label="Team"></div></div>
-      <div><label class="lbl" for="r-kind">Report type</label><select id="r-kind" data-r="kind"><option value="day">Daily</option><option value="period">Period (experimental)</option></select></div>
+      <div><label class="lbl" for="r-kind">Report type</label><select id="r-kind" data-r="kind"><option value="day">Daily</option><option value="period">Period</option></select></div>
       <div><label class="lbl" for="r-date" id="r-date-l">Date</label><input type="date" id="r-date" data-r="date"></div>
       <div id="r-dateto-w" hidden><label class="lbl" for="r-dateto">To</label><input type="date" id="r-dateto" data-r="dateTo"></div>
       <div><label class="lbl" for="r-zone">Zone</label><select id="r-zone" data-r="zone"></select></div>
@@ -345,14 +351,14 @@ a.btn.acc{color:var(--accent-ink)}
 
   <section class="today" id="today" hidden aria-label="Today's RFIs"></section>
   <input type="file" id="in-tdcam" accept="image/*,.heic,.heif" capture="environment" hidden>
-  <button type="button" class="rflstrip" id="btn-rfl" hidden><span><b>RFI inspection list</b> <span class="tag">Experimental</span><br><span class="small muted" id="rfl-sum">Make the next-day RFI summary list</span></span><span class="rflgo" aria-hidden="true">›</span></button>
+  <button type="button" class="rflstrip" id="btn-rfl" hidden><span><b>RFI inspection list</b><br><span class="small muted" id="rfl-sum">Make the next-day RFI summary list</span></span><span class="rflgo" aria-hidden="true">›</span></button>
 
   <section aria-labelledby="h-photos" style="display:grid;gap:12px">
     <div class="addbar">
       <button class="bigbtn primary" id="btn-camera" type="button"><b>Take photo</b><span>Camera, with GPS chainage</span></button>
       <button class="bigbtn" id="btn-gallery" type="button"><b>Add photos</b><span>From gallery or folder</span></button>
     </div>
-    <div id="docscan-row" hidden style="margin:10px 0 0"><button class="btn" style="width:100%" id="btn-docscan" type="button">Scan a document or page <span class="tag">Experimental</span></button></div>
+    <div id="docscan-row" hidden style="margin:10px 0 0"><button class="btn" style="width:100%" id="btn-docscan" type="button">Scan a document or page</button></div>
     <input type="file" id="in-docscan" accept="image/*,.heic,.heif" capture="environment" hidden>
     <input type="file" id="in-camera" accept="image/*,.heic,.heif" capture="environment" hidden>
     <input type="file" id="in-gallery" accept="image/*,.heic,.heif" multiple hidden>
@@ -441,7 +447,7 @@ a.btn.acc{color:var(--accent-ink)}
         <div><label class="lbl" for="bk-struct">Structure</label><select id="bk-struct"></select></div>
         <div><label class="lbl" for="bk-el">Element / point</label><input type="text" id="bk-el" placeholder="e.g. W1, Pier 2, Layer 3"></div>
       </div>
-      <div id="bk-dwg-w"><span class="lbl">Drawings and references <span class="tag">Experimental</span></span><button class="actbtn unset" id="bk-dwg" type="button">Attach drawings (optional)</button></div>
+      <div id="bk-dwg-w"><span class="lbl">Drawings and references</span><button class="actbtn unset" id="bk-dwg" type="button">Attach drawings (optional)</button></div>
       <div><label class="lbl" for="bk-place">Elsewhere: place <span class="muted small">(instead of chainage)</span></label><input type="text" id="bk-place" placeholder="e.g. Site laboratory WP12" list="place-list" autocomplete="off"></div>
       <div class="row2 rowend">
         <div class="chin"><label class="lbl" for="bk-ch">Chainage</label><input type="text" id="bk-ch" inputmode="numeric" placeholder="71+775"></div>
@@ -468,15 +474,15 @@ a.btn.acc{color:var(--accent-ink)}
     <div class="sheet-h"><h3 id="out-title">Report output</h3><button class="btn" data-close type="button">Close</button></div>
     <div class="sheet-b">
       <div id="out-summary" class="small"></div>
-      <div class="refrow"><label class="lbl" for="out-ref">Report ref. no.</label><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="text" id="out-ref" class="mono" style="flex:1 1 220px;min-width:0" autocomplete="off" autocapitalize="characters"><button class="btn" type="button" id="out-copyref">Copy reference</button></div><span class="small muted" id="out-ref-status" role="status" aria-live="polite"></span></div>
-      <div id="out-period" class="small" hidden><span class="tag">Experimental</span> <b>Period report:</b> a progress table for the period, then the photos day by day. The photos stay on this phone until you start a New report, so keep the app on your Home Screen and save the ZIP (Everything) at least once a week.</div>
+      <div class="refrow"><label class="lbl" for="out-ref">Report ref. no.</label><div style="display:flex;gap:8px;align-items:center"><input type="text" id="out-ref" class="mono" style="flex:1 1 auto;min-width:0" autocomplete="off" autocapitalize="characters"><button class="btn icon" type="button" id="out-copyref" aria-label="Copy reference" title="Copy reference"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><span class="small muted" id="out-ref-status" role="status" aria-live="polite"></span></div>
+      <div id="out-period" class="small" hidden><b>Period report:</b> a progress table for the period, then the photos day by day. The photos stay on this phone until you start a New report, so keep the app on your Home Screen and save the ZIP (Everything) at least once a week.</div>
       <div id="out-warn"></div>
       <div id="out-rfibar"></div>
       <div class="optpanel"><h4>Page layout</h4>
       <div><div style="font-size:14.5px;margin-bottom:6px">Photos per page</div><div class="pppick" id="out-ppp" role="group" aria-label="Photos per page"><button type="button" data-ppp="2" aria-pressed="true"><svg viewBox="0 0 30 40" aria-hidden="true"><rect x="1" y="1" width="28" height="38" rx="2"/><rect class="f" x="5" y="5" width="20" height="13"/><rect class="f" x="5" y="22" width="20" height="13"/></svg><span><b>2 per page</b><small></small></span></button><button type="button" data-ppp="4" aria-pressed="false"><svg viewBox="0 0 30 40" aria-hidden="true"><rect x="1" y="1" width="28" height="38" rx="2"/><rect class="f" x="4" y="5" width="10" height="12"/><rect class="f" x="16" y="5" width="10" height="12"/><rect class="f" x="4" y="22" width="10" height="12"/><rect class="f" x="16" y="22" width="10" height="12"/></svg><span><b>4 per page</b><small></small></span></button></div></div>
       <label style="display:flex;gap:8px;align-items:center;font-size:14.5px"><input type="checkbox" id="out-sumpage" checked style="width:20px;height:20px;accent-color:var(--accent)"> Include summary table on page 1</label>
       <label id="out-orig-w" style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px" hidden><input type="checkbox" id="out-orig" style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>Include the camera originals in the ZIP<br><span class="small muted" id="out-orig-info"></span></span></label>
-      <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px"><input type="checkbox" id="out-diag" style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>Include alignment diagram <span class="tag">Experimental</span><br><span class="small muted">A line from CH start to end with the zones, showing where each photo was taken. Also added to RFI photo records.</span></span></label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px"><input type="checkbox" id="out-diag" style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>Include alignment diagram<br><span class="small muted">A line from CH start to end with the zones, showing where each photo was taken. Also added to RFI photo records.</span></span></label>
       <div id="out-layers" class="outlayers" hidden></div>
       <div class="fitrow" style="display:grid;gap:6px"><span style="font-size:14.5px">Location strip on each photo </span><div class="seg" id="out-strip" role="group" aria-label="Location strip on each photo"><button type="button" data-strip="off">Off</button><button type="button" data-strip="under">Under the caption</button><button type="button" data-strip="top">Top of the photo</button></div><span class="small muted">A small line of the whole alignment with a marker at the photo's chainage, in the PDF and on captioned photos.</span></div>
       <div id="out-dwgfit-w" class="fitrow" hidden><span style="font-size:14.5px">Drawing pages</span><div class="seg" id="out-dwgfit" role="group" aria-label="Drawing reference pages"><button type="button" data-fit="auto">Auto</button><button type="button" data-fit="1">1 per page</button><button type="button" data-fit="2">2 per page</button><button type="button" data-fit="4">4 per page</button></div></div>
@@ -487,6 +493,7 @@ a.btn.acc{color:var(--accent-ink)}
       <div class="out-actions" id="out-actions"></div>
       <div id="out-rfi" style="display:grid;gap:10px"></div>
     </div>
+    <div class="sheet-f outquick" id="out-quick" hidden><span class="small muted">PDF report</span><button class="btn" type="button" data-q="preview">Preview</button><button class="btn" type="button" data-q="pdf">Save PDF</button><button class="btn acc" type="button" data-q="pdfshare">Save &amp; share</button></div>
   </div>
 </div>
 
@@ -495,6 +502,11 @@ a.btn.acc{color:var(--accent-ink)}
   <div class="box">
     <div class="sheet-h"><h3 id="st-title">Setup</h3><button class="btn" data-close type="button">Done</button></div>
     <div class="sheet-b">
+      <div class="panel" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <h3 style="font-size:17px;margin-right:auto">Screen</h3>
+        <button class="btn" id="btn-theme" type="button" aria-label="Screen theme: Auto" title="Screen theme: Auto">Theme: Auto</button>
+        <p class="muted small" style="margin:0;flex-basis:100%">Tap to change: Auto (follows the phone), Dark, Light, Sunlight (black on white, for bright sun outdoors).</p>
+      </div>
       <div class="panel" style="display:grid;gap:10px">
         <h3 style="font-size:17px">Help and feedback</h3>
         <p class="muted small" style="margin:0">Found a problem or have an idea? Send it to the WP12 RFI coordination group. The app version and your phone type are filled in for you.</p>
@@ -524,7 +536,8 @@ a.btn.acc{color:var(--accent-ink)}
           <p class="muted small" style="margin:6px 0 0">For photos taken with the phone's own camera app, choose the gallery.</p></div>
       </div>
       <div class="panel" style="display:grid;gap:10px">
-        <h3 style="font-size:17px">Experimental features</h3>
+        <h3 style="font-size:17px">Optional features</h3>
+        <p class="muted small" style="margin:0">Switch off what you do not use; it disappears from the screens. Your data stays.</p>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px"><input type="checkbox" id="st-rfl" style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>Show the <b>RFI inspection list</b> on the main screen<br><span class="small muted">For WPC: make the next-day RFI summary list and share it as a PDF. Shown for team WPC unless switched off here.</span></span></label>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px"><input type="checkbox" id="st-dwg" style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>Show <b>Drawings and references</b> on photo cards<br><span class="small muted">Attach a snippet of a drawing (layout plan, structure detail, schedule) or of a document (specification, memo, letter, method statement), from a PDF, JPG, PNG or HEIC, to a photo. The report gets a Drawing reference page. <span id="st-dwginfo"></span></span></span></label>
         <div><button class="btn" id="st-dwglib" type="button">Drawings and references</button></div>
@@ -588,7 +601,7 @@ a.btn.acc{color:var(--accent-ink)}
   </div>
 </div>
 
-<!-- Scan a document (experimental) -->
+<!-- Scan a document -->
 <div class="sheet" id="docscan" hidden role="dialog" aria-modal="true" aria-labelledby="ds-title">
   <div class="box">
     <div class="sheet-h"><h3 id="ds-title">Scan a document</h3><button class="btn" data-close type="button">Cancel</button></div>
@@ -619,7 +632,7 @@ a.btn.acc{color:var(--accent-ink)}
   </div>
 </div>
 
-<!-- Drawing references (experimental) -->
+<!-- Drawing references -->
 <div class="sheet" id="dwg" hidden role="dialog" aria-modal="true" aria-labelledby="dw-title">
   <div class="box">
     <div class="sheet-h"><h3 id="dw-title">Drawings and references</h3><button class="btn" data-close type="button">Close</button></div>
@@ -686,7 +699,7 @@ a.btn.acc{color:var(--accent-ink)}
 </div>
 <div class="sheet" id="rfl" hidden role="dialog" aria-modal="true" aria-labelledby="rl-title">
   <div class="box">
-    <div class="sheet-h"><h3 id="rl-title">RFI inspection list <span class="tag">Experimental</span></h3><button class="btn" data-close type="button">Close</button></div>
+    <div class="sheet-h"><h3 id="rl-title">RFI inspection list</h3><button class="btn" data-close type="button">Close</button></div>
     <div class="sheet-b">
       <div class="seg rlsteps" id="rl-steps" role="group" aria-label="Steps"><button type="button" data-rs="1" aria-pressed="true"><b>1</b> RFIs</button><button type="button" data-rs="3" aria-pressed="false"><b>2</b> Share</button></div>
       <div id="rl-s1" style="display:grid;gap:12px">
@@ -727,7 +740,7 @@ a.btn.acc{color:var(--accent-ink)}
         <b style="font-size:15px">List options</b>
         <div style="display:grid;gap:4px"><span class="small">PDF layout</span><div class="seg" id="rl-layout" role="group" aria-label="PDF layout"><button type="button" data-lay="table">Table (Excel layout)</button><button type="button" data-lay="schedule">Schedule</button><button type="button" data-lay="schedule2">Schedule, 2 columns</button></div><span class="small muted">Schedule: in time order, morning and afternoon, the time in large type, a location strip for each RFI. 2 columns: two RFIs side by side, for a long list (no location strip, the chainage is in the text).</span></div>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px"><input type="checkbox" id="rl-zcol" style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>Colour the RFIs by zone<br><span class="small muted">A colour bar for each RFI in its zone (Schedule layouts, the board and this list), with the zone names at the top.</span></span></label>
-        <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px"><input type="checkbox" id="rl-diag" style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>Line diagram above the table <span class="tag">Experimental</span><br><span class="small muted">The inspection locations along the alignment, each marked with its list no. and time.</span></span></label>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px"><input type="checkbox" id="rl-diag" style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>Line diagram above the table<br><span class="small muted">The inspection locations along the alignment, each marked with its list no. and time.</span></span></label>
         <div id="rl-layers" class="outlayers" hidden></div>
       </div>
         </details>
@@ -1310,7 +1323,7 @@ const DEFAULT_CONFIG = {"version":7,"projectCode":"WP12","projectTitle":"PROJEK 
 <script>
 "use strict";
 /* ============ WP12 Site Photo Report ============ */
-const APP_VERSION = "1.2.8 (04 Nov 2026)";
+const APP_VERSION = "1.3.0 (12 Nov 2026)";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1684,6 +1697,7 @@ function renderReportForm() {
   fillSelect($("#r-wxpm"), wx, report.wxPM || "");
   renderReportSummary();
 }
+function wxName(k) { const w = WX.find(x => x[0] === k); return w ? w[1] : k; }
 function renderReportSummary() {
   const c = !!settings.collapsed;
   $("#report-form").hidden = c;
@@ -1691,7 +1705,7 @@ function renderReportSummary() {
   $("#btn-collapse").textContent = c ? "Edit" : "Hide";
   const d = report.date ? new Date(report.date + "T00:00") : null;
   const old = !isPeriod() && report.date && report.date !== today();
-  $("#report-summary").innerHTML = [isPeriod() ? esc("Period " + dateText()) : d ? (old ? `<span class="old">${esc(d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" }))} (not today)</span>` : esc(d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" }))) : "", esc(report.team), esc(report.name || "name not set"), esc(report.zone || "")].filter(Boolean).join(" · ");
+  $("#report-summary").innerHTML = [isPeriod() ? esc("Period " + dateText()) : d ? (old ? `<span class="old">${esc(d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" }))} (not today)</span>` : esc(d.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" }))) : "", esc(report.team), esc(report.name || "name not set"), esc(report.zone || ""), report.kind !== "period" && report.wxAM ? esc("AM " + wxName(report.wxAM) + (report.wxPM ? ", PM " + wxName(report.wxPM) : "")) : ""].filter(Boolean).join(" · ");
 }
 $("#report-form").addEventListener("input", e => {
   const k = e.target.dataset.r; if (!k) return;
@@ -1701,7 +1715,7 @@ $("#report-form").addEventListener("input", e => {
     if (isPeriod() && photos.length) { const d = photoDays(); if (d[0] < (report.date || today())) report.date = d[0]; report.dateTo = d[d.length - 1] > report.date ? d[d.length - 1] : ""; }
     if (!isPeriod()) report.dateTo = "";
     renderReportForm(); saveDraft();
-    if (isPeriod()) { const u = photos.filter(dateUnsure).length; toast(u ? `Period report (experimental). ${u} photo${u > 1 ? "s have" : " has"} no camera date: check the date on ${u > 1 ? "those cards" : "that card"}.` : "Period report (experimental): keep adding photos day by day, then generate one report for the week or month.", 6000); renderList(); }
+    if (isPeriod()) { const u = photos.filter(dateUnsure).length; toast(u ? `Period report. ${u} photo${u > 1 ? "s have" : " has"} no camera date: check the date on ${u > 1 ? "those cards" : "that card"}.` : "Period report: keep adding photos day by day, then generate one report for the week or month.", 6000); renderList(); }
     return;
   }
   if (k === "name") { settings.name = report.name; $("#r-init").placeholder = initials(); }
@@ -1715,6 +1729,7 @@ $("#r-team").addEventListener("click", e => {
   $$("#r-team button").forEach(x => x.setAttribute("aria-pressed", x === b));
   renderReportSummary(); saveDraft(); renderRflStrip();
 });
+$("#report-summary").addEventListener("click", () => { settings.collapsed = false; renderReportSummary(); saveDraft(); });
 $("#btn-collapse").addEventListener("click", () => { settings.collapsed = !settings.collapsed; renderReportSummary(); saveDraft(); });
 
 /* ---------- photo import ---------- */
@@ -1795,6 +1810,8 @@ async function readHeicExif(file) {
 }
 async function importFiles(files, fromCamera, maxPx) {   // maxPx: larger size for a scanned page (default 1600)
   if (!files.length) return [];
+  // v1.3: photos already tagged fold to one line, so the new ones are easy to find
+  photos.forEach(p => { if (cardDone(p)) p.col = true; });
   toast(`Adding ${files.length} photo${files.length > 1 ? "s" : ""}…`);
   let added = 0, failed = [], heicFail = 0, heicFmt = "", dups = 0; const out = [];
   for (const f of files) {
@@ -1947,6 +1964,11 @@ function cardSummary(p) {
     st = statusLine(p, "en"), miss = [!act && "no activity", !loc && "no location"].filter(Boolean);
   return { act, sub: [timeStr(p.time), loc, st].filter(Boolean).join(" · "), miss: miss.join(", ") };
 }
+// v1.3: a card is done when it has an activity and a location (chainage, or a place when elsewhere)
+function cardDone(p) { return hasAct(p) && (p.offsite ? !!p.place : !!p.ch); }
+// v1.3: progress, drawings and remarks sit under More; it opens by itself when one is filled
+const moreOpen = new Set();   // cards whose More section is open (kept across re-renders)
+function moreCount(p) { return (p.prog ? 1 : 0) + ((p.dwg || []).length && dwgOn() ? 1 : 0) + (p.rem ? 1 : 0); }
 function cardCollapsedHTML(p, i) {
   const c = cardSummary(p);
   return `<li class="card col${selected.has(p.id) ? " sel" : ""}" data-id="${p.id}">
@@ -1966,7 +1988,7 @@ function cardHTML(p, i) {
   else if (!p.gps) gpsTag = `<span class="tag">No GPS in photo</span>`;
   const chBad = p.ch && !chInRange(p.ch);
   const ch2Bad = p.ch2 && !chInRange(p.ch2);
-  const hasMore = !!p.rem;
+  const hasMore = moreOpen.has(p.id);
   return `<li class="card${selected.has(p.id) ? " sel" : ""}" data-id="${p.id}">
   <div class="media"><img alt="Photo ${i + 1}" src="${blobs.get(p.id)?.url || ""}"><span class="no">${pad(i + 1)}</span>
     <label class="selbox"><input type="checkbox" data-a="sel"${selected.has(p.id) ? " checked" : ""}> Select</label></div>
@@ -1988,22 +2010,23 @@ function cardHTML(p, i) {
     </div>
     <div class="seg" data-g="side">${sideButtons(p.side, "data-side")}</div>`}
     <div class="hintslot">${hintHTML(p)}</div>
-    <div class="row2">
-      <div><label class="lbl" for="ss-${p.id}">Status</label><select id="ss-${p.id}" data-f="status">${statusOptions(p.status)}</select></div>
-      <div><label class="lbl" for="pg-${p.id}">Progress</label><select id="pg-${p.id}" data-f="prog" aria-label="Progress, estimate">${progOptions(p.prog)}</select></div>
-    </div>
+    <div><label class="lbl" for="ss-${p.id}">Status</label><select id="ss-${p.id}" data-f="status">${statusOptions(p.status)}</select></div>
     ${isTest(p) || p.result ? `<div class="row2"><div><label class="lbl" for="rs-${p.id}">Test result</label><select id="rs-${p.id}" data-f="result">${resultOptions(p.result)}</select></div>${p.result === "other" ? `<div><label class="lbl" for="rx-${p.id}">Your result</label><input id="rx-${p.id}" type="text" data-f="resultText" value="${esc(p.resultText)}" placeholder="e.g. 7-day 28.5 MPa"></div>` : ""}</div>` : ""}
     ${p.status === "other" ? `<div><label class="lbl" for="sx-${p.id}">Your status</label><input id="sx-${p.id}" type="text" data-f="statusText" value="${esc(p.statusText)}" placeholder="e.g. Awaiting test result"></div>` : ""}
 
     <div><label class="lbl" for="rf-${p.id}">RFI no. <span class="muted small">(for an inspection)</span></label><div class="rfi"><span>${esc(CFG.rfiPrefix)}</span><input id="rf-${p.id}" type="text" data-f="rfi" value="${esc(p.rfi)}" placeholder="TES-651" autocapitalize="characters" list="rfi-list" autocomplete="off"></div></div>
-    ${dwgRowHTML(p)}
-    <details class="more"${hasMore ? " open" : ""}><summary>Remarks</summary>
+    <details class="more"${hasMore ? " open" : ""}><summary>More: progress${dwgOn() ? ", drawings" : ""}, remarks${moreCount(p) ? ` <span class="mcount">${moreCount(p)}</span>` : ""}</summary>
       <div style="display:grid;gap:10px">
+        <div class="row2"><div><label class="lbl" for="pg-${p.id}">Progress</label><select id="pg-${p.id}" data-f="prog" aria-label="Progress, estimate">${progOptions(p.prog)}</select></div></div>
+        ${dwgRowHTML(p)}
         <div><label class="lbl" for="rm-${p.id}">Remarks</label><textarea id="rm-${p.id}" data-f="rem" rows="2">${esc(p.rem)}</textarea></div>
       </div>
     </details>
     <div class="tools">
       ${i > 0 ? `<button type="button" class="tbtn" data-a="copy">Same as previous</button>` : ""}
+      <button type="button" class="tbtn done" data-a="done">Done</button>
+    </div>
+    <div class="tools tools2">
       <button type="button" class="tbtn" data-a="up" aria-label="Move up"${i === 0 ? " disabled" : ""}>↑</button>
       <button type="button" class="tbtn" data-a="down" aria-label="Move down"${i === photos.length - 1 ? " disabled" : ""}>↓</button>
       <button type="button" class="tbtn" data-a="collapse">Collapse</button>
@@ -2011,13 +2034,18 @@ function cardHTML(p, i) {
     </div>
   </div></li>`;
 }
+$("#list").addEventListener("toggle", e => { const d = e.target; if (!d.matches || !d.matches("details.more")) return; const id = d.closest("li[data-id]")?.dataset.id; if (id) d.open ? moreOpen.add(id) : moreOpen.delete(id); }, true);
 $("#list").addEventListener("keydown", e => { const h = e.target.closest(".chead"); if (h && (e.key === "Enter" || e.key === " ") && e.target === h) { e.preventDefault(); h.click(); } });
 function renderCollapseAll() {
   const b = $("#btn-collapseall"); if (!b) return;
   b.hidden = photos.length < 2; b.textContent = photos.every(p => p.col) ? "Expand all" : "Collapse all";
 }
 $("#btn-collapseall").addEventListener("click", () => { const to = !photos.every(p => p.col); photos.forEach(p => p.col = to); renderList(); saveDraft(); window.scrollTo({ top: $("#h-photos").getBoundingClientRect().top + scrollY - 70 }); });
-function renderList() {
+// v1.3: the button row under Photos fades at the right edge while more buttons are hidden off screen
+function listbarFade() { const b = $("#listbar"); if (b) b.classList.toggle("fade", b.scrollWidth - b.scrollLeft - b.clientWidth > 4); }
+$("#listbar").addEventListener("scroll", listbarFade, { passive: true });
+window.addEventListener("resize", listbarFade);
+function renderList() { requestAnimationFrame(listbarFade);
   if (typeof renderToday === "function") setTimeout(renderToday, 0);
   $("#list").innerHTML = photos.map(cardHTML).join("");
   $("#empty").hidden = photos.length > 0;
@@ -2128,6 +2156,13 @@ $("#list").addEventListener("click", e => {
   const lb = e.target.closest("[data-loc]");
   if (lb) { setOffsite(p, lb.dataset.loc === "off"); rerenderCard(p.id); saveDraft(); if (p.offsite && !p.place) $(`#pl-${p.id}`)?.focus(); return; }
   const a = e.target.closest("[data-a]")?.dataset.a; if (!a || a === "sel") return;
+  if (a === "done") {
+    p.col = true; rerenderCard(p.id); renderCollapseAll(); saveDraft();
+    const nx = photos.slice(i + 1).find(x => !cardDone(x)) || photos[i + 1];
+    if (nx && nx.col && !cardDone(nx)) { nx.col = false; rerenderCard(nx.id); renderCollapseAll(); }
+    ($(`#list li[data-id="${nx ? nx.id : p.id}"]`))?.scrollIntoView({ block: "start", behavior: "smooth" });
+    return;
+  }
   if (a === "toggle" || a === "collapse") { p.col = a === "collapse"; rerenderCard(p.id); renderCollapseAll(); saveDraft(); if (a === "toggle") $(`#list li[data-id="${p.id}"]`)?.scrollIntoView({ block: "nearest" }); return; }
   if (a === "dwg") { openDwgPicker(p, p.dwg || [], ids => { p.dwg = ids; rerenderCard(p.id); saveDraft(); }); return; }
   if (a === "setoff") { setOffsite(p, true); rerenderCard(p.id); saveDraft(); $(`#pl-${p.id}`)?.focus(); return; }
@@ -2535,9 +2570,34 @@ $("#bk-apply").addEventListener("click", () => {
 /* ---------- sheets & toast ---------- */
 let lastFocus = null;
 let zTop = 40;
-function openSheet(s) { lastFocus = document.activeElement; const el = $(s); el.style.zIndex = ++zTop; el.hidden = false; document.body.style.overflow = "hidden"; }
+function openSheet(s) { lastFocus = document.activeElement; const el = $(s); el.style.zIndex = ++zTop; el.hidden = false; document.body.style.overflow = "hidden"; sheetHistPush(); }
+/* v1.3: the phone's Back button (and the iPhone swipe back) closes the open screen first, instead of leaving the app.
+   One history entry stands for "a screen is open"; Back closes the top screen and, while others stay open, adds the entry again. */
+let sheetHist = false, sheetHistSkip = false;
+const openSheets = () => $$(".sheet").filter(x => !x.hidden).sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0));
+function sheetHistPush() {
+  if (IN_CLAUDE || sheetHist || !history.pushState) return;
+  try { history.pushState({ sdrSheet: 1 }, "", location.href); sheetHist = true; } catch (e) {}
+}
+let sheetHistT = null;
+function sheetHistDrop() {
+  // wait a moment: closing one screen often opens the next one straight away, which keeps the entry
+  clearTimeout(sheetHistT);
+  sheetHistT = setTimeout(() => {
+    if (!sheetHist || openSheets().length) return;
+    sheetHist = false; sheetHistSkip = true;
+    try { history.back(); } catch (e) { sheetHistSkip = false; }
+  }, 250);
+}
+window.addEventListener("popstate", () => {
+  if (sheetHistSkip) { sheetHistSkip = false; return; }
+  sheetHist = false;
+  const top = openSheets().pop();
+  if (top) closeSheet("#" + top.id);
+  if (openSheets().length) sheetHistPush();
+});
 const onSheetClose = {};   // e.g. the scanner stops the camera when its sheet closes
-function closeSheet(s) { if (s === "#pdf-send" && pdfSendBusy) return; $(s).hidden = true; if (onSheetClose[s]) try { onSheetClose[s](); } catch (e) {} if ($$(".sheet").every(x => x.hidden)) document.body.style.overflow = ""; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+function closeSheet(s) { if (s === "#pdf-send" && pdfSendBusy) return; $(s).hidden = true; if (onSheetClose[s]) try { onSheetClose[s](); } catch (e) {} if ($$(".sheet").every(x => x.hidden)) { document.body.style.overflow = ""; sheetHistDrop(); } if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
 document.addEventListener("click", e => {
   if (e.target.matches("[data-close]")) closeSheet("#" + e.target.closest(".sheet").id);
   else if (e.target.classList.contains("sheet")) closeSheet("#" + e.target.id);
@@ -3771,6 +3831,18 @@ $("#out-rfibar").addEventListener("click", e => {
 });
 $("#out-ref").addEventListener("input", e => { $("#out-ref-status").textContent = ""; const v = e.target.value.trim().toUpperCase().replace(/\s+/g, "-"); if (v) { report.refNo = v; report.refManual = true; saveDraft(); } });
 $("#out-ref").addEventListener("change", async e => { if (!e.target.value.trim()) { report.refNo = ""; report.refManual = false; e.target.value = await assignRef(); } else e.target.value = report.refNo; });
+/* v1.3: Preview / Save PDF / Save & share stay at the bottom of the report screen while the PDF row is out of sight.
+   The bar only presses the PDF row's own buttons, so both always do the same thing. */
+let outQuickObs = null;
+function renderOutQuick() {
+  const bar = $("#out-quick"), row = $("#out-actions [data-out=pdf]")?.closest(".oa"); if (!bar) return;
+  $("[data-q=pdfshare]", bar).hidden = !$("#out-actions [data-out=pdfshare]");
+  if (!row || !("IntersectionObserver" in window)) { bar.hidden = true; return; }
+  if (outQuickObs) outQuickObs.disconnect();
+  outQuickObs = new IntersectionObserver(es => { for (const e of es) bar.hidden = e.isIntersecting || $("#output").hidden; }, { root: $("#output .sheet-b"), threshold: 0.6 });
+  outQuickObs.observe(row);
+}
+$("#out-quick").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (!b) return; $(`#out-actions [data-out=${b.dataset.q}]`)?.click(); });
 $("#out-copyref").addEventListener("click", async () => {
   const input = $("#out-ref"), reference = input.value.trim();
   if (!reference) { input.focus(); return; }
@@ -3798,14 +3870,14 @@ function renderOutActions() {
   acts.push(["pdf", "PDF report", `${settings.ppp === 2 ? 2 : 4} photos per A4 page with captions${locStripOn() ? ", location strip on each photo" : ""}${$("#out-sumpage").checked ? ", summary table first" : ""}${settings.diagram ? ", alignment diagram on page 1" + (diagLayersOn().length ? " with structure lines" : "") : ""}.`, "Save PDF"]);
   acts.push(["stamped", "Captioned photos", settings.capStyle === "below" ? "Each photo as taken, with its caption as a table below it, renamed in order." : "Each photo with its caption printed on it, renamed in order.", "Save photos (ZIP)"]);
   acts.push(["text", "WhatsApp message", "Short list of activities and chainages to paste with the PDF.", "Copy text"]);
-  acts.push(["word", "Word document <span class=\"tag\">Experimental</span>", "The same report as an editable Word file (.docx), set out like the PDF: details, summary, photos with captions and drawing references.", "Save Word"]);
+  acts.push(["word", "Word document", "The same report as an editable Word file (.docx), set out like the PDF: details, summary, photos with captions and drawing references.", "Save Word"]);
   acts.push(["zip", "Everything (archive)", "PDF, captioned photos, RFI photo records and a CSV photo log in one ZIP for your own records.", "Save ZIP"]);
   $("#out-actions").innerHTML = acts.map(([k, t, d, b]) => `<div class="oa"><b>${t}</b><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${k === "pdf" ? `<button class="btn" type="button" data-out="preview">Preview</button>` : k === "stamped" ? `<button class="btn" type="button" data-out="stpreview">Preview</button>` : ""}${k === "pdf" || k === "stamped" ? `<button class="btn ${share ? "" : "acc"}" type="button" data-out="${k}">${b}</button>${share ? `<button class="btn acc" type="button" data-out="${k}share">${k === "pdf" ? "Save &amp; share PDF" : "Share photos"}</button>` : ""}` : `<button class="btn" type="button" data-out="${k}">${b}</button>`}${k === "word" && share ? `<button class="btn" type="button" data-out="wordshare">Share Word</button>` : ""}</span><p style="grid-column:1/-1">${d}${k === "pdf" ? `<b id="out-pdfinfo" style="font-size:inherit;color:var(--ink)"></b>` : ""}</p>${k === "stamped" ? `<div class="capopts capsty" style="grid-column:1/-1"><span class="small muted">Caption:</span><div class="seg" role="group" aria-label="Caption style"><button type="button" data-capstyle="on" aria-pressed="${settings.capStyle !== "below"}">On the photo</button><button type="button" data-capstyle="below" aria-pressed="${settings.capStyle === "below"}">Below the photo</button></div></div><div class="capopts capshow" style="grid-column:1/-1"><span class="small muted">Show:</span><div class="chips capchips">${capChips(["time", "team", "by", "no", "loc", "act", "ref", "rfi", "dwg", "status", "rem", "strip", "link"].filter(x => x !== "dwg" || dwgOn()))}</div></div>` : ""}</div>`).join("")
     + (share ? `<p class="muted small" style="margin:0">Share opens your phone's share menu. Pick WhatsApp, then the group.</p>` : "")
     + (IN_CLAUDE ? `<p class="muted small" style="margin:0">Each save asks you to confirm. On a phone, open the saved file and share it to WhatsApp from there.</p>` : "")
     + `<p class="muted small" style="margin:0">Saving or sharing a report also logs it in the Register.</p>`
     + `<textarea class="copybox" id="out-text" hidden readonly></textarea>`;
-  showPdfSize();
+  showPdfSize(); renderOutQuick();
 }
 function renderRfiSection() {
   const g = rfiGroups(), share = shareSupported();
@@ -4093,7 +4165,7 @@ async function startPdfSend(build, meta, share = true, onSaved) {
     const dest = await destination; if (dest.error) throw dest.error;
     await storePreparedPdf(dest.root);
   } catch (e) { pdfSaveFailure(e); }
-  finally { pdfSendBusy = false; renderPdfSend(); }
+  finally { pdfSendBusy = false; if (typeof prog === "function") prog(false, 0, 0, ""); renderPdfSend(); }
   if (pdfSend.receipt && share) await sharePreparedPdf();
 }
 async function retryPdfSave(download = false, changeFolder = false) {
@@ -6066,7 +6138,7 @@ function dwgTitleCH(t) {
 function dwgRowHTML(p) {
   if (!dwgOn()) return "";
   const on = dwgOf(p), sug = dwgSuggest(p);
-  return `<div class="dwgrow"><span class="lbl" style="width:100%;margin:0">Drawings and references <span class="tag">Experimental</span></span>${on.map(d => `<span class="dwchip">${esc(dwgShort(d))}<button type="button" data-dwgrm="${esc(d.id)}" aria-label="Remove drawing ${esc(dwgShort(d))}">×</button></span>`).join("")}${sug.map(d => `<button type="button" class="dwsug" data-dwgadd="${esc(d.id)}">+ ${esc(dwgShort(d))}</button>`).join("")}<button type="button" class="tbtn" data-a="dwg">${on.length ? "Change" : "+ Drawing / ref."}</button></div>`;
+  return `<div class="dwgrow"><span class="lbl" style="width:100%;margin:0">Drawings and references</span>${on.map(d => `<span class="dwchip">${esc(dwgShort(d))}<button type="button" data-dwgrm="${esc(d.id)}" aria-label="Remove drawing ${esc(dwgShort(d))}">×</button></span>`).join("")}${sug.map(d => `<button type="button" class="dwsug" data-dwgadd="${esc(d.id)}">+ ${esc(dwgShort(d))}</button>`).join("")}<button type="button" class="tbtn" data-a="dwg">${on.length ? "Change" : "+ Drawing / ref."}</button></div>`;
 }
 // the picker: one photo (target = photo), selected photos (target = "bulk") or the library only (target = null)
 async function openDwgPicker(target, current, cb) {
@@ -6800,7 +6872,7 @@ $("#btn-sample").addEventListener("click", async () => {
 });
 
 /* ---------- notices ---------- */
-const WHATS_NEW = "Save & share PDF now saves a copy before opening the sharing menu. Supported browsers remember your chosen folder and organise PDFs by team, month and type; other browsers request a download. PDF preview and import are ready offline after installation, and page counts update when the summary changes. Help links open the documentation, the summary choice is remembered, and Copy reference is available on the report screen.";
+const WHATS_NEW = "Version 1.3.0 is the stable release. Tagged photos fold to one line (tap Done on a card), Report details show as one line, the phone's Back button closes the open screen, and Save PDF stays at the bottom of the report screen. The screen theme is now in Setup → Screen.";
 async function showNotices() {
   const ver = APP_VERSION.split(" ")[0], out = [];
   const existing = settings.seenVersion || settings.setupStamp || settings.name || photos.length;
@@ -6859,6 +6931,10 @@ async function keepStorage() {
   } catch (e) {}
   $$(".rfipre").forEach(x => x.textContent = CFG.rfiPrefix);
   await dwgLoad();
+  // v1.3: once team and name are filled, Report details open as one line; Edit shows the form
+  if (report.team && report.name) settings.collapsed = true;
+  // v1.3: tagged photos open as one line each; the ones still needing an activity or location stay open
+  photos.forEach(p => { if (cardDone(p)) p.col = true; });
   renderReportForm(); renderList(); updateRfiList(); renderPlaceList(); docScanInit(); docScanUI(); applyTheme();
   if (photos.length) toast(`Draft restored: ${photos.length} photo${photos.length > 1 ? "s" : ""}`);
   showNotices(); keepStorage();
@@ -6868,12 +6944,12 @@ async function keepStorage() {
   autoSetup();
 })();
 
-/* v1.2.7: screen theme button in the top bar: Auto (follows the phone), Dark, Light, Sunlight (black on white, for outdoors) */
+/* v1.2.7: screen theme button (v1.3: in Setup → Screen, to keep the top bar short on phones): Auto (follows the phone), Dark, Light, Sunlight (black on white, for outdoors) */
 var THEMES = [["auto", "Auto"], ["dark", "Dark"], ["light", "Light"], ["sunlight", "Sunlight"]];
 function applyTheme() {
   const t = THEMES.some(x => x[0] === settings.theme) ? settings.theme : "auto", r = document.documentElement;
   if (t === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", t);
-  const b = $("#btn-theme"); if (b) { const n = THEMES.find(x => x[0] === t)[1]; b.setAttribute("aria-label", "Screen theme: " + n); b.title = "Screen theme: " + n; }
+  const b = $("#btn-theme"); if (b) { const n = THEMES.find(x => x[0] === t)[1]; b.setAttribute("aria-label", "Screen theme: " + n); b.title = "Screen theme: " + n; b.textContent = "Theme: " + n; }
 }
 $("#btn-theme").addEventListener("click", () => {
   const i = THEMES.findIndex(x => x[0] === (settings.theme || "auto")); settings.theme = THEMES[(i + 1) % THEMES.length][0];
