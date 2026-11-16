@@ -173,10 +173,16 @@ select{appearance:auto}
 .rfi input{border:none;border-radius:0;font-family:var(--f-mono);text-transform:uppercase;min-width:0}
 .tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .tools .done{margin-left:auto;background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:96px}
-.tools2{margin-top:-4px}.tools2 .tbtn{min-height:32px;padding:4px 10px;font-size:13px;color:var(--muted)}.tools2 .tbtn.danger{color:var(--accent)}
+.tools2{margin-top:-2px}.tools2 .tbtn{min-height:44px;min-width:44px;padding:6px 12px;font-size:14px;color:var(--muted)}.tools2 .tbtn.danger{margin-left:auto}.tools2 .tbtn.danger{color:var(--accent)}
 .mcount{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--sunk);color:var(--ink);font-size:12px;text-align:center;margin-left:4px}
 #report-summary{cursor:pointer}
 .btn.icon{padding:0;width:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+.updbar{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--surface);border:2px solid var(--accent);border-radius:var(--r);padding:10px 12px;margin-bottom:10px}.updbar span{flex:1 1 200px}
+.takeanother{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top,0px));z-index:60;font-size:17px;padding:14px 22px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.gpschip{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;min-height:40px;cursor:pointer}.gpschip i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--muted)}.gpschip.ok i{background:var(--ok)}.gpschip.ok{border-color:var(--ok)}.gpschip.warn i{background:var(--warn)}.gpschip.warn{border-color:var(--warn);background:var(--warn-soft)}
+.gpssay{border-radius:10px;padding:12px 14px;font-weight:600;background:var(--sunk)}.gpssay.ok{background:var(--ok-soft)}.gpssay.warn{background:var(--warn-soft)}
+.gpstab{border-collapse:collapse;width:100%;font-size:14px}.gpstab td{padding:6px 4px;border-bottom:1px solid var(--line)}.gpstab td:first-child{color:var(--muted)}
+.scopebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:14px}.scopebar span{flex:1 1 220px}
 .outquick{align-items:center;justify-content:flex-end;flex-wrap:nowrap;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}.outquick .small{margin-right:auto;white-space:nowrap}.outquick .btn{white-space:nowrap}
 @media (max-width:400px){.outquick .small{display:none}.outquick{gap:6px}.outquick .btn{padding-left:10px;padding-right:10px}}
 .tbtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:13.5px;font-weight:600;min-height:36px}
@@ -248,6 +254,7 @@ a.btn.acc{color:var(--accent-ink)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);font-size:14.5px;box-shadow:var(--shadow)}
 .toast button{background:none;border:none;color:var(--accent);font-weight:700}
 .rglist{display:grid;gap:8px}
+.rgdrafts{display:grid;gap:6px;margin-bottom:12px;padding-bottom:12px;border-bottom:2px solid var(--line)}
 .rgrow{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:3px;min-width:0}
 .rgrow .t{font-weight:600;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
 .rgrow .s{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
@@ -282,7 +289,11 @@ a.btn.acc{color:var(--accent-ink)}
 .qploc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
 .qpchips{display:flex;flex-wrap:wrap;gap:6px}
 .qpchips button,.capchips button{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;min-height:36px;text-align:left}
-.qpchips button[aria-pressed="true"],.capchips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qpchips button[aria-pressed="true"],.capchips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.capchips button[aria-pressed="true"]::before,.qpchips button[data-capf][aria-pressed="true"]::before{content:"✓ ";font-weight:700}
+.capchips button[aria-pressed="false"],.qpchips button[data-capf][aria-pressed="false"]{background:transparent;color:var(--muted);border-style:dashed}
+.capchips,#qp-inc{display:grid!important;gap:8px}.capgroup{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:start}.capgl{font-size:12.5px;font-weight:600;color:var(--muted);padding-top:8px}.capgk{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:420px){.capgroup{grid-template-columns:1fr;gap:4px}.capgl{padding-top:0}}
 .qpchips button.more{border-style:dashed;color:var(--accent);background:transparent}
 .capchips{flex-wrap:wrap;overflow:visible;flex:1 1 100%;min-width:0;max-width:100%}
 .capopts.capshow{display:grid;gap:6px}
@@ -325,7 +336,8 @@ a.btn.acc{color:var(--accent-ink)}
 </header>
 
 <main class="wrap">
-  <div id="notices" aria-live="polite"></div>
+  <div class="updbar" id="updbar" hidden role="status"><span><b>A new version of the app is ready.</b> Reload to use it; your draft is kept.</span><button class="btn acc" id="upd-reload" type="button">Reload</button><button class="btn" id="upd-later" type="button">Later</button></div>
+    <div id="notices" aria-live="polite"></div>
   <button class="qpbtn" id="btn-qp" type="button"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 10.5A2.5 2.5 0 0 1 6.5 8h3l2-3h7l2 3h3A2.5 2.5 0 0 1 26 10.5V14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 10.5v11A2.5 2.5 0 0 0 6.5 24H15" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="14" cy="15.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M19 21.5l9-4.5-3.2 10-2-3.6z" fill="currentColor"/></svg><span class="qpt"><b>Quick post</b><span>Snap, caption, send to WhatsApp</span></span></button>
   <section class="panel" id="sec-report" aria-labelledby="h-report">
     <div class="panel-h">
@@ -354,6 +366,7 @@ a.btn.acc{color:var(--accent-ink)}
   <button type="button" class="rflstrip" id="btn-rfl" hidden><span><b>RFI inspection list</b><br><span class="small muted" id="rfl-sum">Make the next-day RFI summary list</span></span><span class="rflgo" aria-hidden="true">›</span></button>
 
   <section aria-labelledby="h-photos" style="display:grid;gap:12px">
+    <button class="gpschip off" id="gpschip" type="button" hidden aria-live="polite"><i aria-hidden="true"></i><span>GPS off · tap to turn on</span></button>
     <div class="addbar">
       <button class="bigbtn primary" id="btn-camera" type="button"><b>Take photo</b><span>Camera, with GPS chainage</span></button>
       <button class="bigbtn" id="btn-gallery" type="button"><b>Add photos</b><span>From gallery or folder</span></button>
@@ -374,9 +387,11 @@ a.btn.acc{color:var(--accent-ink)}
       <button class="chipbtn danger" id="btn-new" type="button" hidden>New report</button>
     </div>
 
+    <button class="btn acc takeanother" id="takeanother" type="button" hidden>📷 Take another photo</button>
     <div class="bulkbar" id="bulkbar" hidden>
       <b><span id="selcount">0</span> selected</b>
       <button class="btn acc" id="btn-bulk" type="button">Tag selected</button>
+      <button class="btn" id="btn-selreport" type="button">Report from selected</button>
       <button class="btn" id="btn-clearsel" type="button">Clear</button>
       <button class="btn danger" id="btn-delsel" type="button">Remove</button>
     </div>
@@ -455,6 +470,7 @@ a.btn.acc{color:var(--accent-ink)}
         <div class="chin" id="bk-ch2x" hidden><label class="lbl lblrow" for="bk-ch2"><span>Chainage to</span><button type="button" class="xbtn" id="bk-rmch2" aria-label="Remove chainage range">× Remove</button></label><input type="text" id="bk-ch2" inputmode="numeric" placeholder="71+900"></div>
       </div>
       <div><span class="lbl">Side</span><div class="seg" id="bk-side"></div></div>
+      <div><button class="btn" id="bk-gpsnow" type="button">Use my location now</button> <span class="small muted" id="bk-gpsinfo">For photos taken here a moment ago with the phone camera: fills the chainage and side from the phone's GPS.</span></div>
       <div><label class="lbl" for="bk-rfi">RFI no.</label><div class="rfi"><span class="rfipre"></span><input type="text" id="bk-rfi" placeholder="TES-651" list="rfi-list" autocomplete="off"></div></div>
       <div><label class="lbl" for="bk-status">Status</label><select id="bk-status"></select></div>
       <div id="bk-stext-w" hidden><label class="lbl" for="bk-stext">Your status</label><input type="text" id="bk-stext" placeholder="e.g. Awaiting test result"></div>
@@ -473,6 +489,7 @@ a.btn.acc{color:var(--accent-ink)}
   <div class="box">
     <div class="sheet-h"><h3 id="out-title">Report output</h3><button class="btn" data-close type="button">Close</button></div>
     <div class="sheet-b">
+      <div id="out-scope" hidden></div>
       <div id="out-summary" class="small"></div>
       <div class="refrow"><label class="lbl" for="out-ref">Report ref. no.</label><div style="display:flex;gap:8px;align-items:center"><input type="text" id="out-ref" class="mono" style="flex:1 1 auto;min-width:0" autocomplete="off" autocapitalize="characters"><button class="btn icon" type="button" id="out-copyref" aria-label="Copy reference" title="Copy reference"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><span class="small muted" id="out-ref-status" role="status" aria-live="polite"></span></div>
       <div id="out-period" class="small" hidden><b>Period report:</b> a progress table for the period, then the photos day by day. The photos stay on this phone until you start a New report, so keep the app on your Home Screen and save the ZIP (Everything) at least once a week.</div>
@@ -503,14 +520,15 @@ a.btn.acc{color:var(--accent-ink)}
     <div class="sheet-h"><h3 id="st-title">Setup</h3><button class="btn" data-close type="button">Done</button></div>
     <div class="sheet-b">
       <div class="panel" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-        <h3 style="font-size:17px;margin-right:auto">Screen</h3>
+        <h3 style="font-size:17px;margin-right:auto">Screen and GPS</h3>
+        <button class="btn" id="st-gpstest" type="button">GPS test</button>
         <button class="btn" id="btn-theme" type="button" aria-label="Screen theme: Auto" title="Screen theme: Auto">Theme: Auto</button>
-        <p class="muted small" style="margin:0;flex-basis:100%">Tap to change: Auto (follows the phone), Dark, Light, Sunlight (black on white, for bright sun outdoors).</p>
+        <p class="muted small" style="margin:0;flex-basis:100%">Theme: tap to change: Auto (follows the phone), Dark, Light, Sunlight (black on white, for bright sun outdoors). GPS test: shows where the phone thinks you are on the alignment, and how to fix a poor position.</p>
       </div>
       <div class="panel" style="display:grid;gap:10px">
         <h3 style="font-size:17px">Help and feedback</h3>
         <p class="muted small" style="margin:0">Found a problem or have an idea? Send it to the WP12 RFI coordination group. The app version and your phone type are filled in for you.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn acc" id="st-feedback" href="#" target="_blank" rel="noopener">Send feedback on WhatsApp</a><a class="btn" id="st-help" href="#" target="_blank" rel="noopener" hidden>User guide</a><a class="btn" id="st-changes" href="#" target="_blank" rel="noopener">What changed</a></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn acc" id="st-feedback" href="#" target="_blank" rel="noopener">Send feedback on WhatsApp</a><a class="btn" id="st-help" href="#" target="_blank" rel="noopener" hidden>User guide</a><a class="btn" id="st-changes" href="#" target="_blank" rel="noopener">What changed</a><a class="btn" id="st-news" href="#" target="_blank" rel="noopener">News</a></div>
       </div>
       <div class="panel" style="display:grid;gap:10px">
         <h3 style="font-size:17px">About and licences</h3>
@@ -592,6 +610,14 @@ a.btn.acc{color:var(--accent-ink)}
         <p class="muted small" style="margin:0">The setup file holds the logos, project title, zones, activity list, structure list and centreline. Send it once to new users; they open Setup and import it.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="st-export" type="button">Save setup file</button><button class="btn" id="st-import" type="button">Import setup file</button></div>
         <input type="file" id="in-setup" accept=".json,application/json" hidden>
+      </div>
+      <div class="panel" style="display:grid;gap:8px" id="st-data">
+        <h3 style="font-size:17px">Your data on this phone</h3>
+        <p class="muted small" style="margin:0">Photos, drafts, the Register and drawings live only on this phone. A backup file brings them back on a new phone, or after the browser's data is cleared.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn acc" id="st-backup" type="button">Back up everything</button><button class="btn" id="st-restore" type="button">Restore from a backup file</button></div>
+        <input type="file" id="in-backup" accept=".zip,application/zip" hidden>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px"><input type="checkbox" id="st-keeppast" style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>Keep each shared report and its photos for 30 days, so it can be opened again to correct (Register → Open again to correct)</span></label>
+        <p class="muted small" id="st-datainfo" style="margin:0"></p>
       </div>
       <div class="panel small muted" style="display:grid;gap:6px">
         <div id="st-info"></div>
@@ -678,6 +704,38 @@ a.btn.acc{color:var(--accent-ink)}
 </div>
 
 <!-- Register -->
+<div class="sheet" id="gpst" hidden role="dialog" aria-modal="true" aria-labelledby="gpst-title">
+  <div class="box">
+    <div class="sheet-h"><h3 id="gpst-title">GPS test</h3><button class="btn" data-close type="button">Close</button></div>
+    <div class="sheet-b" style="display:grid;gap:12px">
+      <p class="muted small" style="margin:0">Stand where you know the chainage (on the centreline if you can) and wait 30 seconds. The values update by themselves.</p>
+      <div id="gpst-body"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn acc" id="gpst-start" type="button">Start GPS</button><button class="btn" id="gpst-copy" type="button">Copy details</button></div>
+      <details class="more"><summary>How to fix a poor or missing position</summary>
+        <ul class="small" style="margin:6px 0 0;padding-left:18px;display:grid;gap:6px">
+          <li><b>Stand in the open</b>, away from buildings, steep cuttings and vehicles, and wait 10 to 30 seconds after opening the app.</li>
+          <li><b>Android (Chrome):</b> Settings → Location → on, and <i>Google Location Accuracy</i> on. Then Settings → Apps → Chrome → Permissions → Location → <i>Allow only while using the app</i> and <i>Use precise location</i> on.</li>
+          <li><b>iPhone (Safari):</b> Settings → Privacy &amp; Security → Location Services → on → <i>Safari Websites</i> → <i>While Using the App</i> and <i>Precise Location</i> on.</li>
+          <li><b>Battery saver</b> or power-saving mode slows the GPS: turn it off while taking site photos.</li>
+          <li><b>Photos from the phone camera:</b> turn on the camera's location tag (Xiaomi: Camera → Settings → Save location information; Samsung: Camera → Settings → Location tags), and allow the Camera app precise location.</li>
+          <li>If the app says the location is blocked, open the app's address in the browser, tap the lock or settings icon beside the address, and allow Location.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</div>
+<div class="sheet" id="bkrestore" hidden role="dialog" aria-modal="true" aria-labelledby="bk-title2">
+  <div class="box">
+    <div class="sheet-h"><h3 id="bk-title2">Restore from a backup file</h3><button class="btn" data-close type="button">Close</button></div>
+    <div class="sheet-b" style="display:grid;gap:12px">
+      <p id="bk-info" style="margin:0"></p>
+      <div class="okbox"><b>Add to this phone</b> (recommended): nothing on this phone is removed. Reports, drawings and kept reports from the backup that are not here yet are added. If this phone already has a draft with photos, the backup's draft goes to Register → Drafts set aside.</div>
+      <button class="btn acc" id="bk-add" type="button">Add to this phone</button>
+      <div class="warnbox"><b>Replace everything on this phone</b>: this phone's photos, drafts, Register, settings and drawings are deleted and replaced by the backup. Use it on a new phone, or when this phone's data is wrong.</div>
+      <button class="btn danger" id="bk-replace" type="button">Replace everything on this phone</button>
+    </div>
+  </div>
+</div>
 <div class="sheet" id="register" hidden role="dialog" aria-modal="true" aria-labelledby="rg-title">
   <div class="box">
     <div class="sheet-h"><h3 id="rg-title">Register log</h3><button class="btn" data-close type="button">Close</button></div>
@@ -1323,7 +1381,7 @@ const DEFAULT_CONFIG = {"version":7,"projectCode":"WP12","projectTitle":"PROJEK 
 <script>
 "use strict";
 /* ============ WP12 Site Photo Report ============ */
-const APP_VERSION = "1.3.0 (12 Nov 2026)";
+const APP_VERSION = "1.3.1 (15 Nov 2026)";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1545,11 +1603,14 @@ function initials() {
   return ((w[0] || "").replace(/[^A-Za-z]/g, "").slice(0, 3) || "XXX").toUpperCase();
 }
 function refStem() { return `${CFG.projectCode || "WP12"}-${report.team || "TEAM"}-${initials()}-${isPeriod() ? "P" + periodTo().replace(/-/g, "") : (report.date || today()).replace(/-/g, "")}`; }
+// v1.3.1: a corrected report keeps its number and prints "Rev. 2", "Rev. 3" …
+function refFull() { return reportRef() + (report.rev > 1 ? " Rev. " + report.rev : ""); }
 function reportRef() { return report.refNo && (report.refManual || report.refNo.startsWith(refStem() + "-")) ? report.refNo : refStem() + "-1"; }
 // A report that was shared or saved and then got a different set of photos is a new report:
 // new number and its own Register line (people reuse the draft for the next trade of works).
 function photoSet() { return photos.map(p => p.id).sort().join(","); }
 function reissueIfChanged() {
+  if (report.corr) return false;   // v1.3.1: a report opened again to correct keeps its number
   if (!report.logged || report.logged === photoSet() || !photos.length) return false;
   report.rid = uid(); report.refNo = ""; report.refManual = false; report.logged = ""; saveDraft();
   return true;
@@ -1584,7 +1645,7 @@ let saveT = null;
 function saveDraft() {
   clearTimeout(saveT);
   saveT = setTimeout(() => {
-    sput("kv", "draft", { report, photos });
+    sput("kv", "draft", { report, photos: typeof scopeAll === "function" ? scopeAll() : photos });   // v1.3.1: all photos, also while a report from selected photos is open
     sput("kv", "settings", settings);
   }, 400);
 }
@@ -1732,15 +1793,162 @@ $("#r-team").addEventListener("click", e => {
 $("#report-summary").addEventListener("click", () => { settings.collapsed = false; renderReportSummary(); saveDraft(); });
 $("#btn-collapse").addEventListener("click", () => { settings.collapsed = !settings.collapsed; renderReportSummary(); saveDraft(); });
 
+/* ---------- v1.3.1: GPS ----------
+   The browser gives the phone's location service, not the satellites themselves: the first answer is often a rough
+   position from cell towers and Wi-Fi (100–1000 m out); the satellites need 10–30 s to lock. So the app now
+   - listens to the location the whole time the app is on screen (and while the camera is open from Take photo),
+     so the fix is ready before the photo is taken;
+   - keeps the best fix of the last 20 s and ignores a jump far beyond the accuracy the phone reports;
+   - fills the chainage by itself only for a fix of ±30 m or better (GPS_GOOD); a rougher fix is offered as a
+     suggestion on the card (one tap); the accuracy is kept with each photo (p.gps.acc);
+   - shows a GPS chip on the main screen and a GPS test screen (Setup and the chip). */
+const GPS_GOOD = 30, GPS_KEEP = 20000;
+const GPS = { watch: null, fixes: [], perm: "prompt", since: 0, err: "", hold: false, n: 0 };
+function gpsBest() {
+  const now = Date.now(), recent = GPS.fixes.filter(f => now - f.t < GPS_KEEP);
+  const pool = recent.length ? recent : GPS.fixes.slice(-1);
+  return pool.reduce((b, f) => !b || f.acc < b.acc || (f.acc === b.acc && f.t > b.t) ? f : b, null);
+}
+function gpsDist(a, b) { const ky = 110574, kx = 111320 * Math.cos(a.lat * Math.PI / 180); return Math.hypot((a.lat - b.lat) * ky, (a.lon - b.lon) * kx); }
+function gpsOnFix(pos) {
+  const f = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: Math.round(pos.coords.accuracy || 9999), t: Date.now() };
+  const b = gpsBest();
+  // a fix that lands far from a good recent fix, further than both accuracies allow, is a jump: ignore it
+  if (b && b.acc <= 50 && Date.now() - b.t < 15000 && f.acc > b.acc && gpsDist(f, b) > Math.max(300, 3 * (f.acc + b.acc))) return;
+  GPS.fixes.push(f); GPS.n++; GPS.err = "";
+  GPS.fixes = GPS.fixes.filter(x => Date.now() - x.t < 60000).slice(-40);
+  lastFix = gpsBest();   // used by Take photo, Quick post and Start record
+  gpsRender();
+}
+function gpsOnErr(e) {
+  GPS.err = e && e.code === 1 ? "denied" : e && e.code === 3 ? "timeout" : "unavailable";
+  if (e && e.code === 1) { GPS.perm = "denied"; gpsStop(); }
+  gpsRender();
+}
+function gpsStart() {
+  if (IN_CLAUDE || !navigator.geolocation || GPS.watch !== null) return;
+  try {
+    GPS.since = GPS.since || Date.now();
+    GPS.watch = navigator.geolocation.watchPosition(gpsOnFix, gpsOnErr, { enableHighAccuracy: true, maximumAge: 0, timeout: 30000 });
+    if (GPS.perm !== "granted") GPS.perm = "asking";
+  } catch (e) { GPS.watch = null; }
+  gpsRender();
+}
+function gpsStop() { if (GPS.watch !== null) { try { navigator.geolocation.clearWatch(GPS.watch); } catch (e) {} GPS.watch = null; GPS.since = 0; } gpsRender(); }
+// wait (up to ms) for a fix of ±30 m or better; otherwise return the best there is (its accuracy travels with it)
+async function waitFixGood(ms) {
+  gpsStart();
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) {
+    const b = gpsBest(); if (b && Date.now() - b.t < 30000 && b.acc <= GPS_GOOD) return b;
+    if (GPS.perm === "denied" || IN_CLAUDE || !navigator.geolocation) return null;   // no point waiting
+    if (!b && GPS.err && Date.now() - t0 > 3000) return null;                          // no position at all from this phone
+    await new Promise(r => setTimeout(r, 250));
+  }
+  const b = gpsBest(); return b && Date.now() - b.t < 120000 ? b : null;
+}
+// what the phone's position means on the alignment
+function gpsWhere(f) {
+  if (!f) return null;
+  const r = locate(f.lat, f.lon); if (!r) return null;
+  return { ch: Math.round(r.ch / 5) * 5, off: Math.round(r.off), side: r.side, far: r.off - Math.min(f.acc, 100) > 150 || r.beyond };
+}
+function gpsState() {
+  if (IN_CLAUDE || !navigator.geolocation) return { k: "none" };
+  if (GPS.perm === "denied") return { k: "denied" };
+  if (GPS.watch === null) return { k: "off" };
+  const b = gpsBest();
+  if (!b) return { k: "wait" };
+  const w = gpsWhere(b), age = Date.now() - b.t;
+  if (GPS.since && Date.now() - GPS.since > 45000 && b.acc >= 500) return { k: "coarse", b, w };
+  if (b.acc > GPS_GOOD || age > 30000) return { k: "locking", b, w };
+  if (w && w.far) return { k: "far", b, w };
+  return { k: "ok", b, w };
+}
+function gpsChipText(s) {
+  const where = s.w ? `CH ${fmtCH(s.w.ch)}${s.w.side && s.w.side !== "CL" ? " " + s.w.side : s.w.side === "CL" ? " on CL" : ""} · ${s.w.off} m from centreline` : "";
+  switch (s.k) {
+    case "off": return ["off", "GPS off · tap to turn on"];
+    case "denied": return ["warn", "Location blocked for this app · tap for help"];
+    case "wait": return ["warn", "Locking GPS… stand in the open"];
+    case "coarse": return ["warn", `GPS only ±${s.b.acc} m · precise location may be off · tap for help`];
+    case "locking": return ["warn", `Locking GPS… ±${s.b.acc} m`];
+    case "far": return ["warn", `GPS ±${s.b.acc} m · ${s.w.off} m from the alignment`];
+    case "ok": return ["ok", `GPS ±${s.b.acc} m · ${where}`];
+    default: return ["", ""];
+  }
+}
+function gpsRender() {
+  const c = $("#gpschip"); if (!c) return;
+  const s = gpsState();
+  c.hidden = s.k === "none";
+  const [cls, t] = gpsChipText(s);
+  c.className = "gpschip " + cls; c.querySelector("span").textContent = t;
+  if (!$("#gpst").hidden) gpsTestRender();
+}
+// start at once when the phone already allows location for this app; otherwise wait for a tap (no surprise prompt)
+async function gpsInit() {
+  if (IN_CLAUDE || !navigator.geolocation) { gpsRender(); return; }
+  try {
+    if (navigator.permissions && navigator.permissions.query) {
+      const p = await navigator.permissions.query({ name: "geolocation" });
+      GPS.perm = p.state; p.onchange = () => { GPS.perm = p.state; if (p.state === "granted") gpsStart(); gpsRender(); };
+      if (p.state === "granted") gpsStart();
+    }
+  } catch (e) {}
+  gpsRender();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") { if (!GPS.hold) gpsStop(); }
+  else if (GPS.perm === "granted" || GPS.hold) gpsStart();
+});
+setInterval(() => { if (GPS.watch !== null) gpsRender(); }, 5000);   // ages and the "precise location" hint
+/* GPS test screen (Setup → GPS test, or tap the GPS chip) */
+function gpsTestRender() {
+  const s = gpsState(), b = s.b || gpsBest(), w = b ? gpsWhere(b) : null, el = $("#gpst-body");
+  const say = {
+    none: "This browser does not give the phone's location.",
+    off: "GPS is off in the app. Tap Start GPS.",
+    denied: "This phone does not allow the app to use its location. See How to fix below.",
+    wait: "Waiting for the first position. Stand in the open; the first fix can take 10 to 30 seconds.",
+    coarse: `The phone gives only a rough position (±${b && b.acc} m) after ${Math.round((Date.now() - GPS.since) / 1000)} s. Precise location is probably off for the browser: see How to fix below.`,
+    locking: `Locking: accuracy ±${b && b.acc} m. Photos take the chainage by themselves at ±${GPS_GOOD} m or better; wait a little, in the open.`,
+    far: `You are ${w && w.off} m from the alignment (accuracy ±${b && b.acc} m). If you are standing on the road, wait for a better fix.`,
+    ok: `You are at CH ${w && fmtCH(w.ch)}${w && w.side ? " " + w.side : ""}, ${w && w.off} m from the centreline, accurate to ±${b && b.acc} m.`
+  }[s.k] || "";
+  const row = (k, v) => `<tr><td>${k}</td><td class="mono">${v}</td></tr>`;
+  el.innerHTML = `<div class="gpssay ${gpsChipText(s)[0]}">${esc(say)}</div>
+    <table class="gpstab">${b ? row("Latitude, longitude", `${b.lat.toFixed(6)}, ${b.lon.toFixed(6)}`) + row("Accuracy", `±${b.acc} m`) + row("Chainage", w ? `CH ${fmtCH(w.ch)} ${w.side || ""}` : "–") + row("From the centreline", w ? `${w.off} m` : "–") + row("Zone", w ? esc(zoneOf(fmtCH(w.ch)) || "–") : "–") + row("Last position", `${Math.round((Date.now() - b.t) / 1000)} s ago`) : ""}${row("Positions received", GPS.n)}${row("GPS running for", GPS.since ? Math.round((Date.now() - GPS.since) / 1000) + " s" : "–")}</table>`;
+  $("#gpst-start").hidden = GPS.watch !== null || s.k === "none";
+}
+function gpsTestText() {
+  const b = gpsBest(), w = b ? gpsWhere(b) : null;
+  return [`${CFG.projectCode || "WP12"} Site Photo Report – GPS test`, new Date().toLocaleString("en-GB"), b ? `Position ${b.lat.toFixed(6)}, ${b.lon.toFixed(6)} ±${b.acc} m` : "No position", w ? `CH ${fmtCH(w.ch)} ${w.side || ""}, ${w.off} m from centreline` : "", `Positions received: ${GPS.n}`, `App ${APP_VERSION}`, navigator.userAgent].filter(Boolean).join("\n");
+}
+function openGpsTest() { gpsTestRender(); openSheet("#gpst"); }
+$("#gpschip").addEventListener("click", () => { if (GPS.watch === null && GPS.perm !== "denied") gpsStart(); openGpsTest(); });
+$("#gpst-start").addEventListener("click", () => { gpsStart(); gpsTestRender(); });
+$("#gpst-copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(gpsTestText()); toast("Copied. Paste it in WhatsApp with a screenshot."); } catch (e) { toast("Could not copy on this phone; take a screenshot instead.", 4000); } });
+$("#st-gpstest").addEventListener("click", () => { if (GPS.watch === null && GPS.perm !== "denied") gpsStart(); openGpsTest(); });
+// Tag selected → Use my location now: the phone's position for photos taken here with the phone camera
+$("#bk-gpsnow").addEventListener("click", async () => {
+  const b = $("#bk-gpsnow"), info = $("#bk-gpsinfo"); b.disabled = true; info.textContent = "Locking GPS… up to 15 seconds";
+  try {
+    const f = await waitFixGood(15000), w = gpsWhere(f);
+    if (!f || !w) { info.textContent = "No position from the phone. Check location is on (GPS test in Setup)."; return; }
+    if (w.far) { info.textContent = `You are ${w.off} m from the alignment (±${f.acc} m): not filled. Use Elsewhere for a place off the road.`; return; }
+    $("#bk-ch").value = fmtCH(w.ch);
+    if (w.side && w.side !== "CL") { bulkSide = w.side; $$("#bk-side button").forEach(x => x.setAttribute("aria-pressed", x.dataset.bside === bulkSide)); }
+    info.textContent = `CH ${fmtCH(w.ch)} ${w.side || ""} from GPS (±${f.acc} m${f.acc > GPS_GOOD ? ", rough: check it" : ""}). Tap Apply to tag the selected photos.`;
+  } finally { b.disabled = false; }
+});
 /* ---------- photo import ---------- */
 $("#btn-camera").addEventListener("click", () => {
-  if (!IN_CLAUDE && navigator.geolocation) {
-    try { navigator.geolocation.getCurrentPosition(p => { lastFix = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() }; }, () => {}, { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 }); } catch (e) {}
-  }
+  GPS.hold = true; gpsStart();   // v1.3.1: the GPS keeps listening while the camera is open
   $("#in-camera").click();
 });
 $("#btn-gallery").addEventListener("click", () => $("#in-gallery").click());
-$("#in-camera").addEventListener("change", e => { importFiles(Array.from(e.target.files), true); e.target.value = ""; });
+$("#in-camera").addEventListener("change", async e => { const fs = Array.from(e.target.files); e.target.value = ""; const r = await importFiles(fs, true); GPS.hold = false; if (r && r.length) showTakeAnother(); });
 $("#in-gallery").addEventListener("change", e => { importFiles(Array.from(e.target.files), false); e.target.value = ""; });
 
 async function waitFix(ms) {
@@ -1764,7 +1972,7 @@ function loadHeic() {
 async function heicToJpeg(f) {
   try { await loadHeic(); } catch (e) { const er = new Error("The HEIC converter could not be loaded"); er.kind = "load"; throw er; }
   let out;
-  try { out = await window.heic2any({ blob: f, toType: "image/jpeg", quality: 0.92 }); }
+  try { out = await window.heic2any({ blob: f, toType: "image/jpeg", quality: 0.85 }); }   // v1.3.1: 0.85 is quicker; the photo is made smaller right after
   catch (e) {
     const m = String((e && (e.message || e.code)) || e || "");
     if (/already browser readable/i.test(m)) return f;   // not really HEIC: let the browser open it as it is
@@ -1813,8 +2021,9 @@ async function importFiles(files, fromCamera, maxPx) {   // maxPx: larger size f
   // v1.3: photos already tagged fold to one line, so the new ones are easy to find
   photos.forEach(p => { if (cardDone(p)) p.col = true; });
   toast(`Adding ${files.length} photo${files.length > 1 ? "s" : ""}…`);
-  let added = 0, failed = [], heicFail = 0, heicFmt = "", dups = 0; const out = [];
+  let added = 0, failed = [], heicFail = 0, heicFmt = "", dups = 0, heicNo = 0; const out = [];
   for (const f of files) {
+    await new Promise(r => setTimeout(r, 0));   // v1.3.1: let the screen update between photos
     try {
       const heic = await isHeic(f);
       const ex = heic ? await readHeicExif(f) : await readExif(f);
@@ -1823,7 +2032,7 @@ async function importFiles(files, fromCamera, maxPx) {   // maxPx: larger size f
       let big = null;
       try { big = await resizeTo(f, maxPx || 1600, 0.86); } catch (e) { big = null; }
       if ((!big || !big.blob) && heic) {
-        toast("Converting HEIC photo…", 8000);
+        heicNo++; toast(`Converting HEIC photo ${heicNo}${files.length > 1 ? " (" + (files.indexOf(f) + 1) + " of " + files.length + ")" : ""}… A HEIC photo takes a few seconds on Android; JPEG photos are quicker (camera settings).`, 15000);
         try { big = await resizeTo(await heicToJpeg(f), maxPx || 1600, 0.86); } catch (e) { heicFail++; if (e && e.kind === "format") heicFmt = e.message || "format"; throw e; }
       }
       if (!big || !big.blob) throw new Error("decode");
@@ -1834,7 +2043,7 @@ async function importFiles(files, fromCamera, maxPx) {   // maxPx: larger size f
       if (!ex.time && !fromCamera) { const nt = nameTime(f.name); if (nt) { p.time = nt; p.timeSrc = "name"; } }
       p.w = big.w; p.h = big.h; p.file = f.name || ""; p.fsize = f.size || 0;
       if (ex.gps) p.gps = { lat: ex.gps.lat, lon: ex.gps.lon, src: "photo" };
-      else if (fromCamera) { const fx = await waitFix(4000); if (fx) p.gps = { lat: fx.lat, lon: fx.lon, acc: fx.acc, src: "device" }; }
+      else if (fromCamera) { const fx = await waitFixGood(8000); if (fx) p.gps = { lat: fx.lat, lon: fx.lon, acc: fx.acc, src: "device" }; }   // v1.3.1: up to 8 s for a ±30 m fix
       applyGps(p);
       blobs.set(p.id, { full: big.blob, thumb: th.blob, url: URL.createObjectURL(th.blob) });
       await sput("blobs", p.id, { full: big.blob, thumb: th.blob });
@@ -1844,6 +2053,7 @@ async function importFiles(files, fromCamera, maxPx) {   // maxPx: larger size f
       added++; out.push([p, f]);
     } catch (e) { failed.push(f.name || "photo"); }
   }
+  if (fromCamera) GPS.hold = false;
   renderList(); saveDraft();
   if (failed.length) toast(heicFail ? (heicFmt
     ? `${failed.length} HEIC photo(s) could not be converted (${failed.slice(0, 2).join(", ")}). The converter loaded but cannot read this kind of HEIC (${heicFmt.slice(0, 60)}). On the iPhone choose Settings → Camera → Formats → Most Compatible, or share the photo as JPEG.`
@@ -1875,7 +2085,7 @@ async function getOrig(p) {
   return o || null;
 }
 async function saveOrigs(ps) {
-  const files = []; for (const p of ps) { const o = await getOrig(p); if (o) files.push(o); }
+  const files = []; for (const p of ps) { const o = await origWithExif(p, await getOrig(p)); if (o) files.push(o); }   // v1.3.1: date and GPS written into the file
   if (!files.length) { toast("The original is no longer on this phone.", 4000); return; }
   try {
     if (IS_IOS && canShareFiles(files)) await navigator.share({ files });
@@ -1902,8 +2112,10 @@ function applyGps(p) {
   if (!p.gps) return;
   const r = locate(p.gps.lat, p.gps.lon);
   if (!r) return;
-  p.auto = { ch: Math.round(r.ch / 5) * 5, off: Math.round(r.off), side: r.side, far: r.off > 150 || r.beyond };
-  if (!p.auto.far && !p.ch) { p.ch = fmtCH(p.auto.ch); p.chSrc = "gps"; if (!p.side) p.side = r.side; }
+  // v1.3.1: a fix rougher than ±30 m (accuracy known only for the phone's own position) is offered, not filled in
+  const acc = p.gps.acc || 0, rough = acc > GPS_GOOD;
+  p.auto = { ch: Math.round(r.ch / 5) * 5, off: Math.round(r.off), side: r.side, far: r.off - Math.min(acc, 100) > 150 || r.beyond, acc: acc || undefined, rough: rough || undefined };
+  if (!p.auto.far && !rough && !p.ch) { p.ch = fmtCH(p.auto.ch); p.chSrc = "gps"; if (!p.side) p.side = r.side; }
 }
 function insertByTime(p) {
   let i = photos.length;
@@ -1983,8 +2195,10 @@ function cardHTML(p, i) {
   const a = hasAct(p);
   let gpsTag = "";
   if (p.auto) gpsTag = p.auto.far
-    ? `<span class="tag far">GPS ${p.auto.off} m from centreline, outside WP12</span>`
-    : `<span class="tag gps">GPS → CH ${fmtCH(p.auto.ch)} · ${p.auto.off} m ${p.auto.side === "CL" ? "on CL" : p.auto.side}</span>`;
+    ? `<span class="tag far">GPS ${p.auto.off} m from centreline, outside WP12${p.auto.acc ? " (±" + p.auto.acc + " m)" : ""}</span>`
+    : p.auto.rough
+    ? `<span class="tag far">GPS rough ±${p.auto.acc} m: about CH ${fmtCH(p.auto.ch)}</span>${normCH(p.ch) !== fmtCH(p.auto.ch) ? ` <button type="button" class="linkbtn" data-a="usegps">Use it</button>` : ""}`
+    : `<span class="tag gps">GPS → CH ${fmtCH(p.auto.ch)} · ${p.auto.off} m ${p.auto.side === "CL" ? "on CL" : p.auto.side}${p.auto.acc ? " · ±" + p.auto.acc + " m" : ""}</span>`;
   else if (!p.gps) gpsTag = `<span class="tag">No GPS in photo</span>`;
   const chBad = p.ch && !chInRange(p.ch);
   const ch2Bad = p.ch2 && !chInRange(p.ch2);
@@ -2029,7 +2243,7 @@ function cardHTML(p, i) {
     <div class="tools tools2">
       <button type="button" class="tbtn" data-a="up" aria-label="Move up"${i === 0 ? " disabled" : ""}>↑</button>
       <button type="button" class="tbtn" data-a="down" aria-label="Move down"${i === photos.length - 1 ? " disabled" : ""}>↓</button>
-      <button type="button" class="tbtn" data-a="collapse">Collapse</button>
+      <button type="button" class="tbtn" data-a="rotate" aria-label="Turn the photo a quarter turn clockwise">⟳ Rotate</button>
       <button type="button" class="tbtn danger" data-a="del">Remove</button>
     </div>
   </div></li>`;
@@ -2156,6 +2370,8 @@ $("#list").addEventListener("click", e => {
   const lb = e.target.closest("[data-loc]");
   if (lb) { setOffsite(p, lb.dataset.loc === "off"); rerenderCard(p.id); saveDraft(); if (p.offsite && !p.place) $(`#pl-${p.id}`)?.focus(); return; }
   const a = e.target.closest("[data-a]")?.dataset.a; if (!a || a === "sel") return;
+  if (a === "rotate") { rotatePhoto(p); return; }
+  if (a === "usegps" && p.auto) { p.ch = fmtCH(p.auto.ch); p.chSrc = "gps"; if (!p.side) p.side = p.auto.side; rerenderCard(p.id); saveDraft(); toast("Chainage from the rough GPS fix: check it on site.", 3500); return; }
   if (a === "done") {
     p.col = true; rerenderCard(p.id); renderCollapseAll(); saveDraft();
     const nx = photos.slice(i + 1).find(x => !cardDone(x)) || photos[i + 1];
@@ -2201,7 +2417,32 @@ function removePhoto(i) {
     photos.splice(Math.min(pendingDel.i, photos.length), 0, p); pendingDel = null; renderList(); saveDraft();
   }, () => { if (pendingDel && pendingDel.p === p) { finalizeDel(pendingDel); pendingDel = null; } });
 }
-function finalizeDel(d) { const b = blobs.get(d.p.id); if (b) URL.revokeObjectURL(b.url); blobs.delete(d.p.id); sdel("blobs", d.p.id); origs.delete(d.p.id); sdel("blobs", "o:" + d.p.id); }
+// v1.3.1: turn a photo a quarter turn clockwise (the stored photo and its thumbnail; the camera original is kept as taken)
+async function rotateQuarter(blob, q) {
+  const url = URL.createObjectURL(blob);
+  try {
+    const im = await loadImg(url), w = im.naturalWidth, h = im.naturalHeight;
+    const cv = document.createElement("canvas"); cv.width = h; cv.height = w;
+    const cx = cv.getContext("2d"); cx.translate(h, 0); cx.rotate(Math.PI / 2); cx.drawImage(im, 0, 0);
+    return { blob: await canvasBlob(cv, q), w: h, h: w };
+  } finally { URL.revokeObjectURL(url); }
+}
+let rotBusy = false;
+async function rotatePhoto(p) {
+  const b = blobs.get(p.id); if (!b || rotBusy) return;
+  rotBusy = true;
+  try {
+    const full = await rotateQuarter(b.full, 0.9), th = await rotateQuarter(b.thumb || b.full, 0.8);
+    URL.revokeObjectURL(b.url);
+    blobs.set(p.id, { full: full.blob, thumb: th.blob, url: URL.createObjectURL(th.blob) });
+    await sput("blobs", p.id, { full: full.blob, thumb: th.blob });
+    p.w = full.w; p.h = full.h; p.rot = ((p.rot || 0) + 90) % 360;
+    rerenderCard(p.id); saveDraft();
+  } catch (e) { toast("The photo could not be turned.", 4000); }
+  finally { rotBusy = false; }
+}
+function archKeeps(id) { return !!ARCH && Object.values(ARCH).some(a => (a.photos || []).some(q => q.id === id)); }   // v1.3.1: picture used by a report kept for 30 days
+function finalizeDel(d) { const b = blobs.get(d.p.id); if (b) URL.revokeObjectURL(b.url); blobs.delete(d.p.id); if (!archKeeps(d.p.id)) sdel("blobs", d.p.id); origs.delete(d.p.id); sdel("blobs", "o:" + d.p.id); }
 
 $("#btn-selectall").addEventListener("click", () => {
   if (selected.size === photos.length) selected.clear(); else photos.forEach(p => selected.add(p.id));
@@ -2231,7 +2472,8 @@ let newArmed = 0;
 $("#btn-new").addEventListener("click", async () => {
   if (Date.now() - newArmed > 4000) { newArmed = Date.now(); $("#btn-new").textContent = "Tap again to clear photos"; setTimeout(() => $("#btn-new").textContent = "New report", 4000); return; }
   newArmed = 0;
-  for (const p of photos) { const b = blobs.get(p.id); if (b) URL.revokeObjectURL(b.url); await sdel("blobs", p.id); await sdel("blobs", "o:" + p.id).catch?.(() => {}); }
+  await archLoad();   // v1.3.1: pictures of reports kept for 30 days stay on the phone (Register → Open again to correct)
+  for (const p of photos) { const b = blobs.get(p.id); if (b) URL.revokeObjectURL(b.url); if (!Object.values(ARCH).some(a => (a.photos || []).some(q => q.id === p.id))) await sdel("blobs", p.id); await sdel("blobs", "o:" + p.id).catch?.(() => {}); }
   photos = []; blobs.clear(); origs.clear(); selected.clear();
   const keep = { team: report.team, name: report.name, designation: report.designation, lang: report.lang, zone: report.zone };
   report = Object.assign(newReport(), keep);
@@ -2676,7 +2918,7 @@ function dateText() {
 }
 function ymd() { return (report.date || today()).replace(/-/g, ""); }
 function slug(s, n = 32) { return String(s || "").normalize("NFKD").replace(/[^\w+\-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, n); }
-function baseName() { return `${reportRef()}_SDR`.replace(/[^\w+\-]/g, "_"); }
+function baseName() { return `${reportRef()}${report.rev > 1 ? "_Rev" + report.rev : ""}_SDR`.replace(/[^\w+\-]/g, "_"); }
 function photoFileName(p, i) {
   const parts = [isPeriod() ? photoDay(p).replace(/-/g, "") : ymd(), report.team || "", pad(i + 1)];
   const c = normCH(p.ch); if (c) parts.push("CH" + c);
@@ -2707,7 +2949,7 @@ function dayGroups() {
 function whatsappText(lang) {
   const lg = lang === "both" ? "en" : lang;
   const ttl = isPeriod() ? (lang === "bm" ? "Laporan Foto Tapak (Tempoh)" : "Site Photo Report (Period)") : (lang === "bm" ? "Laporan Harian Foto Tapak" : "Site Daily Photo Report");
-  const lines = [`*${CFG.projectCode || "WP12"} ${ttl}*`, `${dateText()} · ${report.team || ""}${report.name ? " · " + report.name : ""}${report.designation ? " (" + report.designation + ")" : ""}`, `${lab("rno", lg)}: ${reportRef()}`];
+  const lines = [`*${CFG.projectCode || "WP12"} ${ttl}*`, `${dateText()} · ${report.team || ""}${report.name ? " · " + report.name : ""}${report.designation ? " (" + report.designation + ")" : ""}`, `${lab("rno", lg)}: ${refFull()}`];
   const z = reportZone(); if (z) lines.push(`${lab("zone", lg)}: ${z}`);
   const w = wxText(lg); if (w && !isPeriod()) lines.push(`${lab("wx", lg)}: ${w}`);
   const line = g => {
@@ -2764,7 +3006,7 @@ async function stampedBlob(p, i, lang, own, maxSide = 0, src) {
     cx.textBaseline = "top";
     rows.forEach((r, k) => { cx.font = r.f; cx.fillStyle = r.c; cx.fillText(r.t, padX, h - band + Math.round(fs * 0.45) + k * lh); });
     if (ls) canvasLocStrip(cx, 0, ls === "top" ? 0 : h - sH, w, sH, p, fs, lg);
-    return await jpegCredit(await canvasBlob(cv, 0.86));
+    return await jpegCredit(await canvasBlob(cv, 0.86), p);
   } finally { URL.revokeObjectURL(url); }
 }
 
@@ -2783,9 +3025,15 @@ function capSet(k, v) {
   else settings.capFields = Object.assign({}, settings.capFields, { [k]: v });
   saveDraft();
 }
+// v1.3.1: the parts are grouped by where they print on the caption; a part that is on shows a tick
+const CAP_GROUPS = [["Heading line", ["time", "team", "by", "no"]], ["What and where", ["act", "ref", "loc", "strip"]], ["Inspection", ["status", "rfi", "dwg", "rem"]], ["Footer", ["link"]]];
+const CAP_DEFAULT = { time: true, team: true, by: false, no: false, loc: true, act: true, ref: true, rfi: true, dwg: true, status: true, rem: true, strip: true, link: true };
 function capChips(keys) {
-  return keys.map(k => { const f = CAP_FIELDS.find(x => x[0] === k); return `<button type="button" data-capf="${k}" aria-pressed="${capOn(k)}">${esc(f[1])}</button>`; }).join("");
+  const one = k => { const f = CAP_FIELDS.find(x => x[0] === k); return `<button type="button" data-capf="${k}" aria-pressed="${capOn(k)}">${esc(f[1])}</button>`; };
+  return CAP_GROUPS.map(([g, ks]) => { const list = ks.filter(k => keys.includes(k)); return list.length ? `<div class="capgroup"><span class="capgl">${g}</span><div class="capgk">${list.map(one).join("")}</div></div>` : ""; }).join("")
+    + `<div class="capgroup"><span class="capgl"></span><div class="capgk"><button type="button" class="linkbtn" data-capreset="1">Reset to default</button></div></div>`;
 }
+function capReset() { settings.capNo = false; settings.capTeam = true; settings.capFields = Object.fromEntries(Object.entries(CAP_DEFAULT).filter(([k]) => k !== "no" && k !== "team")); saveDraft(); }
 // the caption as a heading (date, time, team, name, photo no.) and labelled rows
 function capData(p, i, lang, own) {
   const lg = lang === "both" ? "en" : lang, head = [CFG.projectCode || "WP12"];
@@ -2840,7 +3088,7 @@ async function belowBlob(p, i, lang, own, maxSide = 2400, src) {
     });
     if (sH) { cx.fillStyle = "#14212B"; cx.fillRect(0, y, w, sH); canvasLocStrip(cx, 0, y, w, sH, p, fs, lg); y += sH; }
     if (lkH) { cx.fillStyle = "#14212B"; cx.fillRect(0, y, w, lkH); cx.font = `500 ${fsL}px Barlow, Arial, sans-serif`; cx.fillStyle = "rgba(255,255,255,0.72)"; cx.textBaseline = "middle"; cx.fillText(appLinkShort(), pd, y + lkH / 2); cx.textBaseline = "top"; }
-    return await jpegCredit(await canvasBlob(cv, 0.88));
+    return await jpegCredit(await canvasBlob(cv, 0.88), p);
   } finally { URL.revokeObjectURL(url); }
 }
 // the caption as a WhatsApp message (Quick post "Text only", or with the photos)
@@ -2863,7 +3111,7 @@ let qp = null; const qpOrig = new Map();
 function qpStyle() { const s = settings.qpStyle; return s === "on" || s === "text" ? s : "below"; }
 function qpPhotos() { return qp ? qp.ids.map(id => photos.find(p => p.id === id)).filter(Boolean) : []; }
 function qpWarmGps() {
-  if (!IN_CLAUDE && navigator.geolocation) { try { navigator.geolocation.getCurrentPosition(p => { lastFix = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() }; }, () => {}, { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 }); } catch (e) {} }
+  GPS.hold = true; gpsStart();   // v1.3.1: continuous GPS (02b-gps.js), kept on while the camera is open
 }
 $("#btn-qp").addEventListener("click", () => {
   qp = { ids: [], ver: 0, ready: null };
@@ -2907,7 +3155,7 @@ function renderQp() {
   $("#qp-onal").hidden = !!p.offsite; $("#qp-offal").hidden = !p.offsite;
   $("#qp-place").value = p.place || "";
   $("#qp-ch").value = p.offsite ? "" : p.ch || ""; $("#qp-ch").placeholder = far ? "Off the alignment" : "71+775";
-  $("#qp-chsrc").innerHTML = gps ? `<span class="tag gps">GPS</span>` : far ? `<span class="tag far">GPS ${p.auto.off} m off the road</span>` : !p.gps && !p.offsite ? `<span class="tag need">No GPS</span>` : "";
+  $("#qp-chsrc").innerHTML = gps ? `<span class="tag gps">GPS${p.auto && p.auto.acc ? " ±" + p.auto.acc + " m" : ""}</span>` : p.auto && p.auto.rough && !far ? `<span class="tag far">GPS rough ±${p.auto.acc} m: about CH ${fmtCH(p.auto.ch)}</span>` : far ? `<span class="tag far">GPS ${p.auto.off} m off the road</span>` : !p.gps && !p.offsite ? `<span class="tag need">No GPS</span>` : "";
   $("#qp-side").innerHTML = sideButtons(p.side, "data-qside");
   // activity and structure are chosen in drawers
   const ab = $("#qp-actbtn"); ab.className = "actbtn" + (hasAct(p) ? "" : " unset"); ab.innerHTML = actBtnInner(p);
@@ -2954,7 +3202,7 @@ $("#qp-status").addEventListener("click", e => { const b = e.target.closest("[da
 $("#qp-rem").addEventListener("input", e => { const v = e.target.value; qpApply(p => p.rem = v); });
 $("#qp-rfi").addEventListener("change", e => { const v = rfiCode({ rfi: e.target.value }); e.target.value = v; qpApply(p => { p.rfi = v; if (v) rflFill(p); }); renderQp(); });
 $("#qp-style").addEventListener("click", e => { const b = e.target.closest("[data-qs]"); if (!b) return; settings.qpStyle = b.dataset.qs; saveDraft(); renderQp(); });
-$("#qp-inc").addEventListener("click", e => { const b = e.target.closest("[data-capf]"); if (!b) return; capSet(b.dataset.capf, !capOn(b.dataset.capf)); b.setAttribute("aria-pressed", capOn(b.dataset.capf)); qpPreview(); });
+$("#qp-inc").addEventListener("click", e => { if (e.target.closest("[data-capreset]")) { capReset(); renderQp(); return; } const b = e.target.closest("[data-capf]"); if (!b) return; capSet(b.dataset.capf, !capOn(b.dataset.capf)); b.setAttribute("aria-pressed", capOn(b.dataset.capf)); qpPreview(); });
 // preview of the first photo (small), then the files to share are made in the background so Share is instant
 let qpPvT = null;
 function qpSig() { return JSON.stringify([qpPhotos(), qpStyle(), settings.capFields, settings.capTeam, report.lang, report.team, report.name, locStripOn(), settings.secShow]); }
@@ -3148,22 +3396,79 @@ function pdfQR(doc, m, x, y, size) {
   m.forEach((row, r) => { let c = 0; while (c < n) { if (!row[c]) { c++; continue; } let e = c; while (e < n && row[e]) e++; doc.rect(x + c * u, y + r * u, (e - c) * u + 0.01, u + 0.01, "F"); c = e; } });
 }
 // add an Exif "Software" field to a JPEG made by the canvas (which has none), so a captioned photo shows where it came from
-async function jpegCredit(blob) {
+/* v1.3.1: the photos the app saves carry their data inside the file (Exif), so it is not lost outside the app:
+   Software (credit), ImageDescription (chainage, side, activity, RFI no.), DateTime / DateTimeOriginal (when the
+   photo was taken) and the GPS position with its accuracy. Plain ASCII only (Exif text). */
+const exAscii = t => String(t || "").replace(/[–—]/g, "-").replace(/·/g, "|").replace(/[^\x20-\x7E]/g, "");
+function exDate(ms) { const d = new Date(ms); return `${d.getFullYear()}:${pad(d.getMonth() + 1)}:${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; }
+function exifFor(p) {
+  if (!p) return { software: creditText() };
+  const desc = [CFG.projectCode || "WP12", p.offsite ? p.place : p.ch ? "CH " + normCH(p.ch) + (p.ch2 ? "-" + normCH(p.ch2) : "") + (p.side ? " " + p.side : "") : "", actsOf(p).map(e => entryName(e, "en")).join(" + "), p.rfi ? CFG.rfiPrefix + p.rfi : ""].filter(Boolean).join(" | ");
+  return { software: creditText(), desc, time: p.timeSrc === "file" ? null : p.time, gps: p.gps && isFinite(p.gps.lat) && isFinite(p.gps.lon) ? p.gps : null };
+}
+function exifTiff(o) {
+  // entries: [tag, type, count, valueBytes(Uint8Array)]; types 1 BYTE, 2 ASCII, 4 LONG, 5 RATIONAL
+  const asc = t => new TextEncoder().encode(exAscii(t) + "\0");
+  const rat = vals => { const b = new Uint8Array(vals.length * 8), v = new DataView(b.buffer); vals.forEach(([n, d], i) => { v.setUint32(i * 8, n, true); v.setUint32(i * 8 + 4, d, true); }); return b; };
+  const dms = x => { x = Math.abs(x); const d = Math.floor(x), mf = (x - d) * 60, m = Math.floor(mf), s = Math.round((mf - m) * 60 * 10000); return rat([[d, 1], [m, 1], [s, 10000]]); };
+  const ifd0 = [], exif = [], gps = [];
+  if (o.desc) ifd0.push([0x010E, 2, null, asc(o.desc)]);
+  ifd0.push([0x0131, 2, null, asc(o.software || "")]);
+  if (o.time) { ifd0.push([0x0132, 2, null, asc(exDate(o.time))]); exif.push([0x9003, 2, null, asc(exDate(o.time))], [0x9004, 2, null, asc(exDate(o.time))]); }
+  if (o.gps) {
+    gps.push([0x0000, 1, 4, new Uint8Array([2, 3, 0, 0])], [0x0001, 2, null, asc(o.gps.lat >= 0 ? "N" : "S")], [0x0002, 5, 3, dms(o.gps.lat)], [0x0003, 2, null, asc(o.gps.lon >= 0 ? "E" : "W")], [0x0004, 5, 3, dms(o.gps.lon)]);
+    if (o.gps.acc) gps.push([0x001F, 5, 1, rat([[Math.round(o.gps.acc * 10), 10]])]);
+  }
+  if (exif.length) ifd0.push([0x8769, 4, 1, null]);
+  if (gps.length) ifd0.push([0x8825, 4, 1, null]);
+  ifd0.sort((a, b) => a[0] - b[0]);
+  const ifdSize = es => 2 + es.length * 12 + 4, extra = es => es.reduce((a, e) => a + (e[3] && e[3].length > 4 ? e[3].length + (e[3].length & 1) : 0), 0);
+  const o0 = 8, oE = o0 + ifdSize(ifd0) + extra(ifd0), oG = oE + (exif.length ? ifdSize(exif) + extra(exif) : 0);
+  const total = oG + (gps.length ? ifdSize(gps) + extra(gps) : 0);
+  const buf = new Uint8Array(total), v = new DataView(buf.buffer);
+  buf.set([0x49, 0x49, 0x2A, 0x00]); v.setUint32(4, o0, true);
+  const put = (es, at) => {
+    v.setUint16(at, es.length, true); let data = at + ifdSize(es);
+    es.forEach((e, i) => {
+      const q = at + 2 + i * 12, [tag, type] = e; let val = e[3];
+      if (tag === 0x8769) val = (() => { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, oE, true); return b; })();
+      if (tag === 0x8825) val = (() => { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, oG, true); return b; })();
+      const cnt = e[2] != null ? e[2] : val.length;
+      v.setUint16(q, tag, true); v.setUint16(q + 2, type, true); v.setUint32(q + 4, cnt, true);
+      if (val.length <= 4) buf.set(val, q + 8); else { v.setUint32(q + 8, data, true); buf.set(val, data); data += val.length + (val.length & 1); }
+    });
+    v.setUint32(at + 2 + es.length * 12, 0, true);
+  };
+  put(ifd0, o0); if (exif.length) put(exif, oE); if (gps.length) put(gps, oG);
+  return buf;
+}
+function jpegHasExif(b) {
+  let i = 2;
+  while (i + 4 < b.length && b[i] === 0xFF) { const m = b[i + 1], len = (b[i + 2] << 8) | b[i + 3]; if (m === 0xE1 && b[i + 4] === 0x45 && b[i + 5] === 0x78) return true; if (m === 0xDA) break; i += 2 + len; }
+  return false;
+}
+// add the Exif block to a JPEG made by the app (canvas output has none); a camera file that has its own Exif is left as it is
+async function jpegCredit(blob, p) {
   try {
     const b = new Uint8Array(await blob.arrayBuffer()); if (b[0] !== 0xFF || b[1] !== 0xD8) return blob;
-    const txt = new TextEncoder().encode(creditText() + "\0"), n = txt.length;
-    const tiff = new Uint8Array(8 + 2 + 12 + 4 + n), v = new DataView(tiff.buffer);
-    tiff.set([0x49, 0x49, 0x2A, 0x00]); v.setUint32(4, 8, true); v.setUint16(8, 1, true);
-    v.setUint16(10, 0x0131, true); v.setUint16(12, 2, true); v.setUint32(14, n, true); v.setUint32(18, 26, true); v.setUint32(22, 0, true);
-    tiff.set(txt, 26);
-    const len = 2 + 6 + tiff.length, app1 = new Uint8Array(2 + len);
+    if (jpegHasExif(b)) return blob;
+    const tiff = exifTiff(exifFor(p));
+    const len = 2 + 6 + tiff.length; if (len > 65000) return blob;
+    const app1 = new Uint8Array(2 + len);
     app1.set([0xFF, 0xE1, len >> 8, len & 255, 0x45, 0x78, 0x69, 0x66, 0, 0]); app1.set(tiff, 10);
-    return new Blob([b.subarray(0, 2), app1, b.subarray(2)], { type: "image/jpeg" });
+    // after the JFIF APP0 block when there is one, otherwise straight after the start marker
+    let at = 2; if (b[2] === 0xFF && b[3] === 0xE0) at = 4 + ((b[4] << 8) | b[5]);
+    return new Blob([b.subarray(0, at), app1, b.subarray(at)], { type: "image/jpeg" });
   } catch (e) { return blob; }
 }
+// camera originals: a JPEG without Exif (Chrome on Android gives the camera photo without it) gets the photo's data
+async function origWithExif(p, o) {
+  if (!o || !/jpe?g/i.test(o.type || "") && !/\.jpe?g$/i.test(o.name || "")) return o;
+  const b = await jpegCredit(o, p); return b === o ? o : new File([b], o.name, { type: "image/jpeg" });
+}
 function dailyCells(k) {
-  if (isPeriod()) return [[lab("period", k.lang), dateText(), 44], [lab("team", k.lang), report.team || "", 14], [lab("by", k.lang), [report.name, report.designation].filter(Boolean).join(", "), 50], [lab("zone", k.lang), reportZone() || "-", 34], [lab("rno", k.lang), reportRef(), 48]];
-  return [[lab("date", k.lang), dateText(), 28], [lab("team", k.lang), report.team || "", 14], [lab("by", k.lang), [report.name, report.designation].filter(Boolean).join(", "), 46], [lab("zone", k.lang), reportZone() || "-", 30], [lab("wx", k.fl), wxText(k.fl) || "-", 44], [lab("rno", k.lang), reportRef(), 42]];
+  if (isPeriod()) return [[lab("period", k.lang), dateText(), 44], [lab("team", k.lang), report.team || "", 14], [lab("by", k.lang), [report.name, report.designation].filter(Boolean).join(", "), 50], [lab("zone", k.lang), reportZone() || "-", 34], [lab("rno", k.lang), refFull(), 48]];
+  return [[lab("date", k.lang), dateText(), 28], [lab("team", k.lang), report.team || "", 14], [lab("by", k.lang), [report.name, report.designation].filter(Boolean).join(", "), 46], [lab("zone", k.lang), reportZone() || "-", 30], [lab("wx", k.fl), wxText(k.fl) || "-", 44], [lab("rno", k.lang), refFull(), 42]];
 }
 /* alignment diagram (experimental): one strip from the start to the end chainage, zones shaded,
    photo markers above (LHS), on (CL / no side) or below (RHS) the line; close photos share a marker */
@@ -3536,7 +3841,7 @@ async function buildPeriodPDF(lang, withSummary, onProg) {
     done += n;
   }
   await pdfDrawingPages(k, title, cells);
-  pdfFooters(k, reportRef());
+  pdfFooters(k, refFull());
   if (k.data) doc.setProperties({ keywords: k.data });   // the photo log, for Register → Import PDF
   return doc.output("blob");
 }
@@ -3581,7 +3886,7 @@ async function buildPDF(lang, withSummary, onProg) {
   }
   await pdfPhotos(k, allItems, title, cells, onProg, diag && !withSummary ? top => pdfAlignment(k, top, allItems) : null);
   await pdfDrawingPages(k, title, cells);
-  pdfFooters(k, reportRef());
+  pdfFooters(k, refFull());
   if (k.data) doc.setProperties({ keywords: k.data });   // the photo log, for Register → Import PDF
   return doc.output("blob");
 }
@@ -3633,7 +3938,7 @@ async function buildRfiPDF(code, lang, onProg) {
   const rows = [[lab("locw", lang), auto.loc || "-"], [lab("desc", lang), info.desc || rflDescFor(code) || auto.desc || "-"], [lab("racts", lang), actRefs.join("; ") || "-"]];
   if (stl.length) rows.push([lab("rstl", lang), stl.join("; ")]);
   rows.push([lab("nph", lang), String(items.length)]);
-  rows.push([lab("rptref", lang), reportRef()]);
+  rows.push([lab("rptref", lang), refFull()]);
   const kw = 46;
   rows.forEach(([kk, v]) => {
     doc.setFontSize(8.6); const vl = doc.splitTextToSize(T(v), CW - kw - 4);
@@ -3813,8 +4118,8 @@ function openOutput() {
   $("#out-rfibar").innerHTML = g.size ? `<div class="rfibar"><div><b>RFI photo records</b><br><span class="small">${g.size} RFI${g.size > 1 ? "s" : ""} in this report: ${[...g.keys()].slice(0, 4).map(c => esc(c)).join(", ")}${g.size > 4 ? "…" : ""}</span></div><button class="btn acc" type="button" id="go-rfi">Make RFI photo records</button></div>` : "";
   $("#out-status").textContent = ""; $("#out-prog").hidden = true;
   $("#out-period").hidden = !isPeriod();
-  renderOutActions(); renderRfiSection();
-  openSheet("#output");
+  renderOutActions(); renderRfiSection(); renderScopeBar();
+  if ($("#output").hidden) openSheet("#output");
 }
 $("#out-warn").addEventListener("click", e => {
   const b = e.target.closest("[data-goto]"); if (!b) return;
@@ -3872,7 +4177,7 @@ function renderOutActions() {
   acts.push(["text", "WhatsApp message", "Short list of activities and chainages to paste with the PDF.", "Copy text"]);
   acts.push(["word", "Word document", "The same report as an editable Word file (.docx), set out like the PDF: details, summary, photos with captions and drawing references.", "Save Word"]);
   acts.push(["zip", "Everything (archive)", "PDF, captioned photos, RFI photo records and a CSV photo log in one ZIP for your own records.", "Save ZIP"]);
-  $("#out-actions").innerHTML = acts.map(([k, t, d, b]) => `<div class="oa"><b>${t}</b><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${k === "pdf" ? `<button class="btn" type="button" data-out="preview">Preview</button>` : k === "stamped" ? `<button class="btn" type="button" data-out="stpreview">Preview</button>` : ""}${k === "pdf" || k === "stamped" ? `<button class="btn ${share ? "" : "acc"}" type="button" data-out="${k}">${b}</button>${share ? `<button class="btn acc" type="button" data-out="${k}share">${k === "pdf" ? "Save &amp; share PDF" : "Share photos"}</button>` : ""}` : `<button class="btn" type="button" data-out="${k}">${b}</button>`}${k === "word" && share ? `<button class="btn" type="button" data-out="wordshare">Share Word</button>` : ""}</span><p style="grid-column:1/-1">${d}${k === "pdf" ? `<b id="out-pdfinfo" style="font-size:inherit;color:var(--ink)"></b>` : ""}</p>${k === "stamped" ? `<div class="capopts capsty" style="grid-column:1/-1"><span class="small muted">Caption:</span><div class="seg" role="group" aria-label="Caption style"><button type="button" data-capstyle="on" aria-pressed="${settings.capStyle !== "below"}">On the photo</button><button type="button" data-capstyle="below" aria-pressed="${settings.capStyle === "below"}">Below the photo</button></div></div><div class="capopts capshow" style="grid-column:1/-1"><span class="small muted">Show:</span><div class="chips capchips">${capChips(["time", "team", "by", "no", "loc", "act", "ref", "rfi", "dwg", "status", "rem", "strip", "link"].filter(x => x !== "dwg" || dwgOn()))}</div></div>` : ""}</div>`).join("")
+  $("#out-actions").innerHTML = acts.map(([k, t, d, b]) => `<div class="oa"><b>${t}</b><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${k === "pdf" ? `<button class="btn" type="button" data-out="preview">Preview</button>` : k === "stamped" ? `<button class="btn" type="button" data-out="stpreview">Preview</button>` : ""}${k === "pdf" || k === "stamped" ? `<button class="btn ${share ? "" : "acc"}" type="button" data-out="${k}">${b}</button>${share ? `<button class="btn acc" type="button" data-out="${k}share">${k === "pdf" ? "Save &amp; share PDF" : "Share photos"}</button>` : ""}` : `<button class="btn" type="button" data-out="${k}">${b}</button>`}${k === "word" && share ? `<button class="btn" type="button" data-out="wordshare">Share Word</button>` : ""}</span><p style="grid-column:1/-1">${d}${k === "pdf" ? `<b id="out-pdfinfo" style="font-size:inherit;color:var(--ink)"></b>` : ""}</p>${k === "stamped" ? `<div class="capopts capsty" style="grid-column:1/-1"><span class="small muted">Caption:</span><div class="seg" role="group" aria-label="Caption style"><button type="button" data-capstyle="on" aria-pressed="${settings.capStyle !== "below"}">On the photo</button><button type="button" data-capstyle="below" aria-pressed="${settings.capStyle === "below"}">Below the photo</button></div></div><div class="capopts capshow" style="grid-column:1/-1"><span class="small muted">Show on each photo:</span><div class="capchips">${capChips(["time", "team", "by", "no", "loc", "act", "ref", "rfi", "dwg", "status", "rem", "strip", "link"].filter(x => x !== "dwg" || dwgOn()))}</div></div>` : ""}</div>`).join("")
     + (share ? `<p class="muted small" style="margin:0">Share opens your phone's share menu. Pick WhatsApp, then the group.</p>` : "")
     + (IN_CLAUDE ? `<p class="muted small" style="margin:0">Each save asks you to confirm. On a phone, open the saved file and share it to WhatsApp from there.</p>` : "")
     + `<p class="muted small" style="margin:0">Saving or sharing a report also logs it in the Register.</p>`
@@ -3966,6 +4271,7 @@ $("#out-strip").addEventListener("click", e => {
 });
 $("#out-actions").addEventListener("click", e => {
   const f = e.target.closest("[data-capf]"), st = e.target.closest("[data-capstyle]");
+  if (e.target.closest("[data-capreset]")) { capReset(); renderOutActions(); return; }
   if (f) { capSet(f.dataset.capf, !capOn(f.dataset.capf)); f.setAttribute("aria-pressed", capOn(f.dataset.capf)); }
   if (st) { settings.capStyle = st.dataset.capstyle; saveDraft(); renderOutActions(); }
 });
@@ -4022,7 +4328,7 @@ $("#out-actions").addEventListener("click", async e => {
       root.file(baseName() + ".pdf", pdf);
       const pf = root.folder("captioned_photos"); list.forEach(x => pf.file(x.name, x.blob));
       for (const code of rfiGroups().keys()) root.folder("rfi_photo_records").file(rfiFileName(code), await getRfiPDF(code));
-      if (settings.zipOrig !== false) { const of = root.folder("original_photos"); for (let i = 0; i < photos.length; i++) { const o = await getOrig(photos[i]); if (o) of.file(`${pad(i + 1)}_${o.name}`, o); } }
+      if (settings.zipOrig !== false) { const of = root.folder("original_photos"); for (let i = 0; i < photos.length; i++) { const o = await origWithExif(photos[i], await getOrig(photos[i])); if (o) of.file(`${pad(i + 1)}_${o.name}`, o); } }
       root.file("photo_log.csv", csvPhotos([reportEntry()]));
       root.file("whatsapp_summary.txt", whatsappText(report.lang || "en"));
       // machine-readable copy of the report, for compiling period reports from several people's archives later
@@ -4206,6 +4512,52 @@ $("#pdf-send-zip").addEventListener("click", async () => {
     s.shareStatus = "Folder ZIP download requested. Extract it to keep the suggested folder structure.";
   } catch (e) { pdfSend.shareStatus = saveErr(e); }
   finally { pdfSendBusy = false; renderPdfSend(); }
+});
+/* ---------- v1.3.1: report from selected photos ----------
+   "Report from selected" opens the report screen with only the selected photos. While the report screen is open,
+   `photos` holds just those photos (so the PDF, captioned photos, ZIP, Word, WhatsApp text and RFI photo records all
+   use them, numbered 01, 02 …) and the others wait in `scope.held`. The draft on the phone is always saved with all
+   photos in their order (saveDraft uses scopeAll()), so nothing is lost if the phone closes the app.
+   Closing the report screen puts every photo back in its place. */
+let scope = null;   // { order: [ids], held: [photos] }
+function scopeAll() {
+  if (!scope) return photos;
+  const m = new Map(photos.concat(scope.held).map(p => [p.id, p]));
+  const out = scope.order.map(id => m.get(id)).filter(Boolean);
+  for (const p of photos) if (!scope.order.includes(p.id)) out.push(p);   // safety: nothing may go missing
+  return out;
+}
+function startScope(ids) {
+  const set = new Set(ids);
+  if (!set.size || set.size >= photos.length) return false;
+  scope = { order: photos.map(p => p.id), held: photos.filter(p => !set.has(p.id)) };
+  photos = photos.filter(p => set.has(p.id));
+  return true;
+}
+function endScope() {
+  if (!scope) return;
+  const sent = !!report.logged && report.logged === photoSet(), kept = scope.held.length;
+  photos = scopeAll(); scope = null;
+  if (sent) selected.clear();
+  renderList(); saveDraft();
+  if (sent) toast(`The other ${kept} photo${kept > 1 ? "s are" : " is"} still in your draft. Generate report makes the next report from all photos, or select photos again.`, 7000);
+}
+function renderScopeBar() {
+  const el = $("#out-scope"); if (!el) return;
+  el.hidden = !scope;
+  $("#out-title").textContent = scope ? `Report from ${photos.length} of ${scope.order.length} photos` : "Report output";
+  if (scope) el.innerHTML = `<div class="scopebar"><span><b>${photos.length} selected photo${photos.length > 1 ? "s" : ""}</b>, numbered 01 to ${pad(photos.length)} in this report. The other ${scope.held.length} stay in your draft.</span><button class="btn" type="button" id="out-scope-all">Use all ${scope.order.length} photos</button></div>`;
+}
+onSheetClose["#output"] = endScope;
+$("#btn-selreport").addEventListener("click", () => {
+  if (!selected.size) return;
+  const ids = photos.filter(p => selected.has(p.id)).map(p => p.id);
+  startScope(ids);
+  openOutput();
+});
+$("#output").addEventListener("click", e => {
+  if (!e.target.closest("#out-scope-all")) return;
+  photos = scopeAll(); scope = null; saveDraft(); openOutput();
 });
 /* ---------- RFI inspection list ---------- */
 // Experimental (v1.2.3): the next-day RFI summary list that WPC posts each day, made in the app.
@@ -5663,7 +6015,7 @@ function rfisFromRows(rows) {
 function reportEntry() {
   const rows = photos.map(photoRow), rf = rfisFromRows(rows);
   for (const [code, r] of Object.entries(rf)) { const inf = (report.rfi || {})[code] || {}; if (inf.desc) r.desc = inf.desc; }
-  return { rid: report.rid, ref: reportRef(), kind: isPeriod() ? "period" : "day", dateTo: isPeriod() ? periodTo() : "", date: report.date, team: report.team, name: report.name, desig: report.designation, zone: reportZone(), wxAM: report.wxAM, wxPM: report.wxPM, photos: rows, rfis: rf, logged: new Date().toISOString(), source: "this device" };
+  return { rid: report.rid, ref: reportRef(), rev: report.rev > 1 ? report.rev : undefined, kind: isPeriod() ? "period" : "day", dateTo: isPeriod() ? periodTo() : "", date: report.date, team: report.team, name: report.name, desig: report.designation, zone: reportZone(), wxAM: report.wxAM, wxPM: report.wxPM, photos: rows, rfis: rf, logged: new Date().toISOString(), source: "this device" };
 }
 async function logReport() {
   if (!photos.length) return false;
@@ -5671,6 +6023,7 @@ async function logReport() {
   await regLoad();
   const e = reportEntry(); REG.reports[e.rid] = e; await regSave(); updateRfiList();
   report.logged = photoSet(); saveDraft();
+  try { await archSnap(); } catch (err) {}   // v1.3.1: kept on the phone for 30 days (Open again to correct)
   syncEntry(e);
   return true;
 }
@@ -5695,7 +6048,7 @@ function chRange(e) { const v = (e.photos || []).flatMap(p => [parseCH(p.ch), pa
 function dShort(d) { try { return new Date(d + "T00:00").toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" }); } catch (e) { return d; } }
 const RES = { a: "Approved", b: "Not approved – rectify", c: "Rejected", "": "" };
 async function openRegister() {
-  await regLoad();
+  await regLoad(); await archLoad();
   $("#rg-team").innerHTML = `<option value="">All teams</option>` + CFG.teams.map(t => `<option>${t}</option>`).join("");
   renderRegister(); openSheet("#register");
 }
@@ -5708,10 +6061,10 @@ function renderRegister() {
     count = `${es.length} report${es.length !== 1 ? "s" : ""} · ${es.reduce((a, e) => a + (e.summary ? e.summary.n || 0 : (e.photos || []).length), 0)} photos`;
     html = es.map(e => {
       const sm = e.summary, acts = sm ? sm.acts || [] : [...new Set((e.photos || []).map(p => p.actEN).filter(Boolean))], [c1, c2] = sm && sm.ch && sm.ch.length ? sm.ch.map(fmtCH) : chRange(e), rf = Object.keys(e.rfis || {});
-      return `<div class="rgrow"><div class="t"><span>${esc(dShort(e.date))}${e.dateTo && e.dateTo !== e.date ? " – " + esc(dShort(e.dateTo)) : ""}</span><span class="tag">${esc(e.team || "")}</span><span class="muted small">${esc([e.name, e.desig].filter(Boolean).join(", "))}</span>${e.ref ? `<span class="mono small">${esc(e.ref)}</span>` : ""}</div>
+      return `<div class="rgrow"><div class="t"><span>${esc(dShort(e.date))}${e.dateTo && e.dateTo !== e.date ? " – " + esc(dShort(e.dateTo)) : ""}</span><span class="tag">${esc(e.team || "")}</span><span class="muted small">${esc([e.name, e.desig].filter(Boolean).join(", "))}</span>${e.ref ? `<span class="mono small">${esc(e.ref)}${e.rev > 1 ? " Rev. " + e.rev : ""}</span>` : ""}</div>
         <div class="s">${sm ? sm.n : (e.photos || []).length} photos · ${esc(acts.slice(0, 4).join("; "))}${acts.length > 4 ? "…" : ""}</div>
         <div class="s">${c1 ? "CH " + esc(c1) + (c2 !== c1 ? " – " + esc(c2) : "") : ""}${e.zone ? " · " + esc(e.zone) : ""}${rf.length ? " · RFI " + esc(rf.join(", ")) : ""}</div>
-        <div class="r"><span class="small muted">${e.source === "this device" ? "This device" : e.source === "scanned record" ? "Scanned record (summary): import the PDF for the photos" : "Imported"}${e.synced ? " · sent to team sheet" : ""}</span><button class="tbtn danger" type="button" data-rgdel="${esc(e.rid)}">Remove</button></div></div>`;
+        <div class="r"><span class="small muted">${e.source === "this device" ? "This device" : e.source === "scanned record" ? "Scanned record (summary): import the PDF for the photos" : "Imported"}${e.synced ? " · sent to team sheet" : ""}</span>${archRegisterHTML(e)}<button class="tbtn danger" type="button" data-rgdel="${esc(e.rid)}">Remove</button></div></div>`;
     }).join("");
   } else if (regTab === "rfis") {
     const rows = rfiRows(es);
@@ -5727,6 +6080,7 @@ function renderRegister() {
   }
   if (!Object.keys(REG.reports).length) html = `<div class="empty"><b>No reports logged yet</b><span class="small muted">Each report you save or share from Generate report is logged here. You can also import the photo_log.csv from other people's ZIP archives with Import log.</span></div>`;
   else if (!html) html = `<p class="muted">Nothing matches the filters.</p>`;
+  if (regTab === "reports") html = archDraftsHTML() + html;
   $("#rg-count").textContent = count;
   $("#rg-list").innerHTML = html;
   $("#rg-sync").hidden = !settings.regUrl || !Object.values(REG.reports).some(e => !e.synced);
@@ -5821,7 +6175,7 @@ const PDF_DATA_TAG = "WP12SDR1:";
 // v1.2.6 pilot: kept to the essentials so the code stays coarse enough for a phone camera (about 150 characters):
 // the ref. no. (it holds the team and date), name, number of photos and chainage range. Every photo's detail is in the PDF.
 function recordSummary() {
-  const o = { k: "rr", r: reportRef(), n: photos.length };
+  const o = { k: "rr", r: refFull(), n: photos.length };
   // v1.2.6: kept short (ref. no. and number of photos) so the small code in the page 1 footer reads easily; Register → Import PDF gives the rest
   if (isPeriod()) o.d2 = periodTo();
   return o;
@@ -5888,6 +6242,96 @@ $("#in-regpdf").addEventListener("change", async e => {
   await regSave(); updateRfiList(); renderRegister();
   toast([added ? `Imported ${added} report${added > 1 ? "s" : ""}` : "", own ? `${own} ${own > 1 ? "are" : "is"} your own, kept as is` : "", none.length ? `${none.length} without report data (made before version 1.2.6, or not a report from this app): ${none.slice(0, 2).join(", ")}` : ""].filter(Boolean).join(". ") + ".", 9000);
 });
+/* ---------- v1.3.1: past reports kept on the phone for 30 days; open again to correct (Rev. 2) ----------
+   kv "archive" = { [rid]: { rid, ref, rev, date, team, kind: "sent" | "draft", saved: ISO, report, photos } }.
+   "sent": a copy of the report as it was last saved or shared (logReport), with its photos' tags; the photo pictures
+   stay in the blobs store under their own ids until no draft or archive entry uses them.
+   "draft": a draft that was not shared, set aside when an older report is opened again.
+   Camera originals (blobs "o:<id>") are not kept: they go with New report as before. */
+const ARCH_DAYS = 30;
+let ARCH = null;
+async function archLoad() { if (!ARCH) { try { ARCH = (await sget("kv", "archive")) || {}; } catch (e) { ARCH = {}; } } return ARCH; }
+async function archSave() { await sput("kv", "archive", ARCH || {}); }
+const archCopy = o => JSON.parse(JSON.stringify(o));
+function archUses(id, skipKey) { return photos.some(p => p.id === id) || (scope && scope.held.some(p => p.id === id)) || Object.entries(ARCH || {}).some(([k, a]) => k !== skipKey && (a.photos || []).some(p => p.id === id)); }
+async function archDropKey(k) {
+  const a = ARCH[k]; if (!a) return; delete ARCH[k];
+  for (const p of a.photos || []) if (!archUses(p.id)) { try { await sdel("blobs", p.id); } catch (e) {} }
+}
+// called by logReport: keep the report as it was saved or shared
+async function archSnap() {
+  if (settings.keepPast === false || !photos.length || !report.rid) return;
+  await archLoad();
+  ARCH[report.rid] = { rid: report.rid, ref: reportRef(), rev: report.rev || 1, date: report.date, dateTo: isPeriod() ? periodTo() : "", team: report.team, kind: "sent", saved: new Date().toISOString(), report: archCopy(report), photos: archCopy(photos) };
+  await archSave();
+}
+// set the current draft aside (when opening an older report while the draft holds photos that were not shared)
+async function archPark() {
+  await archLoad();
+  const all = scopeAll(); if (!all.length) return false;
+  const k = "d:" + (report.rid || uid());
+  ARCH[k] = { rid: k, ref: "", rev: 1, date: report.date, team: report.team, kind: "draft", saved: new Date().toISOString(), report: archCopy(report), photos: archCopy(all) };
+  await archSave(); return true;
+}
+// at start-up: entries older than 30 days go, with the photo pictures nothing else uses
+async function archPrune() {
+  await archLoad();
+  const cut = Date.now() - ARCH_DAYS * 864e5; let n = 0;
+  for (const [k, a] of Object.entries(ARCH)) if (Date.parse(a.saved || 0) < cut) { await archDropKey(k); n++; }
+  if (n) await archSave();
+}
+function archAge(a) { const d = Math.floor((Date.now() - Date.parse(a.saved)) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; }
+function archLeft(a) { return Math.max(0, ARCH_DAYS - Math.floor((Date.now() - Date.parse(a.saved)) / 864e5)); }
+// the draft holds work that is not in the archive yet (not shared, or changed since)
+function draftUnsaved() { const all = scopeAll(); return all.length && !(report.logged && ARCH && ARCH[report.rid] && report.logged === all.map(p => p.id).sort().join(",")); }
+let archOpenArmed = { k: "", t: 0 };
+async function archOpen(k, btn) {
+  await archLoad(); const a = ARCH[k]; if (!a) { toast("This report is no longer kept on this phone."); return; }
+  if (draftUnsaved() && (archOpenArmed.k !== k || Date.now() - archOpenArmed.t > 5000)) {
+    archOpenArmed = { k, t: Date.now() };
+    if (btn) btn.textContent = "Tap again: your current draft is set aside";
+    toast(`Your current draft has ${scopeAll().length} photo${scopeAll().length > 1 ? "s" : ""} not shared yet. Tap again to set it aside (Register → Drafts set aside) and open this report.`, 6000);
+    return;
+  }
+  archOpenArmed = { k: "", t: 0 };
+  if (draftUnsaved()) await archPark();
+  // load the pictures first: a photo whose picture is gone is left out (and counted)
+  const list = []; let miss = 0;
+  for (const p of a.photos || []) {
+    const b = blobs.get(p.id) ? null : await sget("blobs", p.id);
+    if (b && b.full) blobs.set(p.id, { full: b.full, thumb: b.thumb || b.full, url: URL.createObjectURL(b.thumb || b.full) });
+    if (blobs.get(p.id)) list.push(archCopy(p)); else miss++;
+  }
+  for (const p of scopeAll()) { if (!list.some(q => q.id === p.id)) { const b = blobs.get(p.id); if (b) URL.revokeObjectURL(b.url); blobs.delete(p.id); } }
+  scope = null; selected.clear(); origs.clear();
+  photos = list;
+  report = Object.assign(newReport(), archCopy(a.report));
+  if (a.kind === "sent") { report.rev = (a.rev || 1) + 1; report.corr = true; report.refNo = a.ref; report.refManual = true; }
+  else { delete ARCH[k]; await archSave(); }
+  closeSheet("#register");
+  renderReportForm(); renderList(); saveDraft();
+  toast(a.kind === "sent"
+    ? `${a.ref} is open again${miss ? ` (${miss} photo${miss > 1 ? "s" : ""} no longer on this phone)` : ""}. Correct it, then Generate report: it prints as Rev. ${report.rev} with the same number and replaces the first one in your Register.`
+    : `Your set-aside draft is back${miss ? ` (${miss} photo${miss > 1 ? "s" : ""} no longer on this phone)` : ""}.`, 9000);
+}
+// Register: "Open again to correct" on reports kept on this phone, and the drafts set aside
+function archRegisterHTML(e) {
+  const a = ARCH && ARCH[e.rid]; if (!a) return "";
+  return `<button class="tbtn" type="button" data-arch="${esc(e.rid)}">Open again to correct</button><span class="small muted">kept ${archLeft(a)} more day${archLeft(a) === 1 ? "" : "s"}</span>`;
+}
+function archDraftsHTML() {
+  const ds = Object.entries(ARCH || {}).filter(([k, a]) => a.kind === "draft");
+  if (!ds.length) return "";
+  return `<div class="rgdrafts"><b>Drafts set aside</b>` + ds.map(([k, a]) => `<div class="rgrow"><div class="t"><span>${esc(dShort(a.date))}</span><span class="tag">${esc(a.team || "")}</span><span class="small muted">${a.photos.length} photo${a.photos.length > 1 ? "s" : ""}, not shared · set aside ${archAge(a)}</span></div><div class="r"><button class="tbtn" type="button" data-arch="${esc(k)}">Open</button><button class="tbtn danger" type="button" data-archdel="${esc(k)}">Delete</button></div></div>`).join("") + `</div>`;
+}
+let archDelArmed = { k: "", t: 0 };
+$("#rg-list").addEventListener("click", async e => {
+  const o = e.target.closest("[data-arch]"); if (o) { await archOpen(o.dataset.arch, o); return; }
+  const d = e.target.closest("[data-archdel]"); if (!d) return;
+  const k = d.dataset.archdel;
+  if (archDelArmed.k !== k || Date.now() - archDelArmed.t > 4000) { archDelArmed = { k, t: Date.now() }; d.textContent = "Tap again to delete"; return; }
+  await archLoad(); await archDropKey(k); await archSave(); renderRegister(); toast("Draft deleted");
+});
 /* ---------- settings ---------- */
 $("#btn-settings").addEventListener("click", () => { renderSettings(); openSheet("#settings"); });
 function deviceText() {
@@ -5912,8 +6356,9 @@ function docsUrl(page = "index.html") { return appUrl() + "docs/" + page; }
 function guideUrl() { return docsUrl("user-guide.html"); }
 function changesUrl() { return docsUrl("changelog.html"); }
 function renderSettings() {
+  renderDataPanel();
   $("#st-feedback").href = feedbackUrl();
-  $("#st-help").href = guideUrl(); $("#st-help").hidden = false; $("#st-changes").href = changesUrl(); $("#st-lic").href = docsUrl("licences.html");
+  $("#st-help").href = guideUrl(); $("#st-help").hidden = false; $("#st-changes").href = changesUrl(); $("#st-lic").href = docsUrl("licences.html"); $("#st-news").href = docsUrl("news.html");
   $("#st-rfl").checked = rflShow(); $("#st-dwg").checked = dwgOn(); $("#st-docscan").checked = docScanOn(); renderDwgInfo();
   $("#st-qr").innerHTML = qrSVG(appUrl(), 124); $("#st-url").textContent = appUrl(); $("#st-pdfqr").checked = settings.pdfQR !== false; $("#st-recqr").checked = settings.recQR === true;
   $$("#st-savecopy [data-sc]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sc === (settings.saveCopy || "auto")));
@@ -6748,7 +7193,7 @@ async function docxDrawings(k, lang) {
 // the daily / period report
 async function buildDocx(lang, withSummary, onProg) {
   const k = docxKit(false), fl = lang === "both" ? "en" : lang;
-  const title = isPeriod() ? lab("ptitle", lang) : lab("title", lang); k.title = reportRef();
+  const title = isPeriod() ? lab("ptitle", lang) : lab("title", lang); k.title = refFull();
   k.dwg = dwgOn() ? dwgUsed(photos.map((p, i) => ({ p, no: i + 1 }))) : null;
   const header = await docxHeader(k, title, dailyCells({ lang, fl }), lang);
   let body = "";
@@ -6768,7 +7213,7 @@ async function buildDocx(lang, withSummary, onProg) {
   if (isPeriod()) for (const d of dayGroups()) { body += await docxPhotos(k, d.items.map(({ p, i }) => ({ p, no: i + 1 })), lang, prog, !first, dayText(d.day) + "  ·  " + d.items.length + " " + lab("pfirst", fl).toLowerCase()); first = false; }
   else body += await docxPhotos(k, photos.map((p, i) => ({ p, no: i + 1 })), lang, prog, !first);
   body += await docxDrawings(k, lang);
-  return docxPack(k, header, body, docxFooter(k, reportRef(), "prep", fl));
+  return docxPack(k, header, body, docxFooter(k, refFull(), "prep", fl));
 }
 // the RFI photo record, as in its PDF
 async function buildRfiDocx(code, lang) {
@@ -6785,7 +7230,7 @@ async function buildRfiDocx(code, lang) {
   const stl = [...new Set(items.map(({ p }) => structText(p, fl)).filter(Boolean))];
   const rows = [[lab("locw", lang), auto.loc || "-"], [lab("desc", lang), info.desc || rflDescFor(code) || auto.desc || "-"], [lab("racts", lang), actRefs.join("; ") || "-"]];
   if (stl.length) rows.push([lab("rstl", lang), stl.join("; ")]);
-  rows.push([lab("nph", lang), String(items.length)], [lab("rptref", lang), reportRef()]);
+  rows.push([lab("nph", lang), String(items.length)], [lab("rptref", lang), refFull()]);
   const kw = mm(46);
   body += wTable(rows.map(([kk, v]) => wCell(wPara(wRun(kk, { sz: 13, color: WD.muted })), kw, { fill: WD.fill }) + wCell(wPara(wRun(v, { b: true, sz: 16 })), k.CW - kw)), [kw, k.CW - kw]);
   body += wPara(wRun(lab("pidx", lang), { b: true, sz: 17 }), { before: 160, after: 40, keep: true });
@@ -6835,6 +7280,133 @@ async function shareOrSave(blob, name, type, title) {
   return "saved";
 }
 
+/* ---------- v1.3.1: back up everything to one file, and restore it ----------
+   The file is a ZIP (photos are stored, not compressed again): backup.json lists the app's data (draft, settings,
+   Register, reports kept for 30 days, drawings library, RFI lists, request tickets) and every picture (photos, camera
+   originals, drawings) is a file under blobs/. The folder chosen for saving PDFs on a laptop is not kept (a browser
+   cannot store it in a file). Restore: "Add to this phone" (default, nothing on the phone is removed) or "Replace". */
+const BK_SKIP = new Set(["pdf-save-folder"]);
+async function skeys(store) {
+  const d = await idb(); if (!d) return [...mem[store].keys()];
+  return new Promise(res => { try { const rq = d.transaction(store).objectStore(store).getAllKeys(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => res([]); } catch (e) { res([]); } });
+}
+const bkSafe = k => String(k).replace(/[^\w.-]/g, "_");
+async function makeBackup(onProg) {
+  const z = new JSZip(), kv = {}, blobsOut = {};
+  for (const k of await skeys("kv")) { if (BK_SKIP.has(k)) continue; const v = await sget("kv", k); if (v !== undefined) kv[k] = v; }
+  kv.draft = { report, photos: scopeAll() };   // the draft as it is now (not waiting for the 0.4 s save)
+  kv.settings = settings;
+  const keys = await skeys("blobs"); let i = 0;
+  for (const k of keys) {
+    const v = await sget("blobs", k); i++; if (onProg) onProg(i, keys.length);
+    if (!v || typeof v !== "object") continue;
+    const rec = {}, base = "blobs/" + bkSafe(k);
+    for (const [f, val] of Object.entries(v)) {
+      if (val instanceof Blob) { const fn = `${base}.${f}`; z.file(fn, val, { binary: true, compression: "STORE" }); rec[f] = { file: fn, type: val.type || "", name: val.name || "" }; }
+      else rec[f] = { value: val };
+    }
+    blobsOut[k] = rec;
+  }
+  const regN = kv.register && kv.register.reports ? Object.keys(kv.register.reports).length : 0;
+  const manifest = { app: "WP12 Site Photo Report backup", format: 1, version: APP_VERSION, made: new Date().toISOString(), team: report.team || "", name: report.name || "", counts: { draftPhotos: scopeAll().length, register: regN, kept: kv.archive ? Object.keys(kv.archive).length : 0, drawings: Array.isArray(kv.dwglib) ? kv.dwglib.length : 0, pictures: Object.keys(blobsOut).length } };
+  z.file("backup.json", JSON.stringify({ manifest, kv, blobs: blobsOut }));
+  return { blob: await z.generateAsync({ type: "blob", compression: "STORE", streamFiles: true }), manifest };
+}
+function bkName() { const d = new Date(); return `SDR_backup_${report.team || "TEAM"}_${initials()}_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}.zip`; }
+$("#st-backup").addEventListener("click", async () => {
+  const b = $("#st-backup"); b.disabled = true; const t0 = b.textContent;
+  try {
+    const r = await makeBackup((i, n) => { b.textContent = `Packing ${i} of ${n}…`; });
+    await saveFile(r.blob, bkName());
+    settings.lastBackup = new Date().toISOString(); settings.lastExport = settings.lastBackup; saveDraft(); renderDataPanel();
+    toast(`Backup saved (${(r.blob.size / 1048576).toFixed(1)} MB): ${bkName()}. Keep it in Google Drive, OneDrive or on a computer.`, 8000);
+  } catch (err) { toast("The backup could not be made: " + (err && err.message ? err.message : err), 7000); }
+  finally { b.disabled = false; b.textContent = t0; }
+});
+// ---- restore
+let bkPending = null;
+$("#st-restore").addEventListener("click", () => $("#in-backup").click());
+$("#in-backup").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    const z = await JSZip.loadAsync(f), j = z.file("backup.json");
+    if (!j) throw new Error("This is not a Site Photo Report backup file.");
+    const data = JSON.parse(await j.async("string"));
+    if (!data.manifest || data.manifest.format !== 1) throw new Error("This backup file is from a version this app cannot read.");
+    bkPending = { z, data, name: f.name };
+    const m = data.manifest, c = m.counts || {};
+    $("#bk-info").innerHTML = `<b>${esc(f.name)}</b><br>Made ${esc(new Date(m.made).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }))} with version ${esc(String(m.version).split(" ")[0])}${m.name ? ", " + esc(m.name) : ""}${m.team ? " (" + esc(m.team) + ")" : ""}.<br>${c.draftPhotos || 0} photo${c.draftPhotos === 1 ? "" : "s"} in the draft · ${c.register || 0} report${c.register === 1 ? "" : "s"} in the Register · ${c.kept || 0} kept for correction · ${c.drawings || 0} drawing${c.drawings === 1 ? "" : "s"}.`;
+    $("#bk-replace").textContent = "Replace everything on this phone"; bkReplaceArmed = 0;
+    openSheet("#bkrestore");
+  } catch (err) { toast(err && err.message ? err.message : "The backup file could not be read.", 7000); }
+});
+async function bkBlob(k) {
+  const rec = bkPending.data.blobs[k]; if (!rec) return null;
+  const out = {};
+  for (const [f, v] of Object.entries(rec)) {
+    if (v.file) { const zf = bkPending.z.file(v.file); if (!zf) continue; const b = await zf.async("blob"); out[f] = v.name ? new File([b], v.name, { type: v.type }) : new Blob([b], { type: v.type }); }
+    else out[f] = v.value;
+  }
+  return out;
+}
+async function bkPutBlobs(keys, onProg) { let i = 0; for (const k of keys) { i++; if (onProg) onProg(i, keys.length); const v = await bkBlob(k); if (v) await sput("blobs", k, v); } }
+// Add: nothing on this phone is removed or overwritten; the backup's items that are not here yet are added
+async function bkAdd(onProg) {
+  const kv = bkPending.data.kv, have = new Set(await skeys("blobs")), want = new Set();
+  await regLoad(); let regN = 0;
+  for (const [rid, e] of Object.entries((kv.register && kv.register.reports) || {})) if (!REG.reports[rid]) { REG.reports[rid] = e; regN++; }
+  await regSave();
+  await archLoad(); let archN = 0;
+  for (const [k, a] of Object.entries(kv.archive || {})) if (!ARCH[k]) { ARCH[k] = a; archN++; (a.photos || []).forEach(p => want.add(p.id)); }
+  let dwgN = 0;
+  if (Array.isArray(kv.dwglib)) { await dwgLoad(); for (const d of kv.dwglib) if (!DWG.some(x => x.id === d.id)) { DWG.push(d); want.add("dwg:" + d.id); dwgN++; } dwgSave(); }
+  for (const k of ["rfilists", "rfirecv", "rfitk"]) if (kv[k]) { const cur = (await sget("kv", k)) || {}; await sput("kv", k, Object.assign({}, kv[k], cur)); }
+  const bd = kv.draft && Array.isArray(kv.draft.photos) ? kv.draft : null; let draftMode = "";
+  if (bd && bd.photos.length) {
+    bd.photos.forEach(p => { want.add(p.id); if (p.orig) want.add("o:" + p.id); });
+    if (!scopeAll().length) draftMode = "draft";
+    else { const k = "d:" + (bd.report && bd.report.rid || uid()); if (!ARCH[k]) { ARCH[k] = { rid: k, ref: "", rev: 1, date: bd.report && bd.report.date, team: bd.report && bd.report.team, kind: "draft", saved: new Date().toISOString(), report: bd.report || {}, photos: bd.photos }; draftMode = "aside"; } }
+  }
+  await archSave();
+  if (!settings.name && kv.settings) { const keepTheme = settings.theme; settings = Object.assign({}, kv.settings, { theme: keepTheme || kv.settings.theme }); }
+  await bkPutBlobs([...want].filter(k => !have.has(k)), onProg);
+  if (draftMode === "draft") { report = Object.assign(newReport(), bd.report || {}); await sput("kv", "draft", { report, photos: bd.photos }); }
+  await sput("kv", "settings", settings);
+  return { regN, archN, dwgN, draftMode, draftN: bd ? bd.photos.length : 0 };
+}
+async function bkReplace(onProg) {
+  const kv = bkPending.data.kv;
+  await sclear();
+  for (const [k, v] of Object.entries(kv)) await sput("kv", k, v);
+  await bkPutBlobs(Object.keys(bkPending.data.blobs), onProg);
+}
+let bkReplaceArmed = 0;
+async function bkRun(mode, btn) {
+  const t0 = btn.textContent; $$("#bkrestore button").forEach(b => b.disabled = true);
+  const prog = (i, n) => { btn.textContent = `Restoring ${i} of ${n}…`; };
+  try {
+    if (mode === "replace") { await bkReplace(prog); toast("Restored. The app reloads now.", 3000); setTimeout(() => location.reload(), 900); return; }
+    const r = await bkAdd(prog);
+    closeSheet("#bkrestore");
+    toast(`Added from the backup: ${r.regN} report${r.regN === 1 ? "" : "s"} to the Register, ${r.archN} kept for correction, ${r.dwgN} drawing${r.dwgN === 1 ? "" : "s"}${r.draftMode === "draft" ? `, and its draft (${r.draftN} photos)` : r.draftMode === "aside" ? `; its draft (${r.draftN} photos) is in Register → Drafts set aside` : ""}. The app reloads now.`, 6000);
+    setTimeout(() => location.reload(), 2500);
+  } catch (err) { toast("Restore stopped: " + (err && err.message ? err.message : err), 8000); btn.textContent = t0; $$("#bkrestore button").forEach(b => b.disabled = false); }
+}
+$("#bk-add").addEventListener("click", e => bkRun("add", e.target));
+$("#bk-replace").addEventListener("click", e => {
+  if (Date.now() - bkReplaceArmed > 5000) { bkReplaceArmed = Date.now(); e.target.textContent = "Tap again: everything on this phone is replaced"; return; }
+  bkRun("replace", e.target);
+});
+// ---- Setup → Your data on this phone
+async function renderDataPanel() {
+  const el = $("#st-datainfo"); if (!el) return;
+  let used = "";
+  try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); used = `The app uses about ${(e.usage / 1048576).toFixed(0)} MB on this phone. `; } } catch (e) {}
+  await archLoad(); const kept = Object.values(ARCH).filter(a => a.kind === "sent").length;
+  el.textContent = `${used}${kept} report${kept === 1 ? "" : "s"} kept for correction (${ARCH_DAYS} days). ${settings.lastBackup ? "Last backup: " + new Date(settings.lastBackup).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + "." : "No backup made yet."}`;
+  $("#st-keeppast").checked = settings.keepPast !== false;
+}
+$("#st-keeppast").addEventListener("change", e => { settings.keepPast = e.target.checked; saveDraft(); renderDataPanel(); });
 /* ---------- sample photos ---------- */
 $("#btn-sample").addEventListener("click", async () => {
   const samples = [
@@ -6872,7 +7444,7 @@ $("#btn-sample").addEventListener("click", async () => {
 });
 
 /* ---------- notices ---------- */
-const WHATS_NEW = "Version 1.3.0 is the stable release. Tagged photos fold to one line (tap Done on a card), Report details show as one line, the phone's Back button closes the open screen, and Save PDF stays at the bottom of the report screen. The screen theme is now in Setup → Screen.";
+const WHATS_NEW = "Version 1.3.1: correct a shared report (Register → Open again to correct, it prints as Rev. 2), back up everything to one file (Setup), make a report from selected photos, rotate a photo, and a GPS chip that shows when the position is locked to the alignment (tap it for the GPS test).";
 async function showNotices() {
   const ver = APP_VERSION.split(" ")[0], out = [];
   const existing = settings.seenVersion || settings.setupStamp || settings.name || photos.length;
@@ -6888,7 +7460,7 @@ async function showNotices() {
       const since = settings.lastExport ? Date.parse(settings.lastExport) : first;
       const days = Math.floor((Date.now() - since) / 864e5);
       const snoozed = settings.snoozeExport && Date.now() < Date.parse(settings.snoozeExport);
-      if (days >= 7 && !snoozed) out.push(["exp", `<b>Back up your register.</b> ${settings.lastExport ? `Last exported ${days} days ago.` : `Not exported yet (${own.length} report${own.length > 1 ? "s" : ""} logged).`} Save it as a CSV and keep it with your project files, in case this phone's browser data is cleared.`, [["export", "Export now"], ["later", "Later"]]]);
+      if (days >= 7 && !snoozed) out.push(["exp", `<b>Back up everything.</b> ${settings.lastExport ? `Last backup ${days} days ago.` : `No backup made yet (${own.length} report${own.length > 1 ? "s" : ""} logged).`} One file with your photos, drafts, Register and drawings, in case this phone is lost or its browser data is cleared. Keep it in Google Drive, OneDrive or on a computer.`, [["backup", "Back up now"], ["later", "Later"]]]);
     }
   } catch (e) {}
   $("#notices").innerHTML = out.map(([k, h, bs]) => `<div class="notice" data-n="${k}"><div>${h}</div><div class="nbtns">${bs.map(([a, t], ix) => `<button type="button" class="btn${ix === 0 ? " pri" : ""}" data-nact="${a}">${t}</button>`).join("")}</div></div>`).join("");
@@ -6898,6 +7470,7 @@ $("#notices").addEventListener("click", async e => {
   const box = b.closest(".notice"), a = b.dataset.nact;
   if (a === "ok") { settings.seenVersion = APP_VERSION.split(" ")[0]; saveDraft(); box.remove(); }
   else if (a === "later") { settings.snoozeExport = new Date(Date.now() + 864e5).toISOString(); saveDraft(); box.remove(); }
+  else if (a === "backup") { box.remove(); $("#st-backup").click(); }
   else if (a === "export") {
     await regLoad();
     const csv = csvPhotos(Object.values(REG.reports)), name = `WP12_SDR_Register_photos_${today().replace(/-/g, "")}.csv`;
@@ -6931,6 +7504,8 @@ async function keepStorage() {
   } catch (e) {}
   $$(".rfipre").forEach(x => x.textContent = CFG.rfiPrefix);
   await dwgLoad();
+  try { await archLoad(); await archPrune(); } catch (e) {}   // v1.3.1: past reports kept 30 days
+  gpsInit();   // v1.3.1: GPS chip; starts listening only when location is already allowed
   // v1.3: once team and name are filled, Report details open as one line; Edit shows the form
   if (report.team && report.name) settings.collapsed = true;
   // v1.3: tagged photos open as one line each; the ones still needing an activity or location stay open
@@ -6955,6 +7530,34 @@ $("#btn-theme").addEventListener("click", () => {
   const i = THEMES.findIndex(x => x[0] === (settings.theme || "auto")); settings.theme = THEMES[(i + 1) % THEMES.length][0];
   saveDraft(); applyTheme(); toast("Screen theme: " + THEMES.find(x => x[0] === settings.theme)[1], 1800);
 });
+
+/* v1.3.1: "New version ready" bar. The app is updated when it is opened with signal; a phone that keeps the app open
+   for days would not notice. Every 30 minutes (and when the app comes back to the screen) it reads sw.js, which names
+   the newest version's cache; when that differs from this copy's, a bar offers Reload. */
+const APP_CACHE = "wp12sdr-v19";
+let updLast = 0;
+async function checkUpdate(force) {
+  if (IN_CLAUDE || !navigator.onLine || location.protocol === "file:") return;
+  if (!force && Date.now() - updLast < 30 * 60000) return; updLast = Date.now();
+  try {
+    const t = await (await fetch("sw.js?u=" + Date.now(), { cache: "no-store" })).text();
+    const m = t.match(/const C="([^"]+)"/);
+    $("#updbar").hidden = !(m && m[1] !== APP_CACHE && /^wp12sdr-v\d+$/.test(m[1]));
+  } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUpdate(); });
+setInterval(() => checkUpdate(), 5 * 60000);
+setTimeout(() => checkUpdate(true), 60000);
+$("#upd-reload").addEventListener("click", () => location.reload());
+$("#upd-later").addEventListener("click", () => { $("#updbar").hidden = true; updLast = Date.now(); });
+/* v1.3.1: after a photo from Take photo, a big "Take another photo" button for 10 seconds (a web app cannot reopen
+   the camera by itself: each photo needs a tap) */
+let takeT = null;
+function showTakeAnother() {
+  const b = $("#takeanother"); b.hidden = false; clearTimeout(takeT);
+  takeT = setTimeout(() => { b.hidden = true; }, 10000);
+}
+$("#takeanother").addEventListener("click", () => { $("#takeanother").hidden = true; clearTimeout(takeT); $("#btn-camera").click(); });
 
 </script>
 <script>

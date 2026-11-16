@@ -91,13 +91,14 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
  body.nav nav.side{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.35)}
  .hero{grid-template-columns:1fr}.hero img{display:none}.top .ver,.top .hide-s{display:none}.top input[type=search]{width:100%;min-width:0}.top .sp{display:none}#q{flex:1}
  article h1{font-size:34px}.pn{grid-template-columns:1fr}}
+.newslist{display:grid;gap:12px;margin-top:8px}.newscard{display:grid;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}.newscard:hover{border-color:var(--accent)}.newscard b{font-size:19px;line-height:1.3}.newscard .date{font:500 12.5px "IBM Plex Mono",ui-monospace,monospace;color:var(--muted)}.newscard span:last-child{color:var(--muted);font-size:15px}
 @media print{.top,nav.side,aside.toc,.pn,footer .no-print{display:none}.layout{display:block}body{background:#fff}}
 </style></head><body>
 <header class="top"><button class="btn menu" id="menu" type="button" aria-label="Menu">☰</button>
-<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.0</span><span class="sp"></span>
+<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.1</span><span class="sp"></span>
 <input type="search" id="q" style="flex:0 1 auto" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off"><div id="res"></div>
 <button class="btn" id="theme" type="button" aria-label="Light or dark">◐</button><a class="btn acc hide-s" href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></header>
-<div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p on" href="user-guide.html">User guide</a><ol><li><a href="#quick-guide-the-3-daily-steps">Quick guide: the 3 daily steps</a></li><li><a href="#quick-post-snap-caption-send">Quick post: snap, caption, send</a></li><li><a href="#1-install-the-app-and-set-up-once">Install the app and set up once</a></li><li><a href="#2-add-photos">Add photos</a></li><li><a href="#3-tag-each-photo">Tag each photo</a></li><li><a href="#4-generate-and-share-the-report">Generate and share the report</a></li><li><a href="#5-drawings-and-references-step-by-step">Drawings and references: step by step</a></li><li><a href="#6-rfi-photo-record">RFI photo record</a></li><li><a href="#7-register-and-backup">Register and backup</a></li><li><a href="#8-rfi-inspection-list-request-tickets-and-todays-rfis">RFI inspection list, request tickets and Today&#x27;s RFIs</a></li><li><a href="#9-qr-codes-scan-and-share">QR codes: scan and share</a></li><li><a href="#10-optional-features">Optional features</a></li><li><a href="#11-updates-feedback-and-common-problems">Updates, feedback and common problems</a></li></ol><a class="p" href="roadmap.html">Roadmap</a><a class="p" href="changelog.html">What changed</a><a class="p" href="licences.html">Licences</a></nav>
+<div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p on" href="user-guide.html">User guide</a><ol><li><a href="#quick-guide-the-3-daily-steps">Quick guide: the 3 daily steps</a></li><li><a href="#quick-post-snap-caption-send">Quick post: snap, caption, send</a></li><li><a href="#1-install-the-app-and-set-up-once">Install the app and set up once</a></li><li><a href="#2-add-photos">Add photos</a></li><li><a href="#3-tag-each-photo">Tag each photo</a></li><li><a href="#4-generate-and-share-the-report">Generate and share the report</a></li><li><a href="#5-drawings-and-references-step-by-step">Drawings and references: step by step</a></li><li><a href="#6-rfi-photo-record">RFI photo record</a></li><li><a href="#7-register-and-backup">Register and backup</a></li><li><a href="#8-rfi-inspection-list-request-tickets-and-todays-rfis">RFI inspection list, request tickets and Today&#x27;s RFIs</a></li><li><a href="#9-qr-codes-scan-and-share">QR codes: scan and share</a></li><li><a href="#10-optional-features">Optional features</a></li><li><a href="#11-updates-feedback-and-common-problems">Updates, feedback and common problems</a></li></ol><a class="p" href="roadmap.html">Roadmap</a><a class="p" href="changelog.html">What changed</a><a class="p" href="news.html">News</a><a class="p" href="licences.html">Licences</a></nav>
 <main><article><h1>User guide</h1><p class=lead>Step by step, from installing to sharing the report</p><p>For app version 1.3.0, the first stable release after the pilot. <strong>Project homepage:</strong> <a href="https://cstwp12-admin.github.io/wp12-sdr/docs/index.html">WP12 SDR documentation</a>. <strong>Open the app:</strong> <a href="https://cstwp12-admin.github.io/wp12-sdr/">cstwp12-admin.github.io/wp12-sdr</a>. The <strong>About</strong> link on the <a href="index.html">repository page</a> opens the project documentation. The app address is pinned in the WP12 RFI coordination WhatsApp group and appears as a QR code in Setup → <strong>Share this app</strong>.</p>
 <p>Photos and logos in the screenshots are blurred.</p>
 <p><strong>Contents:</strong> <a href="#quick-guide-the-3-daily-steps">Quick guide</a> · <a href="#quick-post-snap-caption-send">Quick post</a> · <a href="#1-install-the-app-and-set-up-once">1. Install</a> · <a href="#2-add-photos">2. Add photos</a> · <a href="#3-tag-each-photo">3. Tag each photo</a> · <a href="#4-generate-and-share-the-report">4. Generate and share</a> · <a href="#5-drawings-and-references-step-by-step">5. Drawings and references</a> · <a href="#6-rfi-photo-record">6. RFI photo record</a> · <a href="#7-register-and-backup">7. Register and backup</a> · <a href="#8-rfi-inspection-list-request-tickets-and-todays-rfis">8. RFI inspection list, request tickets and Today's RFIs</a> · <a href="#9-qr-codes-scan-and-share">9. QR codes: scan and share</a> · <a href="#10-optional-features">10. Optional features</a> · <a href="#11-updates-feedback-and-common-problems">11. Updates, feedback and common problems</a></p>
@@ -189,11 +190,46 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </tr>
 </tbody>
 </table></div>
-<p>JPG, PNG and <strong>HEIC / HEIF</strong> photos can be added. On Android and laptops a HEIC photo is converted on the phone; the converter downloads the first time it is needed, so do that once with signal. On iPhone you can also set the camera to <em>Most Compatible</em> (Settings → Camera → Formats) to take JPG photos.</p>
-<p>Each photo card shows what was found: a green <strong>GPS → CH 70+120 · 18 m RHS</strong> tag, an orange tag when the position is more than 150 m from the road, or <strong>No GPS in photo</strong>. GPS is accurate to about 5–10 m, so the chainage is rounded to 5 m; check it against the site pegs where it matters.</p>
+<p>JPG, PNG and <strong>HEIC / HEIF</strong> photos can be added. On Android and laptops a HEIC photo is converted on the phone (a message shows <em>Converting HEIC photo 2 of 5…</em>); the converter downloads the first time it is needed, so do that once with signal. Converting is slow for many photos: setting the camera to JPG avoids it (iPhone: Settings → Camera → Formats → <em>Most Compatible</em>; Android: the camera's settings, turn off HEIF / <em>High efficiency pictures</em>).</p>
+<p><strong>After Take photo</strong>, a <strong>Take another</strong> button shows for 10 seconds at the bottom of the screen: tap it to open the camera again without scrolling back.</p>
+<p><strong>The GPS chip</strong> above <em>Take photo</em> shows what the phone's location is doing:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Chip</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green: <em>GPS ±6 m · CH 70+000 RHS · 12 m from centreline</em></td>
+<td>A good fix. Photos taken now get this chainage.</td>
+</tr>
+<tr>
+<td>Amber: <em>Locking GPS… ±45 m</em></td>
+<td>The phone is still finding the satellites. Stand in the open for 10–30 seconds.</td>
+</tr>
+<tr>
+<td>Amber: <em>GPS ±8 m · 400 m from the alignment</em></td>
+<td>You are away from the road (office, lab, yard), or the position is wrong.</td>
+</tr>
+<tr>
+<td>Amber: <em>GPS only ±1200 m · precise location may be off</em></td>
+<td>The phone gives only a rough position from cell towers. Turn on precise location for the browser (see the GPS test screen).</td>
+</tr>
+<tr>
+<td><em>GPS off · tap to turn on</em></td>
+<td>Tap it to start the GPS and allow location.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The app listens to the location while it is open and while the camera is open from <em>Take photo</em>, keeps the best position of the last 20 seconds and ignores sudden jumps. <strong>The chainage is filled in by itself only when the position is good to ±30 m or better.</strong> A rougher position is not filled in: the card shows <strong>GPS rough ±150 m: about CH 70+020</strong> with a <strong>Use it</strong> button, so you decide. Each photo card shows the accuracy of its position.</p>
+<p><strong>GPS test.</strong> Tap the chip, or Setup → <em>Screen and GPS</em> → <strong>GPS test</strong>. It shows where the phone thinks you are in site terms (<em>You are at CH 70+000 RHS, 12 m from the centreline, accurate to ±6 m</em>), the accuracy, how long the GPS has run, and <strong>How to fix a poor or missing position</strong> (allow location for the browser, turn on precise location, stand in the open, wait 30 seconds). <strong>Copy details</strong> copies the readings to send with feedback.</p>
+<p>Each photo card shows what was found: a green <strong>GPS → CH 70+120 · 18 m RHS</strong> tag, an orange tag when the position is more than 150 m from the road, or <strong>No GPS in photo</strong>. A good GPS fix is accurate to about 5–10 m, so the chainage is rounded to 5 m; check it against the site pegs where it matters.</p>
+<p><strong>Photos from the phone camera.</strong> iPhone removes the location from photos picked from the photo library in a browser, and some Android cameras save an empty location. For these photos, select them, tap <strong>Tag selected</strong> and <strong>Use my location now</strong> while you are still at the place, or type the chainage.</p>
 <p><strong>Date taken.</strong> A photo saved from WhatsApp has lost its camera date. The app then takes the date from the file name if it has one (e.g. <em>IMG-20261010-WA0012.jpg</em>), otherwise the file's date, and shows a <strong>Date taken</strong> box in orange on the card: check it and change it if needed.</p>
 <p><strong>The same photo twice.</strong> Adding a photo that is already in the report (same file and time taken) is skipped, with a note at the bottom of the screen.</p>
-<p>Photos are sorted by the time taken. <strong>Sort by chainage</strong> puts them in order along the alignment instead (photos with no chainage go to the end); <strong>Sort by time</strong> puts them back. Use <strong>↑ / ↓</strong> on a card to move one photo, and <strong>Remove</strong> to delete one (you can undo it for a few seconds).</p>
+<p>Photos are sorted by the time taken. <strong>Sort by chainage</strong> puts them in order along the alignment instead (photos with no chainage go to the end); <strong>Sort by time</strong> puts them back. Use <strong>↑ / ↓</strong> on a card to move one photo, <strong>Rotate</strong> to turn a photo a quarter turn (tap again for more), and <strong>Remove</strong> to delete one (you can undo it for a few seconds).</p>
 <h2 id="3-tag-each-photo">3. Tag each photo</h2>
 <p>Every photo needs an activity and a location; the other fields are optional and only print when filled in.</p>
 <p><img loading="lazy" src="../guide/card_picker.png" alt="A photo card: GPS chainage, activity, structure, chainage and side, status and RFI no. (left); More open with progress, drawings and remarks, then Done (middle); tagged photos as one line each (right)" width="720"></p>
@@ -271,12 +307,14 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </table></div>
 <p>The statuses print in English and BM: In progress, Completed, Ready for inspection, Inspected, Re-inspection required, Rectification required, Observation.</p>
 <h3 id="done-and-one-line-per-tagged-photo">Done, and one line per tagged photo</h3>
-<p>When a photo has its activity and location, tap <strong>Done</strong> at the bottom of its card. The card folds to <strong>one line</strong> (photo, activity, time, chainage and status) and the next photo that still needs tags opens. Tap a folded line to open it again. When you add more photos, the photos already tagged fold by themselves, so the new ones are easy to find; photos that still need an activity or location stay open. <strong>Collapse all / Expand all</strong> above the list folds or opens every card. Under <strong>Done</strong>, the small row has <strong>↑ / ↓</strong> (move the photo), <strong>Collapse</strong> and <strong>Remove</strong>.</p>
+<p>When a photo has its activity and location, tap <strong>Done</strong> at the bottom of its card. The card folds to <strong>one line</strong> (photo, activity, time, chainage and status) and the next photo that still needs tags opens. Tap a folded line to open it again. When you add more photos, the photos already tagged fold by themselves, so the new ones are easy to find; photos that still need an activity or location stay open. <strong>Collapse all / Expand all</strong> above the list folds or opens every card. Under <strong>Done</strong>, the small row has <strong>↑ / ↓</strong> (move the photo), <strong>Rotate</strong> and <strong>Remove</strong>.</p>
 <h3 id="save-time-when-photos-share-the-same-tags">Save time when photos share the same tags</h3>
 <ul>
 <li><strong>Same as previous</strong> (on each card from photo 2): copies the activity, structure, element, status, RFI no. and remarks from the photo above. A photo with its own GPS chainage keeps it.</li>
 <li><strong>Tag several photos at once:</strong> tick <strong>Select</strong> on each photo, tap <strong>Tag selected</strong>, fill in only the fields to change, then <strong>Apply</strong>. Empty fields leave each photo as it is. Drawings and the date taken can be set this way too.</li>
+<li><strong>Use my location now:</strong> in <em>Tag selected</em>, fills the chainage and side of the selected photos from the phone's position now. Use it on site for photos taken with the phone camera that have no location.</li>
 <li><strong>Remove several photos:</strong> select them and tap <strong>Remove</strong> in the orange bar. <strong>Undo</strong> puts them back for a few seconds.</li>
+<li><strong>Report from selected:</strong> select photos and tap <strong>Report from selected</strong> in the orange bar (section 4).</li>
 </ul>
 <p><img loading="lazy" src="../guide/bulk.png" alt="Tagging two selected photos at once: activity, structure, element, drawing refs, place, chainage, side, RFI no. and status" width="300"></p>
 
@@ -298,6 +336,9 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <li><strong>Drawing pages</strong> (when photos have drawing refs): <em>Auto</em>, <em>1 per page</em>, <em>2 per page</em> or <em>4 per page</em> (section 5).</li>
 </ol>
 <p>The phone remembers these choices.</p>
+<p><strong>Report from selected photos.</strong> To share a report of only some photos (for example the 5 photos of one inspection out of 12), select them on the main screen and tap <strong>Report from selected</strong>. The report screen says <em>Report from 5 of 12 photos</em>; the PDF, captioned photos, ZIP and WhatsApp message use only those photos, numbered from 01. <strong>Use all 12 photos</strong> switches back. When you close the report screen, all 12 photos are still in your draft, in their order, and a message says so. Then tap <strong>Generate report</strong> for the daily report of all photos (it gets the next ref. no.).</p>
+<p><strong>What shows on each captioned photo</strong> (<em>Show on each photo</em>) is in four groups: <em>Heading line</em> (date and time, team, your name, photo no.), <em>What and where</em> (activity, BQ / QC ref., location, location strip), <em>Inspection</em> (status, RFI no., drawings, remarks) and <em>Footer</em> (app link). A part that is on is orange with a tick. <strong>Reset to default</strong> puts them back as they came.</p>
+<p><strong>Date, GPS and chainage inside the saved photos.</strong> Captioned photos, and camera photos saved by the app, carry the date taken, the GPS position and a description (project, chainage, side, activity, RFI no.) inside the file, so photo apps and OneDrive can sort and map them.</p>
 <p><strong>Preview, Save PDF and Save &amp; share</strong> stay in a bar at the bottom of the report screen while you scroll through the options, so you do not have to scroll down to find them. The bar disappears when the PDF row with the same buttons comes into view.</p>
 <h3 id="share">Share</h3>
 <p>Each button makes its file the first time and reuses it after:</p>
@@ -432,7 +473,23 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <li><strong>Import PDF:</strong> adds a PDF report made by the app (version 1.2.6 or later), e.g. one received on WhatsApp: every photo's details are inside the PDF. Save the PDF from WhatsApp first, then pick it here.</li>
 <li><strong>A scanned report record</strong> (Scan, then the orange-framed QR code on page 1 of someone's report) adds a short line: report no., date, team, name, number of photos, chainages, activities and RFIs. Import the PDF for the photo details.</li>
 </ul>
-<p><strong>Back up the register.</strong> It lives only in this phone's browser; clearing the browser data deletes it. If you have not exported the register for 7 days the app shows a reminder: tap <strong>Export now</strong> to save the full photo log, or <strong>Later</strong>. Keep the exported CSV with your project files.</p>
+<h3 id="open-a-past-report-again-to-correct-it">Open a past report again to correct it</h3>
+<p>Each report you share or save is kept on the phone, with its photos, for <strong>30 days</strong>. To correct one (a wrong chainage, a missing remark, a photo to remove or add):</p>
+<ol>
+<li>Open <strong>Register</strong> → <em>Reports</em> and tap <strong>Open again to correct</strong> on the report.</li>
+<li>If your current draft has not been shared, the button asks <em>Tap again</em>: the draft is <strong>set aside</strong>, not deleted. It is listed at the top of the Register under <strong>Drafts set aside</strong>, with <strong>Open</strong>.</li>
+<li>The report opens with its photos and details. Make the corrections, then <strong>Generate report</strong> and share it.</li>
+</ol>
+<p>The corrected report keeps the <strong>same ref. no.</strong> and prints <strong>Rev. 2</strong> after it (e.g. <em>WP12-CST-ABC-20261114-1 Rev. 2</em>), in the header, the footer, the file names (<em>…_Rev2_SDR.pdf</em>) and the WhatsApp message. Correcting it again gives Rev. 3. The Register keeps one line for the report, with the latest revision. Reports older than 30 days are removed from the phone with their photos (the Register line stays). Setup → <em>Your data on this phone</em> → <em>Keep each shared report…</em> switches this off.</p>
+<h3 id="back-up-everything-to-one-file">Back up everything to one file</h3>
+<p>Drafts, photos, the Register, kept reports, RFI lists and tickets, drawings and settings live only in this phone's browser. Clearing the browser data, or a new phone, loses them. Setup → <strong>Your data on this phone</strong>:</p>
+<ul>
+<li><strong>Back up everything</strong> saves one ZIP file, e.g. <em>SDR_backup_CST_ABC_20261115.zip</em>. Keep it in OneDrive or send it to yourself. The panel shows how much the app uses on the phone and when you last made a backup.</li>
+<li><strong>Restore from a backup file</strong> shows what the file holds, then:</li>
+<li><strong>Add to this phone</strong> adds the Register lines, kept reports, drawings and RFI lists that are missing, keeps your current draft and puts the backup's draft under <em>Drafts set aside</em>;</li>
+<li><strong>Replace everything</strong> (tap twice) makes this phone exactly as it was in the backup.</li>
+</ul>
+<p>Once a week the app reminds you to make a backup: tap <strong>Back up now</strong>, or <strong>Later</strong>. <strong>Export CSV</strong> in the Register is still the way to send the photo log to Excel; keep the exported CSV with your project files.</p>
 <p>A team that wants one shared register can connect the app to its own Google Sheet (Setup → <em>Team register</em>); the steps are in <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/TEAM_REGISTER.md">TEAM_REGISTER.md</a>.</p>
 <h2 id="8-rfi-inspection-list-request-tickets-and-todays-rfis">8. RFI inspection list, request tickets and Today's RFIs</h2>
 <p>The daily RFI summary list that WPC posts for the next day's inspections can be made in the app, in the same layout as the Excel list: No., RFI reference no., issued date, inspection date, description, location, PIC and time of inspection.</p>
@@ -604,7 +661,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <p><strong>New in 1.2.7, in short:</strong> a coloured chip on a photo card (<em>Needs activity</em>, <em>Needs location</em>) shows what still blocks that photo; typing <code>71775</code> in a chainage box gives <code>71+775</code>; <strong>Chainage to</strong> appears only when you tap <em>+ Chainage to</em> (photo card, Quick post, Tag selected, RFI request); the RFI request sheet has <em>On the alignment | Elsewhere</em>; the report screen is grouped into <em>Page layout</em> and <em>Save or share</em>; the <strong>◐</strong> button in the top bar changes the screen theme (Auto, Dark, Light, Sunlight, which is black on white for reading outdoors); a request still waiting in <em>My requests</em> has an <strong>Edit</strong> button (same ticket no., <em>Rev. 1</em>); Setup → <em>About and licences</em> lists the open-source parts the app uses.</p>
 <p><strong>New in 1.3.0, the stable release:</strong> tagged photos fold to one line (<strong>Done</strong> on each card); progress, drawings and remarks sit under <strong>More</strong> on the card; Report details show as one line once filled in; the phone's <strong>Back</strong> button closes the open screen (Setup, the report screen, a preview) instead of leaving the app; Preview / Save PDF / Save &amp; share stay at the bottom of the report screen; the screen theme (Auto, Dark, Light, Sunlight) moved to <strong>Setup → Screen</strong>; the <em>Experimental</em> labels are gone.</p>
 <h2 id="11-updates-feedback-and-common-problems">11. Updates, feedback and common problems</h2>
-<p><strong>Updates</strong> arrive by themselves: open the app with signal and it loads the newest version. After an update, a short notice on the main screen says what changed; tap <strong>See what changed</strong> for the full list, then <strong>OK</strong>. The version number is at the bottom of <strong>Setup</strong>, and Setup → <strong>What changed</strong> opens the documentation change history (<a href="https://cstwp12-admin.github.io/wp12-sdr/docs/changelog.html">What changed</a>) at any time.</p>
+<p><strong>Updates</strong> arrive by themselves: open the app with signal and it loads the newest version. When a new version is published while the app is open, a bar at the top says <strong>A new version of the app is ready</strong>: tap <strong>Reload</strong> (your draft is kept), or <strong>Later</strong>. After an update, a short notice on the main screen says what changed; tap <strong>See what changed</strong> for the full list, then <strong>OK</strong>. The version number is at the bottom of <strong>Setup</strong>, and Setup → <strong>What changed</strong> opens the documentation change history (<a href="https://cstwp12-admin.github.io/wp12-sdr/docs/changelog.html">What changed</a>) at any time.</p>
 <p><strong>Share the app:</strong> Setup → <strong>Share this app</strong> shows a QR code: a colleague scans it with the phone camera to open the app, then adds it to the Home Screen. <strong>Share link</strong> sends the address in WhatsApp.</p>
 <p><img loading="lazy" src="../guide/share_app.png" alt="Setup, Share this app: a QR code of the app's address with Share link and Copy link, and the tick box for the small QR code on the last page of PDFs" width="300"></p>
 
@@ -621,7 +678,15 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <tbody>
 <tr>
 <td>No chainage filled in</td>
-<td>The photo has no location: it was saved from WhatsApp, or location was off. Type the chainage, or add the original camera photo. On the phone, allow location for the camera and the browser.</td>
+<td>The photo has no location: it was saved from WhatsApp, location was off, or the position was rougher than ±30 m (then the card offers <em>Use it</em>). Type the chainage, or use <em>Tag selected</em> → <em>Use my location now</em> on site. Open the <strong>GPS test</strong> to see what the phone gives.</td>
+</tr>
+<tr>
+<td>The GPS chainage is hundreds of metres off</td>
+<td>The phone gave a rough position (cell towers). Wait for the chip to turn green before taking the photo, and turn on precise location for the browser (GPS test → How to fix).</td>
+</tr>
+<tr>
+<td>Shared a report with a mistake</td>
+<td>Register → <strong>Open again to correct</strong> (within 30 days); share it again as Rev. 2.</td>
 </tr>
 <tr>
 <td>Orange tag: GPS outside WP12</td>
@@ -657,7 +722,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </tr>
 <tr>
 <td>Photos or register gone</td>
-<td>Browser data was cleared. Drafts and the register cannot be recovered; this is why the register should be exported regularly (section 7).</td>
+<td>Browser data was cleared. Setup → <strong>Restore from a backup file</strong> brings back everything in your last backup; without a backup they cannot be recovered (section 7).</td>
 </tr>
 </tbody>
 </table></div>

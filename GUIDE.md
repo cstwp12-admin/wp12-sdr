@@ -88,15 +88,33 @@ Photos with a GPS position get their chainage and side filled in automatically f
 | **Add photos**, original camera photos | Yes, if the camera saved the location | You took photos with the phone camera and tag them later. |
 | **Add photos**, photos saved from WhatsApp | No: WhatsApp removes the location | Only when you have no original. Type the chainage yourself. |
 
-JPG, PNG and **HEIC / HEIF** photos can be added. On Android and laptops a HEIC photo is converted on the phone; the converter downloads the first time it is needed, so do that once with signal. On iPhone you can also set the camera to *Most Compatible* (Settings → Camera → Formats) to take JPG photos.
+JPG, PNG and **HEIC / HEIF** photos can be added. On Android and laptops a HEIC photo is converted on the phone (a message shows *Converting HEIC photo 2 of 5…*); the converter downloads the first time it is needed, so do that once with signal. Converting is slow for many photos: setting the camera to JPG avoids it (iPhone: Settings → Camera → Formats → *Most Compatible*; Android: the camera's settings, turn off HEIF / *High efficiency pictures*).
 
-Each photo card shows what was found: a green **GPS → CH 70+120 · 18 m RHS** tag, an orange tag when the position is more than 150 m from the road, or **No GPS in photo**. GPS is accurate to about 5–10 m, so the chainage is rounded to 5 m; check it against the site pegs where it matters.
+**After Take photo**, a **Take another** button shows for 10 seconds at the bottom of the screen: tap it to open the camera again without scrolling back.
+
+**The GPS chip** above *Take photo* shows what the phone's location is doing:
+
+| Chip | Meaning |
+| --- | --- |
+| Green: *GPS ±6 m · CH 70+000 RHS · 12 m from centreline* | A good fix. Photos taken now get this chainage. |
+| Amber: *Locking GPS… ±45 m* | The phone is still finding the satellites. Stand in the open for 10–30 seconds. |
+| Amber: *GPS ±8 m · 400 m from the alignment* | You are away from the road (office, lab, yard), or the position is wrong. |
+| Amber: *GPS only ±1200 m · precise location may be off* | The phone gives only a rough position from cell towers. Turn on precise location for the browser (see the GPS test screen). |
+| *GPS off · tap to turn on* | Tap it to start the GPS and allow location. |
+
+The app listens to the location while it is open and while the camera is open from *Take photo*, keeps the best position of the last 20 seconds and ignores sudden jumps. **The chainage is filled in by itself only when the position is good to ±30 m or better.** A rougher position is not filled in: the card shows **GPS rough ±150 m: about CH 70+020** with a **Use it** button, so you decide. Each photo card shows the accuracy of its position.
+
+**GPS test.** Tap the chip, or Setup → *Screen and GPS* → **GPS test**. It shows where the phone thinks you are in site terms (*You are at CH 70+000 RHS, 12 m from the centreline, accurate to ±6 m*), the accuracy, how long the GPS has run, and **How to fix a poor or missing position** (allow location for the browser, turn on precise location, stand in the open, wait 30 seconds). **Copy details** copies the readings to send with feedback.
+
+Each photo card shows what was found: a green **GPS → CH 70+120 · 18 m RHS** tag, an orange tag when the position is more than 150 m from the road, or **No GPS in photo**. A good GPS fix is accurate to about 5–10 m, so the chainage is rounded to 5 m; check it against the site pegs where it matters.
+
+**Photos from the phone camera.** iPhone removes the location from photos picked from the photo library in a browser, and some Android cameras save an empty location. For these photos, select them, tap **Tag selected** and **Use my location now** while you are still at the place, or type the chainage.
 
 **Date taken.** A photo saved from WhatsApp has lost its camera date. The app then takes the date from the file name if it has one (e.g. *IMG-20261010-WA0012.jpg*), otherwise the file's date, and shows a **Date taken** box in orange on the card: check it and change it if needed.
 
 **The same photo twice.** Adding a photo that is already in the report (same file and time taken) is skipped, with a note at the bottom of the screen.
 
-Photos are sorted by the time taken. **Sort by chainage** puts them in order along the alignment instead (photos with no chainage go to the end); **Sort by time** puts them back. Use **↑ / ↓** on a card to move one photo, and **Remove** to delete one (you can undo it for a few seconds).
+Photos are sorted by the time taken. **Sort by chainage** puts them in order along the alignment instead (photos with no chainage go to the end); **Sort by time** puts them back. Use **↑ / ↓** on a card to move one photo, **Rotate** to turn a photo a quarter turn (tap again for more), and **Remove** to delete one (you can undo it for a few seconds).
 
 ## 3. Tag each photo
 
@@ -123,13 +141,15 @@ The statuses print in English and BM: In progress, Completed, Ready for inspecti
 
 ### Done, and one line per tagged photo
 
-When a photo has its activity and location, tap **Done** at the bottom of its card. The card folds to **one line** (photo, activity, time, chainage and status) and the next photo that still needs tags opens. Tap a folded line to open it again. When you add more photos, the photos already tagged fold by themselves, so the new ones are easy to find; photos that still need an activity or location stay open. **Collapse all / Expand all** above the list folds or opens every card. Under **Done**, the small row has **↑ / ↓** (move the photo), **Collapse** and **Remove**.
+When a photo has its activity and location, tap **Done** at the bottom of its card. The card folds to **one line** (photo, activity, time, chainage and status) and the next photo that still needs tags opens. Tap a folded line to open it again. When you add more photos, the photos already tagged fold by themselves, so the new ones are easy to find; photos that still need an activity or location stay open. **Collapse all / Expand all** above the list folds or opens every card. Under **Done**, the small row has **↑ / ↓** (move the photo), **Rotate** and **Remove**.
 
 ### Save time when photos share the same tags
 
 - **Same as previous** (on each card from photo 2): copies the activity, structure, element, status, RFI no. and remarks from the photo above. A photo with its own GPS chainage keeps it.
 - **Tag several photos at once:** tick **Select** on each photo, tap **Tag selected**, fill in only the fields to change, then **Apply**. Empty fields leave each photo as it is. Drawings and the date taken can be set this way too.
+- **Use my location now:** in *Tag selected*, fills the chainage and side of the selected photos from the phone's position now. Use it on site for photos taken with the phone camera that have no location.
 - **Remove several photos:** select them and tap **Remove** in the orange bar. **Undo** puts them back for a few seconds.
+- **Report from selected:** select photos and tap **Report from selected** in the orange bar (section 4).
 
 <p><img src="guide/bulk.png" alt="Tagging two selected photos at once: activity, structure, element, drawing refs, place, chainage, side, RFI no. and status" width="300"></p>
 
@@ -152,6 +172,12 @@ Tap **Generate report** at the bottom of the screen. The report screen opens wit
 7. **Drawing pages** (when photos have drawing refs): *Auto*, *1 per page*, *2 per page* or *4 per page* (section 5).
 
 The phone remembers these choices.
+
+**Report from selected photos.** To share a report of only some photos (for example the 5 photos of one inspection out of 12), select them on the main screen and tap **Report from selected**. The report screen says *Report from 5 of 12 photos*; the PDF, captioned photos, ZIP and WhatsApp message use only those photos, numbered from 01. **Use all 12 photos** switches back. When you close the report screen, all 12 photos are still in your draft, in their order, and a message says so. Then tap **Generate report** for the daily report of all photos (it gets the next ref. no.).
+
+**What shows on each captioned photo** (*Show on each photo*) is in four groups: *Heading line* (date and time, team, your name, photo no.), *What and where* (activity, BQ / QC ref., location, location strip), *Inspection* (status, RFI no., drawings, remarks) and *Footer* (app link). A part that is on is orange with a tick. **Reset to default** puts them back as they came.
+
+**Date, GPS and chainage inside the saved photos.** Captioned photos, and camera photos saved by the app, carry the date taken, the GPS position and a description (project, chainage, side, activity, RFI no.) inside the file, so photo apps and OneDrive can sort and map them.
 
 **Preview, Save PDF and Save & share** stay in a bar at the bottom of the report screen while you scroll through the options, so you do not have to scroll down to find them. The bar disappears when the PDF row with the same buttons comes into view.
 
@@ -314,7 +340,26 @@ Every report you save or share is logged in the **Register** on your phone, so y
 - **Import PDF:** adds a PDF report made by the app (version 1.2.6 or later), e.g. one received on WhatsApp: every photo's details are inside the PDF. Save the PDF from WhatsApp first, then pick it here.
 - **A scanned report record** (Scan, then the orange-framed QR code on page 1 of someone's report) adds a short line: report no., date, team, name, number of photos, chainages, activities and RFIs. Import the PDF for the photo details.
 
-**Back up the register.** It lives only in this phone's browser; clearing the browser data deletes it. If you have not exported the register for 7 days the app shows a reminder: tap **Export now** to save the full photo log, or **Later**. Keep the exported CSV with your project files.
+### Open a past report again to correct it
+
+Each report you share or save is kept on the phone, with its photos, for **30 days**. To correct one (a wrong chainage, a missing remark, a photo to remove or add):
+
+1. Open **Register** → *Reports* and tap **Open again to correct** on the report.
+2. If your current draft has not been shared, the button asks *Tap again*: the draft is **set aside**, not deleted. It is listed at the top of the Register under **Drafts set aside**, with **Open**.
+3. The report opens with its photos and details. Make the corrections, then **Generate report** and share it.
+
+The corrected report keeps the **same ref. no.** and prints **Rev. 2** after it (e.g. *WP12-CST-ABC-20261114-1 Rev. 2*), in the header, the footer, the file names (*…_Rev2_SDR.pdf*) and the WhatsApp message. Correcting it again gives Rev. 3. The Register keeps one line for the report, with the latest revision. Reports older than 30 days are removed from the phone with their photos (the Register line stays). Setup → *Your data on this phone* → *Keep each shared report…* switches this off.
+
+### Back up everything to one file
+
+Drafts, photos, the Register, kept reports, RFI lists and tickets, drawings and settings live only in this phone's browser. Clearing the browser data, or a new phone, loses them. Setup → **Your data on this phone**:
+
+- **Back up everything** saves one ZIP file, e.g. *SDR_backup_CST_ABC_20261115.zip*. Keep it in OneDrive or send it to yourself. The panel shows how much the app uses on the phone and when you last made a backup.
+- **Restore from a backup file** shows what the file holds, then:
+  - **Add to this phone** adds the Register lines, kept reports, drawings and RFI lists that are missing, keeps your current draft and puts the backup's draft under *Drafts set aside*;
+  - **Replace everything** (tap twice) makes this phone exactly as it was in the backup.
+
+Once a week the app reminds you to make a backup: tap **Back up now**, or **Later**. **Export CSV** in the Register is still the way to send the photo log to Excel; keep the exported CSV with your project files.
 
 A team that wants one shared register can connect the app to its own Google Sheet (Setup → *Team register*); the steps are in [TEAM_REGISTER.md](TEAM_REGISTER.md).
 
@@ -437,7 +482,7 @@ These features were tried during the pilot and are now part of the app. Each one
 
 ## 11. Updates, feedback and common problems
 
-**Updates** arrive by themselves: open the app with signal and it loads the newest version. After an update, a short notice on the main screen says what changed; tap **See what changed** for the full list, then **OK**. The version number is at the bottom of **Setup**, and Setup → **What changed** opens the documentation change history ([What changed](https://cstwp12-admin.github.io/wp12-sdr/docs/changelog.html)) at any time.
+**Updates** arrive by themselves: open the app with signal and it loads the newest version. When a new version is published while the app is open, a bar at the top says **A new version of the app is ready**: tap **Reload** (your draft is kept), or **Later**. After an update, a short notice on the main screen says what changed; tap **See what changed** for the full list, then **OK**. The version number is at the bottom of **Setup**, and Setup → **What changed** opens the documentation change history ([What changed](https://cstwp12-admin.github.io/wp12-sdr/docs/changelog.html)) at any time.
 
 **Share the app:** Setup → **Share this app** shows a QR code: a colleague scans it with the phone camera to open the app, then adds it to the Home Screen. **Share link** sends the address in WhatsApp.
 
@@ -449,7 +494,9 @@ These features were tried during the pilot and are now part of the app. Each one
 
 | Problem | What to do |
 | --- | --- |
-| No chainage filled in | The photo has no location: it was saved from WhatsApp, or location was off. Type the chainage, or add the original camera photo. On the phone, allow location for the camera and the browser. |
+| No chainage filled in | The photo has no location: it was saved from WhatsApp, location was off, or the position was rougher than ±30 m (then the card offers *Use it*). Type the chainage, or use *Tag selected* → *Use my location now* on site. Open the **GPS test** to see what the phone gives. |
+| The GPS chainage is hundreds of metres off | The phone gave a rough position (cell towers). Wait for the chip to turn green before taking the photo, and turn on precise location for the browser (GPS test → How to fix). |
+| Shared a report with a mistake | Register → **Open again to correct** (within 30 days); share it again as Rev. 2. |
 | Orange tag: GPS outside WP12 | The position is more than 150 m from the road. Check the photo and type the chainage, or tap *Elsewhere* for a lab or yard. |
 | The activity is not in the list | Search in English, BM or by BQ no. first. Still missing: type it under *Not in the list?*, tap **Add**, and report it so it can be added for everyone. |
 | Share opens nothing | If the bar at the bottom says *… is ready*, tap **Share** on it. Some browsers and laptops cannot share files: save the file, then send it from WhatsApp. On iPhone use Safari; on Android use Chrome. |
@@ -458,7 +505,7 @@ These features were tried during the pilot and are now part of the app. Each one
 | The drawing PDF does not open | The PDF viewer downloads the first time: open it once with signal. Or take a screenshot of the drawing and add that. |
 | Setup still shows the old version | Open the app with signal, close it fully and open it again. |
 | Logos or activity list missing | Open the app with signal so the project setup loads. |
-| Photos or register gone | Browser data was cleared. Drafts and the register cannot be recovered; this is why the register should be exported regularly (section 7). |
+| Photos or register gone | Browser data was cleared. Setup → **Restore from a backup file** brings back everything in your last backup; without a backup they cannot be recovered (section 7). |
 
 ---
 

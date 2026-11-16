@@ -12,6 +12,8 @@ The pilot ran from 12 October to 13 November 2026 on versions 1.2.3 to 1.2.8 and
 
 From 1.3.0 the app is maintained as a stable release: fixes come as 1.3.1, 1.3.2 …; new features wait for 1.4.
 
+**Version 1.3.1** (15 Nov 2026) answers the first requests after the pilot: report from selected photos, open a past report again to correct it (same ref. no., *Rev. 2*; reports kept on the phone for 30 days), back up and restore everything to one file, rotate a photo, and a GPS overhaul (a GPS chip on the main screen, chainage filled in only for a ±30 m fix, a GPS test screen, *Use my location now*, date and GPS written into saved photos). Details: [Version 1.3.1](posts/2026-11-15-version-1-3-1.md).
+
 ## Rollout, Nov – Dec 2026
 
 | Phase | When | What happens | Moves on when |
@@ -37,7 +39,7 @@ Version 1.4 is the first feature release after go-live. Each item is built behin
 |---|---|
 | New main screen with tabs | *Report*, *RFI* and *Register* tabs at the bottom of the screen, so each job has its own place. The classic layout stays available in Setup while people get used to it |
 | RFI tab | Everything about inspections in one place: Today's RFIs, the RFI inspection list, request tickets and the RFI photo records |
-| Photo mark-up and crop | Rotate, crop, and draw an arrow, a circle or a short note on a photo, to point at the defect or item |
+| Photo mark-up and crop | Crop, and draw an arrow, a circle or a short note on a photo, to point at the defect or item (rotate came early, in 1.3.1) |
 | Favourite activities | The activities a person uses most sit at the top of the activity list |
 | Report type and subject | *Daily progress*, *Inspection*, *Site observation* or *Site visit*, plus an optional subject (e.g. *Bored piling*), in the PDF title and file name |
 | Cover page (optional) | A first page with the preparer, a contents list, a summary and the report record QR code |
