@@ -74,8 +74,9 @@ It replaces forwarding loose photos to WhatsApp groups. Those photos are hard to
 | **RFI inspection list (for WPC)** | The daily RFI summary list for the next day's inspections: paste the rows from Excel or add RFIs one by one (with the activity list, chainage, structure, PIC and time), then share it as an A4 PDF in the same layout as the Excel list, as WhatsApp text or as a CSV. On the inspection day, RFI nos. typed on photo cards are suggested from the list, and the RFI photo record takes its description. |
 | **Register log** | Every report saved or shared is logged on the device, with Reports, RFIs and Photos views, filters and CSV export (opens in Excel). Logs from other users can be imported. |
 | **Save and share PDF** | Saves a PDF copy before sharing, with no Settings setup. A supported browser asks for a folder on first use, remembers it where permitted, and creates folders by team, report month and report type. Changed files keep a revision suffix. Other browsers, including iPhone Safari, request a download to the browser’s usual location; automatic custom folders are unavailable there. A folder ZIP is available under More save options. |
-| **Works offline** | Once opened, it works without signal on site. Drafts are kept if the phone closes the browser. The app asks the browser to keep its data. |
+| **Works offline** | Once opened, it works without signal on site. Drafts are kept if the phone closes the browser. The app asks the browser to keep its data, warns when its space runs low or a photo's picture has gone missing, and asks iPhone users to add it to the Home Screen. |
 | **Back up everything** | Setup → **Back up everything** saves the draft, photos, Register, kept reports, RFI lists, drawings and settings in one ZIP file; **Restore from a backup file** brings them back on the same or a new phone. A weekly reminder offers it. |
+| **Problems found quickly** | The app keeps a list of errors on the phone; *Send feedback on WhatsApp* adds the latest ones to the message. Nothing is sent unless the user sends it. |
 | **Feedback** | Setup → **Send feedback on WhatsApp** opens a message with the app version and phone type filled in, ready to post in the RFI coordination group. |
 
 <p><img src="screenshot-rfi-record.png" alt="RFI photo record: details, photo index with status, comments and sign-off blocks for WPC and CST" width="420"></p>
@@ -84,7 +85,7 @@ It replaces forwarding loose photos to WhatsApp groups. Those photos are hard to
 
 1. Open [cstwp12-admin.github.io/wp12-sdr](https://cstwp12-admin.github.io/wp12-sdr/) on your phone.
 2. Add it to the home screen:
-   - **iPhone (Safari):** Share → *Add to Home Screen*
+   - **iPhone (Safari):** Share → *Add to Home Screen*. Do this on every iPhone: the browser on an iPhone can clear a website's data when it is not opened for 7 days; a Home Screen app is kept
    - **Android (Chrome):** menu ⋮ → *Install app* or *Add to home screen*
 3. Open it from the home screen icon. The project setup (logos, zones, activity list, structures and centreline) loads by itself.
 4. In **Report details**, choose your team (CST, WPC or SOR) and enter your name and designation. These are remembered.

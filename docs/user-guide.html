@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 @media print{.top,nav.side,aside.toc,.pn,footer .no-print{display:none}.layout{display:block}body{background:#fff}}
 </style></head><body>
 <header class="top"><button class="btn menu" id="menu" type="button" aria-label="Menu">☰</button>
-<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.1</span><span class="sp"></span>
+<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.2</span><span class="sp"></span>
 <input type="search" id="q" style="flex:0 1 auto" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off"><div id="res"></div>
 <button class="btn" id="theme" type="button" aria-label="Light or dark">◐</button><a class="btn acc hide-s" href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></header>
 <div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p on" href="user-guide.html">User guide</a><ol><li><a href="#quick-guide-the-3-daily-steps">Quick guide: the 3 daily steps</a></li><li><a href="#quick-post-snap-caption-send">Quick post: snap, caption, send</a></li><li><a href="#1-install-the-app-and-set-up-once">Install the app and set up once</a></li><li><a href="#2-add-photos">Add photos</a></li><li><a href="#3-tag-each-photo">Tag each photo</a></li><li><a href="#4-generate-and-share-the-report">Generate and share the report</a></li><li><a href="#5-drawings-and-references-step-by-step">Drawings and references: step by step</a></li><li><a href="#6-rfi-photo-record">RFI photo record</a></li><li><a href="#7-register-and-backup">Register and backup</a></li><li><a href="#8-rfi-inspection-list-request-tickets-and-todays-rfis">RFI inspection list, request tickets and Today&#x27;s RFIs</a></li><li><a href="#9-qr-codes-scan-and-share">QR codes: scan and share</a></li><li><a href="#10-optional-features">Optional features</a></li><li><a href="#11-updates-feedback-and-common-problems">Updates, feedback and common problems</a></li></ol><a class="p" href="roadmap.html">Roadmap</a><a class="p" href="changelog.html">What changed</a><a class="p" href="news.html">News</a><a class="p" href="licences.html">Licences</a></nav>
@@ -141,10 +141,11 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
    - <strong>iPhone (Safari):</strong> Share → <em>Add to Home Screen</em>.
    - <strong>Android (Chrome):</strong> menu ⋮ → <em>Install app</em> or <em>Add to home screen</em>.
    - <strong>Laptop:</strong> open the link in Chrome or Edge and bookmark it.</li>
-<li>Open the app from the home-screen icon. The project setup (logos, zones, activity list, structures, centreline) loads by itself the first time you open it with signal.</li>
-<li>In <strong>Report details</strong>, choose your <strong>team</strong> (CST, WPC or SOR) and type your <strong>name</strong>, <strong>designation</strong> and <strong>initials</strong> (used in the report ref. no., e.g. <em>SAM</em>). The app remembers them. Once the team and name are filled in, Report details open as <strong>one line</strong> (date · team · name · zone · weather) the next time; tap the line or <strong>Edit</strong> to change them.</li>
-<li>Choose the <strong>caption language</strong>: English, BM, or English + BM. Set the <strong>weather</strong> for the morning and afternoon.</li>
 </ol>
+<p><strong>On iPhone this matters most.</strong> The browser on an iPhone can clear a website's photos, drafts and Register when the site is not opened for 7 days (for example over leave). An app on the Home Screen is kept. The Home Screen app has its own storage, separate from Safari: if you already have work in Safari, first tap Setup → <strong>Back up everything</strong> in Safari, then add the app to the Home Screen, open it there and use Setup → <strong>Restore from a backup file</strong>. The app reminds iPhone users who still use it in the browser (<em>Already added</em> or <em>Later</em>).
+3. Open the app from the home-screen icon. The project setup (logos, zones, activity list, structures, centreline) loads by itself the first time you open it with signal.
+4. In <strong>Report details</strong>, choose your <strong>team</strong> (CST, WPC or SOR) and type your <strong>name</strong>, <strong>designation</strong> and <strong>initials</strong> (used in the report ref. no., e.g. <em>SAM</em>). The app remembers them. Once the team and name are filled in, Report details open as <strong>one line</strong> (date · team · name · zone · weather) the next time; tap the line or <strong>Edit</strong> to change them.
+5. Choose the <strong>caption language</strong>: English, BM, or English + BM. Set the <strong>weather</strong> for the morning and afternoon.</p>
 <p><img loading="lazy" src="../guide/main.png" alt="Report details: team, report type, date, zone, name, initials, designation, caption language and weather" width="300"></p>
 
 <p>Leave <strong>Zone</strong> as <em>Not set</em> unless all your photos are in one zone; the report then lists the zones from the photos' chainages.</p>
@@ -397,8 +398,9 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
   WP12-CST-WPN-20261104-1_SDR.pdf
 </code></pre>
 <p>The month comes from the report date (inspection date for RFI lists). The full date stays in the filename. There are no separate year or day folders. Existing archived files are left where they are. Period reports and RFI photo records have their own folders. An identical file is reused; changed content gets a suffix such as <code>_rev2.pdf</code> so an earlier copy is kept.</p>
+<p><strong>On Android phones</strong> the app downloads the copy (Downloads or Files) and does not open the folder picker by itself; to save into a folder, tap <strong>More save options → Save to a folder</strong>. If a folder does not answer within 20 seconds, the app downloads a copy instead, and <strong>Share PDF</strong> can be tapped while a save is still waiting.</p>
 <p>On browsers without folder access, including iPhone Safari, the app requests a PDF download to the browser’s usual location. <strong>Download requested</strong> does not confirm that the phone finished saving it: check Downloads or Files. A web app cannot silently create custom folders on every phone. Under <strong>More save options</strong>, <strong>Download folder ZIP</strong> packages the PDF in the suggested structure; extract it where you keep your reports.</p>
-<p>The save/share screen stays open with the filename and save result. If a slow build used up the phone’s tap permission, tap <strong>Share PDF</strong> there. Cancelling sharing does not remove a saved copy or cancel a requested download; retrying sharing does not save another copy. If folder selection is cancelled or saving fails, sharing waits until you <strong>Retry save</strong>, <strong>Choose another folder</strong>, or <strong>Download PDF copy</strong>. A browser may ask for folder access again after restarting or revoking permission.</p>
+<p>The save/share screen stays open with the filename and save result. If a slow build used up the phone’s tap permission, tap <strong>Share PDF</strong> there. Cancelling sharing does not remove a saved copy or cancel a requested download; retrying sharing does not save another copy. If folder selection is cancelled or saving fails, sharing waits until you <strong>Retry save</strong>, <strong>Choose another folder</strong> (or <strong>Save to a folder</strong>), or <strong>Download PDF copy</strong>. <strong>Close</strong> always works. A browser may ask for folder access again after restarting or revoking permission.</p>
 <p><img loading="lazy" src="../guide/pdf-save-folder.png" alt="Save and share PDF: selected folder path, confirmed save result and persistent Share PDF action" width="300"> <img loading="lazy" src="../guide/pdf-save-download.png" alt="Download fallback: a download request is shown separately from the sharing result" width="300"></p>
 
 <h2 id="5-drawings-and-references-step-by-step">5. Drawings and references: step by step</h2>
@@ -489,7 +491,9 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <li><strong>Add to this phone</strong> adds the Register lines, kept reports, drawings and RFI lists that are missing, keeps your current draft and puts the backup's draft under <em>Drafts set aside</em>;</li>
 <li><strong>Replace everything</strong> (tap twice) makes this phone exactly as it was in the backup.</li>
 </ul>
-<p>Once a week the app reminds you to make a backup: tap <strong>Back up now</strong>, or <strong>Later</strong>. <strong>Export CSV</strong> in the Register is still the way to send the photo log to Excel; keep the exported CSV with your project files.</p>
+<p>Once a week the app reminds you to make a backup: tap <strong>Back up now</strong>, or <strong>Later</strong>. From 10 December it reminds you before the year-end break as well.</p>
+<p><strong>When space runs low.</strong> The browser gives the app a share of the phone's storage. When more than 80 % of it is used, or less than 100 MB is left, the main screen says <em>Space for this app is running low</em>: back up everything, then Setup → <strong>Remove kept reports older than 7 days</strong> (tap twice; the Register lines stay), or free some space on the phone (old videos, apps).</p>
+<p><strong>A photo missing from the draft.</strong> If the browser cleared the picture of a photo in your draft, the app leaves that photo out and says so on the main screen, with its file name. Add the same photo again from the gallery: its activity, chainage and remarks come back by themselves (for 30 days). <strong>Export CSV</strong> in the Register is still the way to send the photo log to Excel; keep the exported CSV with your project files.</p>
 <p>A team that wants one shared register can connect the app to its own Google Sheet (Setup → <em>Team register</em>); the steps are in <a href="https://github.com/cstwp12-admin/wp12-sdr/blob/main/TEAM_REGISTER.md">TEAM_REGISTER.md</a>.</p>
 <h2 id="8-rfi-inspection-list-request-tickets-and-todays-rfis">8. RFI inspection list, request tickets and Today's RFIs</h2>
 <p>The daily RFI summary list that WPC posts for the next day's inspections can be made in the app, in the same layout as the Excel list: No., RFI reference no., issued date, inspection date, description, location, PIC and time of inspection.</p>
@@ -665,7 +669,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <p><strong>Share the app:</strong> Setup → <strong>Share this app</strong> shows a QR code: a colleague scans it with the phone camera to open the app, then adds it to the Home Screen. <strong>Share link</strong> sends the address in WhatsApp.</p>
 <p><img loading="lazy" src="../guide/share_app.png" alt="Setup, Share this app: a QR code of the app's address with Share link and Copy link, and the tick box for the small QR code on the last page of PDFs" width="300"></p>
 
-<p><strong>Feedback:</strong> Setup → <strong>Send feedback on WhatsApp</strong> opens a message with the app version and your phone type already filled in. Add what you tried to do, what happened and a screenshot, then post it in the WP12 RFI coordination group.</p>
+<p><strong>Feedback:</strong> Setup → <strong>Send feedback on WhatsApp</strong> opens a message with the app version and your phone type already filled in. When the app has recorded errors on your phone in the last 14 days, the latest ones are added under <em>Recent errors on this phone</em> (time, version, what went wrong): leave them in, they show where the problem is. Under the button, the app says how many errors there were; <strong>Copy error list</strong> copies all of them, <strong>Clear</strong> empties the list. The list stays on your phone and goes nowhere unless you send it. Add what you tried to do, what happened and a screenshot, then post it in the WP12 RFI coordination group.</p>
 <p><img loading="lazy" src="../guide/setup.png" alt="Setup: Screen (theme), Help and feedback, with Send feedback on WhatsApp, User guide and What changed" width="300"></p>
 
 <div class="tw"><table>
@@ -722,7 +726,23 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </tr>
 <tr>
 <td>Photos or register gone</td>
-<td>Browser data was cleared. Setup → <strong>Restore from a backup file</strong> brings back everything in your last backup; without a backup they cannot be recovered (section 7).</td>
+<td>Browser data was cleared. Setup → <strong>Restore from a backup file</strong> brings back everything in your last backup; without a backup they cannot be recovered (section 7). On iPhone, keep the app on the Home Screen so this does not happen.</td>
+</tr>
+<tr>
+<td><em>Photo could not be found on this phone</em></td>
+<td>The browser cleared its picture. Add the same photo again from the gallery; its tags come back.</td>
+</tr>
+<tr>
+<td><em>Space for this app is running low</em></td>
+<td>Back up everything, then Setup → <em>Remove kept reports older than 7 days</em>, or free space on the phone.</td>
+</tr>
+<tr>
+<td>Save &amp; share stays on <em>Saving a copy…</em></td>
+<td>Fixed in 1.3.2. On an older version: close the app completely and open it again with signal (your draft is kept); it updates to the fixed version. On a laptop, if a folder does not answer, the app downloads a copy after 20 seconds.</td>
+</tr>
+<tr>
+<td>Something went wrong and you are not sure what</td>
+<td>Setup → <strong>Send feedback on WhatsApp</strong>: the message carries the latest errors on your phone.</td>
 </tr>
 </tbody>
 </table></div>

@@ -52,6 +52,8 @@ The app runs in the phone's browser; there is nothing to download from an app st
    - **iPhone (Safari):** Share → *Add to Home Screen*.
    - **Android (Chrome):** menu ⋮ → *Install app* or *Add to home screen*.
    - **Laptop:** open the link in Chrome or Edge and bookmark it.
+
+   **On iPhone this matters most.** The browser on an iPhone can clear a website's photos, drafts and Register when the site is not opened for 7 days (for example over leave). An app on the Home Screen is kept. The Home Screen app has its own storage, separate from Safari: if you already have work in Safari, first tap Setup → **Back up everything** in Safari, then add the app to the Home Screen, open it there and use Setup → **Restore from a backup file**. The app reminds iPhone users who still use it in the browser (*Already added* or *Later*).
 3. Open the app from the home-screen icon. The project setup (logos, zones, activity list, structures, centreline) loads by itself the first time you open it with signal.
 4. In **Report details**, choose your **team** (CST, WPC or SOR) and type your **name**, **designation** and **initials** (used in the report ref. no., e.g. *SAM*). The app remembers them. Once the team and name are filled in, Report details open as **one line** (date · team · name · zone · weather) the next time; tap the line or **Edit** to change them.
 5. Choose the **caption language**: English, BM, or English + BM. Set the **weather** for the morning and afternoon.
@@ -253,9 +255,11 @@ Documents/WP12 SDR/CST/2026-11/Reports/
 
 The month comes from the report date (inspection date for RFI lists). The full date stays in the filename. There are no separate year or day folders. Existing archived files are left where they are. Period reports and RFI photo records have their own folders. An identical file is reused; changed content gets a suffix such as `_rev2.pdf` so an earlier copy is kept.
 
+**On Android phones** the app downloads the copy (Downloads or Files) and does not open the folder picker by itself; to save into a folder, tap **More save options → Save to a folder**. If a folder does not answer within 20 seconds, the app downloads a copy instead, and **Share PDF** can be tapped while a save is still waiting.
+
 On browsers without folder access, including iPhone Safari, the app requests a PDF download to the browser’s usual location. **Download requested** does not confirm that the phone finished saving it: check Downloads or Files. A web app cannot silently create custom folders on every phone. Under **More save options**, **Download folder ZIP** packages the PDF in the suggested structure; extract it where you keep your reports.
 
-The save/share screen stays open with the filename and save result. If a slow build used up the phone’s tap permission, tap **Share PDF** there. Cancelling sharing does not remove a saved copy or cancel a requested download; retrying sharing does not save another copy. If folder selection is cancelled or saving fails, sharing waits until you **Retry save**, **Choose another folder**, or **Download PDF copy**. A browser may ask for folder access again after restarting or revoking permission.
+The save/share screen stays open with the filename and save result. If a slow build used up the phone’s tap permission, tap **Share PDF** there. Cancelling sharing does not remove a saved copy or cancel a requested download; retrying sharing does not save another copy. If folder selection is cancelled or saving fails, sharing waits until you **Retry save**, **Choose another folder** (or **Save to a folder**), or **Download PDF copy**. **Close** always works. A browser may ask for folder access again after restarting or revoking permission.
 
 <p><img src="guide/pdf-save-folder.png" alt="Save and share PDF: selected folder path, confirmed save result and persistent Share PDF action" width="300"> <img src="guide/pdf-save-download.png" alt="Download fallback: a download request is shown separately from the sharing result" width="300"></p>
 
@@ -359,7 +363,11 @@ Drafts, photos, the Register, kept reports, RFI lists and tickets, drawings and 
   - **Add to this phone** adds the Register lines, kept reports, drawings and RFI lists that are missing, keeps your current draft and puts the backup's draft under *Drafts set aside*;
   - **Replace everything** (tap twice) makes this phone exactly as it was in the backup.
 
-Once a week the app reminds you to make a backup: tap **Back up now**, or **Later**. **Export CSV** in the Register is still the way to send the photo log to Excel; keep the exported CSV with your project files.
+Once a week the app reminds you to make a backup: tap **Back up now**, or **Later**. From 10 December it reminds you before the year-end break as well.
+
+**When space runs low.** The browser gives the app a share of the phone's storage. When more than 80 % of it is used, or less than 100 MB is left, the main screen says *Space for this app is running low*: back up everything, then Setup → **Remove kept reports older than 7 days** (tap twice; the Register lines stay), or free some space on the phone (old videos, apps).
+
+**A photo missing from the draft.** If the browser cleared the picture of a photo in your draft, the app leaves that photo out and says so on the main screen, with its file name. Add the same photo again from the gallery: its activity, chainage and remarks come back by themselves (for 30 days). **Export CSV** in the Register is still the way to send the photo log to Excel; keep the exported CSV with your project files.
 
 A team that wants one shared register can connect the app to its own Google Sheet (Setup → *Team register*); the steps are in [TEAM_REGISTER.md](TEAM_REGISTER.md).
 
@@ -488,7 +496,7 @@ These features were tried during the pilot and are now part of the app. Each one
 
 <p><img src="guide/share_app.png" alt="Setup, Share this app: a QR code of the app's address with Share link and Copy link, and the tick box for the small QR code on the last page of PDFs" width="300"></p>
 
-**Feedback:** Setup → **Send feedback on WhatsApp** opens a message with the app version and your phone type already filled in. Add what you tried to do, what happened and a screenshot, then post it in the WP12 RFI coordination group.
+**Feedback:** Setup → **Send feedback on WhatsApp** opens a message with the app version and your phone type already filled in. When the app has recorded errors on your phone in the last 14 days, the latest ones are added under *Recent errors on this phone* (time, version, what went wrong): leave them in, they show where the problem is. Under the button, the app says how many errors there were; **Copy error list** copies all of them, **Clear** empties the list. The list stays on your phone and goes nowhere unless you send it. Add what you tried to do, what happened and a screenshot, then post it in the WP12 RFI coordination group.
 
 <p><img src="guide/setup.png" alt="Setup: Screen (theme), Help and feedback, with Send feedback on WhatsApp, User guide and What changed" width="300"></p>
 
@@ -505,7 +513,11 @@ These features were tried during the pilot and are now part of the app. Each one
 | The drawing PDF does not open | The PDF viewer downloads the first time: open it once with signal. Or take a screenshot of the drawing and add that. |
 | Setup still shows the old version | Open the app with signal, close it fully and open it again. |
 | Logos or activity list missing | Open the app with signal so the project setup loads. |
-| Photos or register gone | Browser data was cleared. Setup → **Restore from a backup file** brings back everything in your last backup; without a backup they cannot be recovered (section 7). |
+| Photos or register gone | Browser data was cleared. Setup → **Restore from a backup file** brings back everything in your last backup; without a backup they cannot be recovered (section 7). On iPhone, keep the app on the Home Screen so this does not happen. |
+| *Photo could not be found on this phone* | The browser cleared its picture. Add the same photo again from the gallery; its tags come back. |
+| *Space for this app is running low* | Back up everything, then Setup → *Remove kept reports older than 7 days*, or free space on the phone. |
+| Save & share stays on *Saving a copy…* | Fixed in 1.3.2. On an older version: close the app completely and open it again with signal (your draft is kept); it updates to the fixed version. On a laptop, if a folder does not answer, the app downloads a copy after 20 seconds. |
+| Something went wrong and you are not sure what | Setup → **Send feedback on WhatsApp**: the message carries the latest errors on your phone. |
 
 ---
 

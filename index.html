@@ -81,7 +81,7 @@ select{appearance:auto}
 .pppick button b{display:block;font-size:14.5px}
 .pppick button small{display:block;font-size:12.5px;color:var(--muted)}
 .pppick button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--sunk);padding:7px 9px}
-.seg button{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:7px 13px;font-weight:600;font-size:14px;min-height:36px}
+.seg button{border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:7px 13px;font-weight:600;font-size:14px;min-height:40px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .collapsed-summary{font-size:14px;color:var(--muted)}
 
@@ -96,7 +96,7 @@ select{appearance:auto}
 .listhead h2{font-size:19px}
 .dsl{display:grid;grid-template-columns:90px minmax(0,1fr) 36px;gap:8px;align-items:center}.dsl label{font-weight:600;font-size:14px}.dsl input{width:100%;accent-color:var(--accent)}.dsl output{font:600 13px var(--f-mono);text-align:right}
 .listbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px;scrollbar-width:none}.listbar.fade{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}.listbar::-webkit-scrollbar{display:none}
-.chipbtn{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:600;font-size:13.5px;min-height:36px;white-space:nowrap}
+.chipbtn{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:600;font-size:13.5px;min-height:40px;white-space:nowrap}
 .chipbtn.danger{color:var(--warn);border-color:var(--warn)}
 .listbar:not(:has(.chipbtn:not([hidden]))){display:none}
 .linkbtn{background:none;border:none;color:var(--accent);font-weight:600;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
@@ -185,7 +185,7 @@ select{appearance:auto}
 .scopebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:14px}.scopebar span{flex:1 1 220px}
 .outquick{align-items:center;justify-content:flex-end;flex-wrap:nowrap;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}.outquick .small{margin-right:auto;white-space:nowrap}.outquick .btn{white-space:nowrap}
 @media (max-width:400px){.outquick .small{display:none}.outquick{gap:6px}.outquick .btn{padding-left:10px;padding-right:10px}}
-.tbtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:13.5px;font-weight:600;min-height:36px}
+.tbtn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:13.5px;font-weight:600;min-height:40px}
 .tbtn.danger{color:var(--accent)}
 details.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);padding:2px 0}
 details.more[open] summary{margin-bottom:8px}
@@ -214,7 +214,7 @@ details.more[open] summary{margin-bottom:8px}
 .btn:disabled{opacity:.45}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;min-height:max-content;flex:none}
 .pk-top{position:sticky;top:-14px;z-index:2;background:var(--surface);display:grid;gap:10px;margin:-14px -16px 0;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
-.chips button{flex:none;border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.chips button{flex:none;border:1px solid var(--line);background:var(--sunk);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;white-space:nowrap;min-height:40px}
 .chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .alist{display:grid;gap:4px}
 .alist h4{margin:10px 0 2px;font-family:var(--f-disp);font-size:16px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
@@ -252,7 +252,8 @@ a.btn.acc{color:var(--accent-ink)}
 .ztable{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center}
 .ztable .h{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);font-size:14.5px;box-shadow:var(--shadow)}
-.toast button{background:none;border:none;color:var(--accent);font-weight:700}
+.toast button{background:none;border:none;color:var(--accent);font-weight:700;min-height:40px}
+.toast.top{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
 .rglist{display:grid;gap:8px}
 .rgdrafts{display:grid;gap:6px;margin-bottom:12px;padding-bottom:12px;border-bottom:2px solid var(--line)}
 .rgrow{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:3px;min-width:0}
@@ -529,6 +530,7 @@ a.btn.acc{color:var(--accent-ink)}
         <h3 style="font-size:17px">Help and feedback</h3>
         <p class="muted small" style="margin:0">Found a problem or have an idea? Send it to the WP12 RFI coordination group. The app version and your phone type are filled in for you.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn acc" id="st-feedback" href="#" target="_blank" rel="noopener">Send feedback on WhatsApp</a><a class="btn" id="st-help" href="#" target="_blank" rel="noopener" hidden>User guide</a><a class="btn" id="st-changes" href="#" target="_blank" rel="noopener">What changed</a><a class="btn" id="st-news" href="#" target="_blank" rel="noopener">News</a></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="muted small" id="st-errinfo" style="flex:1 1 220px"></span><button class="btn" id="st-errcopy" type="button" hidden>Copy error list</button><button class="btn" id="st-errclear" type="button" hidden>Clear</button></div>
       </div>
       <div class="panel" style="display:grid;gap:10px">
         <h3 style="font-size:17px">About and licences</h3>
@@ -617,6 +619,7 @@ a.btn.acc{color:var(--accent-ink)}
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn acc" id="st-backup" type="button">Back up everything</button><button class="btn" id="st-restore" type="button">Restore from a backup file</button></div>
         <input type="file" id="in-backup" accept=".zip,application/zip" hidden>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px"><input type="checkbox" id="st-keeppast" style="width:20px;height:20px;flex:none;accent-color:var(--accent)"> <span>Keep each shared report and its photos for 30 days, so it can be opened again to correct (Register → Open again to correct)</span></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="st-trim" type="button">Remove kept reports older than 7 days</button></div>
         <p class="muted small" id="st-datainfo" style="margin:0"></p>
       </div>
       <div class="panel small muted" style="display:grid;gap:6px">
@@ -1379,9 +1382,42 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 const DEFAULT_CONFIG = {"version":7,"projectCode":"WP12","projectTitle":"PROJEK LEBUHRAYA PAN BORNEO SABAH FASA 1B: MEMBINA JALAN DARI SARANG KE TEMUNO (WP12)","chFrom":62700,"chTo":77508,"rfiPrefix":"JKR-RFI-WP12-","teams":["CST","WPC","SOR"],"zones":[{"name":"Zone 1","from":62700,"to":64800},{"name":"Zone 2","from":64800,"to":68800},{"name":"Zone 3","from":68800,"to":72350},{"name":"Zone 4","from":72350,"to":77508}],"sections":{"CST":{"list":[{"name":"CST-S1","from":62700,"to":65660},{"name":"CST-S2","from":65660,"to":68620},{"name":"CST-S3","from":68620,"to":71580},{"name":"CST-S4","from":71580,"to":74540},{"name":"CST-S5","from":74540,"to":77508}],"struct":"CST structures"}},"cats":[{"id":"GEN","en":"General & site clearance","bm":"Am & pembersihan tapak"},{"id":"EW","en":"Earthworks","bm":"Kerja tanah"},{"id":"GT","en":"Ground treatment & geotechnical","bm":"Rawatan tanah & geoteknik"},{"id":"DR","en":"Drainage & culverts","bm":"Saliran & pembetung"},{"id":"PV","en":"Pavement","bm":"Turapan"},{"id":"BR","en":"Bridge works","bm":"Kerja jambatan"},{"id":"RF","en":"Road furniture & lighting","bm":"Perabot jalan & lampu"},{"id":"ES","en":"ESCP & environmental","bm":"ESCP & alam sekitar"},{"id":"TM","en":"Traffic management","bm":"Pengurusan trafik"},{"id":"SH","en":"Safety & health","bm":"Keselamatan & kesihatan"},{"id":"TS","en":"QA testing & inspection","bm":"Ujian & pemeriksaan QA"},{"id":"QC","en":"QC testing (contract)","bm":"Ujian kawalan kualiti QC (kontrak)"},{"id":"WX","en":"Weather & site condition","bm":"Cuaca & keadaan tapak"}],"activities":[{"id":"gen-clear","cat":"GEN","en":"Site clearing & grubbing","bm":"Pembersihan tapak & cabut tunggul","bq":"6.2.1"},{"id":"gen-tree","cat":"GEN","en":"Tree felling","bm":"Penebangan pokok","bq":"6.3.1–6.3.4"},{"id":"gen-demol","cat":"GEN","en":"Demolition of existing structures","bm":"Perobohan struktur sedia ada","bq":"6.1.1–6.1.2"},{"id":"gen-setout","cat":"GEN","en":"Setting out & survey","bm":"Pemancangan & kerja ukur","bq":""},{"id":"gen-util","cat":"GEN","en":"Utility relocation","bm":"Pemindahan utiliti","bq":""},{"id":"gen-mob","cat":"GEN","en":"Plant & material mobilisation","bm":"Mobilisasi jentera & bahan","bq":""},{"id":"gen-topo","cat":"GEN","en":"Topographic survey","bm":"Ukur topografi","bq":"","kw":"survey"},{"id":"gen-ogl","cat":"GEN","en":"OGL pick-up","bm":"Ukur aras tanah asal (OGL)","bq":"","kw":"survey ogl original ground level"},{"id":"gen-access","cat":"GEN","en":"Temporary access road","bm":"Jalan masuk sementara","bq":""},{"id":"gen-haul","cat":"GEN","en":"Haul road","bm":"Jalan angkut sementara","bq":""},{"id":"gen-dewater","cat":"GEN","en":"Dewatering","bm":"Nyahair","bq":""},{"id":"gen-pump","cat":"GEN","en":"Water pumping","bm":"Pengepaman air","bq":"","kw":"dewatering pump"},{"id":"ew-topsoil","cat":"EW","en":"Topsoil stripping","bm":"Pengupasan tanah atas","bq":"7.1.1"},{"id":"ew-c2f","cat":"EW","en":"Excavation – cut to fill","bm":"Pengorekan – potong ke tambak","bq":"7.2.1"},{"id":"ew-c2d","cat":"EW","en":"Excavation – cut to disposal","bm":"Pengorekan – potong & buang","bq":"7.3.1"},{"id":"ew-rock","cat":"EW","en":"Rock excavation (hydraulic breaker)","bm":"Pengorekan batu (pemecah hidraulik)","bq":"7.3.2"},{"id":"ew-blast","cat":"EW","en":"Rock excavation – drilling & blasting","bm":"Pengorekan batu – penggerudian & letupan","bq":"","kw":"blast trial rock hard material"},{"id":"ew-usm","cat":"EW","en":"Excavation of unsuitable material","bm":"Pengorekan bahan tidak sesuai","bq":"7.3.3"},{"id":"ew-fill","cat":"EW","en":"Embankment filling & compaction","bm":"Penambakan & pemadatan","bq":"7.4.1"},{"id":"ew-trim","cat":"EW","en":"Slope trimming & benching","bm":"Pemangkasan cerun & pembentukan bangku","bq":"7.2.1, 7.3.1"},{"id":"ew-turf","cat":"EW","en":"Close turfing – slope","bm":"Penurapan rumput – cerun","bq":"7.5.1","kw":"turf grass"},{"id":"ew-turf-sh","cat":"EW","en":"Close turfing – road shoulder","bm":"Penurapan rumput – bahu jalan","bq":"7.5.2","kw":"turf grass"},{"id":"ew-ecm","cat":"EW","en":"Erosion control mat (ECM) installation","bm":"Pemasangan tikar kawalan hakisan (ECM)","bq":"7.5.3","kw":"ecm slope protection"},{"id":"ew-hydro","cat":"EW","en":"Hydromulching","bm":"Hidro-sungkupan","bq":"7.5.3","kw":"hydro mulch seed brachiaria tackifier slope protection"},{"id":"gt-pvd","cat":"GT","en":"PVD installation","bm":"Pemasangan PVD","bq":"8.1.2–8.1.3"},{"id":"gt-blanket","cat":"GT","en":"Sand blanket & drainage layer","bm":"Lapisan pasir & lapisan saliran","bq":"8.1.7–8.1.9"},{"id":"gt-geotex","cat":"GT","en":"Geotextile separator & basal reinforcement","bm":"Geotekstil pemisah & tetulang dasar","bq":"8.1.4–8.1.6"},{"id":"gt-surch","cat":"GT","en":"Surcharge filling","bm":"Tambakan surcaj","bq":"8.1.12"},{"id":"gt-staged","cat":"GT","en":"Staged filling","bm":"Tambakan berperingkat","bq":"8.1.12","kw":"surcharge"},{"id":"gt-surchrem","cat":"GT","en":"Surcharge removal","bm":"Pembuangan surcaj","bq":"8.1.13, 8.3.6, 8.4.7"},{"id":"gt-rr","cat":"GT","en":"Removal & replacement (R&R)","bm":"Buang & ganti (R&R)","bq":"8.1.10–8.1.11, 8.3.1–8.3.5, 8.4.1–8.4.6"},{"id":"gt-pile","cat":"GT","en":"Pile embankment – RC square piling","bm":"Benteng cerucuk – cerucuk konkrit segi empat","bq":"8.2.6–8.2.14"},{"id":"gt-pileslab","cat":"GT","en":"Pile embankment slab","bm":"Papak benteng cerucuk","bq":"8.2.1–8.2.5"},{"id":"gt-nail","cat":"GT","en":"Soil nailing","bm":"Paku tanah","bq":"8.5.1–8.5.3, 8.5.5–8.5.6"},{"id":"gt-gunite","cat":"GT","en":"Guniting (shotcrete)","bm":"Gunit (konkrit sembur)","bq":"8.6.1–8.6.2"},{"id":"gt-rsw","cat":"GT","en":"Reinforced soil wall (RSW)","bm":"Dinding tanah bertetulang (RSW)","bq":"8.7.1–8.7.19"},{"id":"gt-instr","cat":"GT","en":"Instrumentation installation","bm":"Pemasangan instrumentasi","bq":"8.8.2–8.8.5"},{"id":"gt-monitor","cat":"GT","en":"Instrumentation monitoring","bm":"Pemantauan instrumentasi","bq":"8.8.6, 8.8.8","kw":"settlement piezometer inclinometer"},{"id":"gt-reading","cat":"GT","en":"Instrumentation reading","bm":"Bacaan instrumentasi","bq":"8.8.6","kw":"settlement piezometer inclinometer monitoring"},{"id":"gt-bh","cat":"GT","en":"Confirmatory borehole","bm":"Lubang gerek pengesahan","bq":"8.8.7"},{"id":"gt-slope","cat":"GT","en":"Slope failure rectification","bm":"Pembaikan kegagalan cerun","bq":"","kw":"slope repair landslide vo"},{"id":"dr-ic-exc","cat":"DR","en":"Interceptor drain – excavation","bm":"Longkang pemintas – pengorekan","bq":"9.1.1–9.1.2"},{"id":"dr-ic-conc","cat":"DR","en":"Interceptor drain – concreting","bm":"Longkang pemintas – kerja konkrit","bq":"9.2.1–9.2.2"},{"id":"dr-berm-exc","cat":"DR","en":"Berm drain – excavation","bm":"Longkang berm – pengorekan","bq":"9.1.3","kw":"bench drain"},{"id":"dr-berm-conc","cat":"DR","en":"Berm drain – concreting","bm":"Longkang berm – kerja konkrit","bq":"9.2.3","kw":"bench drain"},{"id":"dr-toe-exc","cat":"DR","en":"Embankment toe drain – excavation","bm":"Longkang kaki tambak – pengorekan","bq":"9.1.4–9.1.9"},{"id":"dr-toe-conc","cat":"DR","en":"Embankment toe drain – concreting","bm":"Longkang kaki tambak – kerja konkrit","bq":"9.2.4–9.2.9"},{"id":"dr-rs-exc","cat":"DR","en":"Roadside drain – excavation","bm":"Longkang tepi jalan – pengorekan","bq":"9.1.10–9.1.12"},{"id":"dr-rs-conc","cat":"DR","en":"Roadside drain – concreting","bm":"Longkang tepi jalan – kerja konkrit","bq":"9.2.10–9.2.12"},{"id":"dr-cas-exc","cat":"DR","en":"Cascade drain – excavation","bm":"Longkang lata – pengorekan","bq":"9.1.13"},{"id":"dr-cas-conc","cat":"DR","en":"Cascade drain – concreting & handrail","bm":"Longkang lata – kerja konkrit & susur tangan","bq":"9.2.13, 9.4.1"},{"id":"dr-subsoil","cat":"DR","en":"Subsoil drain","bm":"Saliran bawah tanah","bq":"9.3.1"},{"id":"dr-pipe-exc","cat":"DR","en":"Pipe culvert – excavation & bedding","bm":"Pembetung paip – pengorekan & alas","bq":"9.5.1–9.7.3, 9.16.1"},{"id":"dr-pipe-lay","cat":"DR","en":"Pipe culvert – pipe laying & jointing","bm":"Pembetung paip – pemasangan & sambungan paip","bq":"9.8.1–9.8.9"},{"id":"dr-box-exc","cat":"DR","en":"Box culvert – excavation, bedding & blinding","bm":"Pembetung kotak – pengorekan, alas & konkrit kurus","bq":"9.9.1–9.9.7, 9.10.1, 9.11.1"},{"id":"dr-box-rebar","cat":"DR","en":"Box culvert – rebar & formwork","bm":"Pembetung kotak – tetulang & acuan","bq":"9.13.1–9.13.3, 9.14.1"},{"id":"dr-box-conc","cat":"DR","en":"Box culvert – concreting","bm":"Pembetung kotak – kerja konkrit","bq":"9.12.1–9.12.3"},{"id":"dr-inout","cat":"DR","en":"Culvert inlet structure","bm":"Struktur masuk pembetung","bq":"9.15.1–9.20.2"},{"id":"dr-outlet","cat":"DR","en":"Culvert outlet structure","bm":"Struktur keluar pembetung","bq":"9.15.1–9.20.2"},{"id":"dr-backfill","cat":"DR","en":"Culvert backfilling","bm":"Kambus balik pembetung","bq":""},{"id":"dr-sump","cat":"DR","en":"Sump","bm":"Lubang takungan (sump)","bq":"9.21.1–9.22.11"},{"id":"pv-subgrade","cat":"PV","en":"Subgrade preparation","bm":"Penyediaan subgred","bq":"10.1.1"},{"id":"pv-subbase","cat":"PV","en":"Subbase (granular material)","bm":"Subtapak (bahan berbutir)","bq":"10.2.1"},{"id":"pv-roadbase","cat":"PV","en":"Roadbase (crushed aggregate)","bm":"Tapak jalan (batu baur hancur)","bq":"10.3.1"},{"id":"pv-prime","cat":"PV","en":"Prime coat","bm":"Salutan perdana","bq":"10.4.1"},{"id":"pv-tack","cat":"PV","en":"Tack coat","bm":"Salutan pelekat","bq":"10.4.2"},{"id":"pv-binder","cat":"PV","en":"Binder course ACB28","bm":"Lapisan pengikat ACB28","bq":"10.4.3"},{"id":"pv-wearing","cat":"PV","en":"Wearing course ACW20","bm":"Lapisan haus ACW20","bq":"10.5.1"},{"id":"pv-shoulder","cat":"PV","en":"Shoulder construction","bm":"Pembinaan bahu jalan","bq":"10.6.1"},{"id":"br-temp","cat":"BR","en":"Temporary staging","bm":"Perancah sementara","bq":"13.1.3","kw":"temporary works"},{"id":"br-platform","cat":"BR","en":"Temporary working platform","bm":"Pelantar kerja sementara","bq":"13.1.4","kw":"temporary works"},{"id":"br-bp","cat":"BR","en":"Bored piling","bm":"Cerucuk gerek","bq":"13.2.x.1–8","bqB":{"B1":"13.2.1.1–8","B2":"13.2.2.1–8","B3":"13.2.3.1–8","B4":"13.2.4.1–8"}},{"id":"br-pilecap","cat":"BR","en":"Pile cap","bm":"Tetopi cerucuk","bq":"13.3.x","bqB":{"B1":"13.3.1.1–6","B2":"13.3.2.1–6","B3":"13.3.3.12–14, 13.3.3.18","B4":"13.3.4.1–6"}},{"id":"br-abut","cat":"BR","en":"Abutment & wing wall","bm":"Abutmen & dinding sayap","bq":"13.3.x.1–6","bqB":{"B1":"13.3.1.1–6","B2":"13.3.2.1–6","B3":"13.3.3.1–6","B4":"13.3.4.1–6"}},{"id":"br-pier","cat":"BR","en":"Pier & crosshead","bm":"Tiang pier & rasuk kepala","bq":"13.3.x","bqB":{"B2":"13.3.2.12–18","B3":"13.3.3.15–17, 13.3.3.19–22"}},{"id":"br-beam","cat":"BR","en":"Beam launching","bm":"Pelancaran rasuk","bq":"13.1.5, 13.3.x","bqB":{"B1":"13.1.5, 13.3.1.12","B2":"13.1.5, 13.3.2.19","B3":"13.1.5, 13.3.3.23","B4":"13.1.5, 13.3.4.12"}},{"id":"br-bearing","cat":"BR","en":"Bearing installation","bm":"Pemasangan galas","bq":"13.3.x","bqB":{"B1":"13.3.1.13","B2":"13.3.2.20","B3":"13.3.3.24","B4":"13.3.4.13"}},{"id":"br-deck","cat":"BR","en":"Deck slab & diaphragm","bm":"Papak dek & diafragma","bq":"13.3.x","bqB":{"B1":"13.3.1.14–17","B2":"13.3.2.21–24","B3":"13.3.3.25–28","B4":"13.3.4.14–17"}},{"id":"br-parapet","cat":"BR","en":"Parapet wall","bm":"Dinding parapet","bq":"13.3.x","bqB":{"B1":"13.3.1.20–22","B2":"13.3.2.27–29","B3":"13.3.3.31–33","B4":"13.3.4.20–22"}},{"id":"br-ej","cat":"BR","en":"Expansion joint","bm":"Sambungan pengembangan","bq":"13.3.x","bqB":{"B1":"13.3.1.19","B2":"13.3.2.26","B3":"13.3.3.30","B4":"13.3.4.19"}},{"id":"br-approach","cat":"BR","en":"Approach slab","bm":"Papak pendekat","bq":"13.3.x.7–11","bqB":{"B1":"13.3.1.7–11","B2":"13.3.2.7–11","B3":"13.3.3.7–11","B4":"13.3.4.7–11"}},{"id":"br-transition","cat":"BR","en":"Transition slab","bm":"Papak peralihan","bq":"13.3.x.7–11","bqB":{"B1":"13.3.1.7–11","B2":"13.3.2.7–11","B3":"13.3.3.7–11","B4":"13.3.4.7–11"}},{"id":"br-finish","cat":"BR","en":"Deck surfacing, railing & downpipes","bm":"Turapan dek, pagar & paip turun","bq":"13.3.x","bqB":{"B1":"13.3.1.18, 13.3.1.23–30","B2":"13.3.2.25, 13.3.2.30–37","B3":"13.3.3.29, 13.3.3.34–41","B4":"13.3.4.18, 13.3.4.23–30"}},{"id":"br-river","cat":"BR","en":"Reno mattress & gabion (river bank)","bm":"Tilam reno & gabion (tebing sungai)","bq":"13.3.x","bqB":{"B1":"13.3.1.31–41","B2":"13.3.2.38–48","B3":"13.3.3.42–52","B4":"13.3.4.31–41"}},{"id":"rf-sign","cat":"RF","en":"Signboards","bm":"Papan tanda","bq":"11.1.1–11.2.8"},{"id":"rf-guard","cat":"RF","en":"Guardrail","bm":"Pagar adang","bq":"11.3.1–11.3.2"},{"id":"rf-mark","cat":"RF","en":"Road marking","bm":"Garisan jalan","bq":"11.4.1–11.5.2"},{"id":"rf-stud","cat":"RF","en":"Road studs","bm":"Paku jalan","bq":"11.6.1"},{"id":"rf-delin","cat":"RF","en":"Delineators","bm":"Delineator","bq":"","kw":"chevron reflector post"},{"id":"rf-post","cat":"RF","en":"Kilometre post & ROW marker","bm":"Batu kilometer & penanda ROW","bq":"11.7.1–11.7.3"},{"id":"rf-light","cat":"RF","en":"Street lighting installation","bm":"Pemasangan lampu jalan","bq":"12.1.1–12.1.4"},{"id":"es-silt","cat":"ES","en":"Silt fence","bm":"Pagar kelodak","bq":"2.3.1, 2.3.8"},{"id":"es-basin","cat":"ES","en":"Sediment basin","bm":"Kolam endapan","bq":"2.3.2–2.3.3, 2.3.9"},{"id":"es-checkdam","cat":"ES","en":"Check dam","bm":"Empang semak","bq":"2.3.7, 2.3.10"},{"id":"es-tempdrain","cat":"ES","en":"Temporary earth drain & spillway","bm":"Longkang tanah sementara & alur limpah","bq":"2.3.4–2.3.5, 2.3.11"},{"id":"es-crossing","cat":"ES","en":"Temporary waterway crossing","bm":"Lintasan sungai sementara","bq":"2.3.12"},{"id":"es-wash","cat":"ES","en":"Wash trough","bm":"Palung basuh","bq":"2.6.2"},{"id":"es-dust","cat":"ES","en":"Dust & mud control","bm":"Kawalan debu & lumpur","bq":"2.6.1","kw":"water jet bowser"},{"id":"es-monitor","cat":"ES","en":"Water quality monitoring","bm":"Pemantauan kualiti air","bq":"2.4.1–2.4.3","kw":"environmental"},{"id":"es-air","cat":"ES","en":"Air quality monitoring","bm":"Pemantauan kualiti udara","bq":"2.4.4","kw":"environmental"},{"id":"es-noise","cat":"ES","en":"Noise monitoring","bm":"Pemantauan bunyi bising","bq":"2.6.3","kw":"environmental"},{"id":"es-maint","cat":"ES","en":"ESCP maintenance","bm":"Penyelenggaraan ESCP","bq":"2.3.8–2.3.10","kw":"silt fence sediment basin check dam"},{"id":"es-desilt","cat":"ES","en":"Desilting","bm":"Nyahkelodak","bq":"2.3.8–2.3.10","kw":"desilting silt trap sediment basin"},{"id":"es-obs","cat":"ES","en":"ESCP observation","bm":"Pemerhatian ESCP","bq":""},{"id":"es-nc","cat":"ES","en":"ESCP non-compliance","bm":"Ketidakpatuhan ESCP","bq":"","kw":"ncr"},{"id":"tm-devices","cat":"TM","en":"Traffic control devices (barriers, cones, signs, lights)","bm":"Peranti kawalan trafik (penghadang, kon, papan tanda, lampu)","bq":"3.3.1–3.7.5"},{"id":"tm-diversion","cat":"TM","en":"Temporary road diversion","bm":"Lencongan jalan sementara","bq":"3.9.1–3.10.3"},{"id":"tm-flagman","cat":"TM","en":"Traffic controller","bm":"Pengawal trafik","bq":"3.2.3"},{"id":"tm-flag","cat":"TM","en":"Flagman","bm":"Pemegang bendera","bq":"3.2.3","kw":"traffic controller"},{"id":"tm-obs","cat":"TM","en":"Traffic management observation","bm":"Pemerhatian pengurusan trafik","bq":""},{"id":"sh-obs","cat":"SH","en":"Safety observation","bm":"Pemerhatian keselamatan","bq":"5.4.1"},{"id":"sh-unsafe","cat":"SH","en":"Unsafe act","bm":"Tindakan tidak selamat","bq":"5.4.1","kw":"safety"},{"id":"sh-ppe","cat":"SH","en":"PPE compliance","bm":"Pematuhan PPE","bq":"5.3.1"},{"id":"sh-sign","cat":"SH","en":"Safety signage","bm":"Papan tanda keselamatan","bq":"5.5.1"},{"id":"sh-house","cat":"SH","en":"Housekeeping","bm":"Kekemasan tapak","bq":"5.4.1"},{"id":"sh-toolbox","cat":"SH","en":"Toolbox meeting","bm":"Mesyuarat toolbox","bq":"","kw":"safety talk"},{"id":"sh-brief","cat":"SH","en":"Safety briefing","bm":"Taklimat keselamatan","bq":"","kw":"induction"},{"id":"sh-incident","cat":"SH","en":"Incident","bm":"Insiden","bq":"","kw":"accident"},{"id":"sh-nearmiss","cat":"SH","en":"Near miss","bm":"Nyaris kemalangan","bq":"","kw":"incident"},{"id":"ts-casting","cat":"TS","en":"Concrete casting (witness)","bm":"Kerja tuang konkrit (saksi)","bq":"","kw":"pour concreting"},{"id":"ts-rebar","cat":"TS","en":"Rebar & formwork inspection","bm":"Pemeriksaan tetulang & acuan","bq":"","kw":"reinforcement bbs bar"},{"id":"ts-proof","cat":"TS","en":"Proof rolling","bm":"Ujian penggelekan (proof rolling)","bq":"10.1.1","kw":"subgrade"},{"id":"ts-material","cat":"TS","en":"Material sampling","bm":"Persampelan bahan","bq":""},{"id":"ts-delivery","cat":"TS","en":"Material delivery inspection","bm":"Pemeriksaan penghantaran bahan","bq":"","kw":"mir"},{"id":"ts-mlt","cat":"TS","en":"Pile load test (MLT)","bm":"Ujian beban cerucuk (MLT)","bq":"8.2.15–8.2.17","bqB":{"B1":"13.2.1.9–10","B2":"13.2.2.9–10","B3":"13.2.3.9–10","B4":"13.2.4.9–10"}},{"id":"ts-pda","cat":"TS","en":"PDA test","bm":"Ujian PDA","bq":"8.2.18","bqB":{"B1":"13.2.1.11","B2":"13.2.2.11","B3":"13.2.3.11","B4":"13.2.4.11"},"kw":"pile dynamic"},{"id":"ts-pit","cat":"TS","en":"PIT test","bm":"Ujian PIT","bq":"13.2.x.12","bqB":{"B1":"13.2.1.12","B2":"13.2.2.12","B3":"13.2.3.12","B4":"13.2.4.12"},"kw":"pile integrity"},{"id":"ts-sonic","cat":"TS","en":"Sonic logging test","bm":"Ujian sonic logging","bq":"13.2.x.13","bqB":{"B1":"13.2.1.13","B2":"13.2.2.13","B3":"13.2.3.13","B4":"13.2.4.13"},"kw":"bored pile"},{"id":"ts-pullout","cat":"TS","en":"Soil nail pull-out test","bm":"Ujian tarik keluar paku tanah","bq":"8.5.4"},{"id":"ts-pavement","cat":"TS","en":"Pavement field test","bm":"Ujian lapangan turapan","bq":"10.7.1"},{"id":"ts-survey","cat":"TS","en":"Joint dipping","bm":"Pengukuran aras bersama (joint dipping)","bq":"","kw":"dipping level survey"},{"id":"ts-level","cat":"TS","en":"Level & alignment check","bm":"Semakan aras & jajaran","bq":"","kw":"survey"},{"id":"ts-joint","cat":"TS","en":"Joint inspection (RFI)","bm":"Pemeriksaan bersama (RFI)","bq":""},{"id":"qc-ew-js-emb","cat":"QC","en":"Joint sampling – embankment fill","bm":"Persampelan bersama – tanah tambak","bq":"","kw":"earthworks sample qc","qc":""},{"id":"qc-ew-js-sg","cat":"QC","en":"Joint sampling – subgrade","bm":"Persampelan bersama – subgred","bq":"","kw":"earthworks sample qc","qc":""},{"id":"qc-ew-js-sh","cat":"QC","en":"Joint sampling – earth shoulder","bm":"Persampelan bersama – bahu jalan tanah","bq":"","kw":"earthworks sample qc","qc":""},{"id":"qc-ew-js-usm","cat":"QC","en":"Joint sampling – unsuitable material","bm":"Persampelan bersama – bahan tidak sesuai","bq":"","kw":"earthworks sample qc","qc":""},{"id":"qc-ew-lab-emb","cat":"QC","en":"Laboratory tests – embankment fill","bm":"Ujian makmal – tanah tambak","bq":"","kw":"earthworks lab compaction atterberg cbr gradation qc","qc":""},{"id":"qc-ew-lab-sg","cat":"QC","en":"Laboratory tests – subgrade","bm":"Ujian makmal – subgred","bq":"","kw":"earthworks lab compaction atterberg cbr gradation qc","qc":""},{"id":"qc-ew-lab-sh","cat":"QC","en":"Laboratory tests – earth shoulder","bm":"Ujian makmal – bahu jalan tanah","bq":"","kw":"earthworks lab compaction atterberg cbr gradation qc","qc":""},{"id":"qc-ew-lab-usm","cat":"QC","en":"Laboratory tests – unsuitable material","bm":"Ujian makmal – bahan tidak sesuai","bq":"","kw":"earthworks lab compaction atterberg cbr gradation qc","qc":""},{"id":"qc-ew-fdt-emb","cat":"QC","en":"Field density test (FDT) – embankment fill","bm":"Ujian ketumpatan lapangan (FDT) – tanah tambak","bq":"","kw":"earthworks compaction fdt qc","qc":""},{"id":"qc-ew-fdt-sg","cat":"QC","en":"Field density test (FDT) – subgrade","bm":"Ujian ketumpatan lapangan (FDT) – subgred","bq":"","kw":"earthworks compaction fdt qc","qc":""},{"id":"qc-ew-fdt-sh","cat":"QC","en":"Field density test (FDT) – earth shoulder","bm":"Ujian ketumpatan lapangan (FDT) – bahu jalan tanah","bq":"","kw":"earthworks compaction fdt qc","qc":""},{"id":"ts-fdt","cat":"QC","en":"Field density test (FDT) – other material","bm":"Ujian ketumpatan lapangan (FDT) – bahan lain","bq":"","kw":"compaction qc","qc":""},{"id":"qc-pv-js-sb","cat":"QC","en":"Joint sampling – subbase","bm":"Persampelan bersama – subtapak","bq":"","kw":"pavement sample qc","qc":""},{"id":"qc-pv-js-rb","cat":"QC","en":"Joint sampling – roadbase","bm":"Persampelan bersama – tapak jalan","bq":"","kw":"pavement sample qc","qc":""},{"id":"qc-pv-js-acbc","cat":"QC","en":"Joint sampling – ACBC binder course","bm":"Persampelan bersama – lapisan pengikat ACBC","bq":"","kw":"pavement sample qc","qc":""},{"id":"qc-pv-js-acwc","cat":"QC","en":"Joint sampling – ACWC wearing course","bm":"Persampelan bersama – lapisan haus ACWC","bq":"","kw":"pavement sample qc","qc":""},{"id":"qc-pv-fdt-sb","cat":"QC","en":"Field density test (FDT) – subbase","bm":"Ujian ketumpatan lapangan (FDT) – subtapak","bq":"","kw":"pavement compaction fdt qc","qc":""},{"id":"qc-pv-fdt-rb","cat":"QC","en":"Field density test (FDT) – roadbase","bm":"Ujian ketumpatan lapangan (FDT) – tapak jalan","bq":"","kw":"pavement compaction fdt qc","qc":""},{"id":"qc-pv-core-acbc","cat":"QC","en":"Coring (thickness & density) – ACBC binder course","bm":"Ujian teras (ketebalan & ketumpatan) – lapisan pengikat ACBC","bq":"","kw":"pavement core coring asphalt qc","qc":""},{"id":"qc-pv-core-acwc","cat":"QC","en":"Coring (thickness & density) – ACWC wearing course","bm":"Ujian teras (ketebalan & ketumpatan) – lapisan haus ACWC","bq":"","kw":"pavement core coring asphalt qc","qc":""},{"id":"qc-pv-lab-sb","cat":"QC","en":"Laboratory tests – subbase","bm":"Ujian makmal – subtapak","bq":"","kw":"pavement lab gradation marshall binder qc","qc":""},{"id":"qc-pv-lab-rb","cat":"QC","en":"Laboratory tests – roadbase","bm":"Ujian makmal – tapak jalan","bq":"","kw":"pavement lab gradation marshall binder qc","qc":""},{"id":"qc-pv-lab-acbc","cat":"QC","en":"Laboratory tests – ACBC binder course","bm":"Ujian makmal – lapisan pengikat ACBC","bq":"","kw":"pavement lab gradation marshall binder qc","qc":""},{"id":"qc-pv-lab-acwc","cat":"QC","en":"Laboratory tests – ACWC wearing course","bm":"Ujian makmal – lapisan haus ACWC","bq":"","kw":"pavement lab gradation marshall binder qc","qc":""},{"id":"qc-pv-spray-prime","cat":"QC","en":"Spray rate test – prime coat","bm":"Ujian kadar semburan – salutan perdana","bq":"","kw":"pavement bitumen qc","qc":""},{"id":"qc-pv-spray-tack","cat":"QC","en":"Spray rate test – tack coat","bm":"Ujian kadar semburan – salutan pelekat","bq":"","kw":"pavement bitumen qc","qc":""},{"id":"qc-agg-grad","cat":"QC","en":"Gradation test – aggregates","bm":"Ujian penggredan – batu baur","bq":"","kw":"aggregate sieve grading qc","qc":""},{"id":"ts-concrete","cat":"QC","en":"Concrete sampling (slump test & cube making)","bm":"Persampelan konkrit (ujian runtuhan & pembuatan kiub)","bq":"","kw":"slump cube qc","qc":""},{"id":"qc-cc-cube-g20","cat":"QC","en":"Cube test – G20","bm":"Ujian kiub – G20","bq":"","kw":"concrete cube compressive strength 7 days 28 days qc","qc":""},{"id":"qc-cc-cube-g25","cat":"QC","en":"Cube test – G25","bm":"Ujian kiub – G25","bq":"","kw":"concrete cube compressive strength 7 days 28 days qc","qc":""},{"id":"qc-cc-cube-g30","cat":"QC","en":"Cube test – G30","bm":"Ujian kiub – G30","bq":"","kw":"concrete cube compressive strength 7 days 28 days qc","qc":""},{"id":"qc-cc-cube-g35","cat":"QC","en":"Cube test – G35","bm":"Ujian kiub – G35","bq":"","kw":"concrete cube compressive strength 7 days 28 days qc","qc":""},{"id":"qc-cc-cube-g40","cat":"QC","en":"Cube test – G40","bm":"Ujian kiub – G40","bq":"","kw":"concrete cube compressive strength 7 days 28 days qc","qc":""},{"id":"qc-cc-cube-g50","cat":"QC","en":"Cube test – G50","bm":"Ujian kiub – G50","bq":"","kw":"concrete cube compressive strength 7 days 28 days qc","qc":""},{"id":"ts-cube","cat":"QC","en":"Cube test – other grade","bm":"Ujian kiub – gred lain","bq":"","kw":"concrete cube compressive strength qc","qc":""},{"id":"qc-cc-grout","cat":"QC","en":"Cube test – grout","bm":"Ujian kiub – grout","bq":"","kw":"grout cube qc","qc":""},{"id":"qc-cc-js-water","cat":"QC","en":"Joint sampling – water (concrete)","bm":"Persampelan bersama – air (konkrit)","bq":"","kw":"concrete material sample qc","qc":""},{"id":"qc-cc-js-fine","cat":"QC","en":"Joint sampling – fine aggregate (concrete)","bm":"Persampelan bersama – batu baur halus (konkrit)","bq":"","kw":"concrete material sample qc","qc":""},{"id":"qc-cc-js-coarse","cat":"QC","en":"Joint sampling – coarse aggregate (concrete)","bm":"Persampelan bersama – batu baur kasar (konkrit)","bq":"","kw":"concrete material sample qc","qc":""},{"id":"qc-cc-lab-water","cat":"QC","en":"Laboratory tests – water (concrete)","bm":"Ujian makmal – air (konkrit)","bq":"","kw":"concrete material lab physical chemical qc","qc":""},{"id":"qc-cc-lab-fine","cat":"QC","en":"Laboratory tests – fine aggregate (concrete)","bm":"Ujian makmal – batu baur halus (konkrit)","bq":"","kw":"concrete material lab physical chemical qc","qc":""},{"id":"qc-cc-lab-coarse","cat":"QC","en":"Laboratory tests – coarse aggregate (concrete)","bm":"Ujian makmal – batu baur kasar (konkrit)","bq":"","kw":"concrete material lab physical chemical qc","qc":""},{"id":"qc-cc-rebound","cat":"QC","en":"Rebound hammer test (NDT)","bm":"Ujian tukul pantulan (NDT)","bq":"","kw":"concrete non-destructive schmidt qc","qc":""},{"id":"qc-cc-core","cat":"QC","en":"Concrete coring test","bm":"Ujian teras konkrit","bq":"","kw":"concrete core qc","qc":""},{"id":"ts-cbr","cat":"QC","en":"Plate load test","bm":"Ujian beban plat","bq":"","kw":"qc","qc":""},{"id":"qc-cbr","cat":"QC","en":"CBR test","bm":"Ujian CBR","bq":"","kw":"qc","qc":""},{"id":"qc-dcp","cat":"QC","en":"DCP test","bm":"Ujian DCP","bq":"","kw":"qc","qc":""},{"id":"qc-mat-rcp","cat":"QC","en":"RC pipe – cover, proof load & maximum load test","bm":"Paip RC – ujian penutup, beban bukti & beban maksimum","bq":"","kw":"pipe culvert qc","qc":""},{"id":"qc-mat-geo","cat":"QC","en":"Geotextile material tests","bm":"Ujian bahan geotekstil","bq":"","kw":"geotextile woven non-woven qc","qc":""},{"id":"qc-mat-pvd","cat":"QC","en":"PVD material tests","bm":"Ujian bahan PVD","bq":"","kw":"pvd drain qc","qc":""},{"id":"wx-fine","cat":"WX","en":"Fine weather – works in progress","bm":"Cuaca baik – kerja berjalan","bq":""},{"id":"wx-rain","cat":"WX","en":"Rain – works suspended","bm":"Hujan – kerja tergendala","bq":""},{"id":"wx-wet","cat":"WX","en":"Wet site condition","bm":"Keadaan tapak basah","bq":""},{"id":"wx-flood","cat":"WX","en":"Flooding","bm":"Banjir","bq":""},{"id":"wx-pond","cat":"WX","en":"Ponding","bm":"Takungan air","bq":""},{"id":"wx-slope","cat":"WX","en":"Slope failure","bm":"Kegagalan cerun","bq":""},{"id":"wx-erosion","cat":"WX","en":"Erosion","bm":"Hakisan","bq":""},{"id":"wx-idle","cat":"WX","en":"No works","bm":"Tiada kerja","bq":""},{"id":"wx-siteidle","cat":"WX","en":"Site idle","bm":"Tapak terbiar","bq":""},{"id":"wx-other","cat":"WX","en":"Other (see remarks)","bm":"Lain-lain (rujuk catatan)","bq":""}],"structures":[{"id":"B1","grp":"Bridge","name":"B1 Sg. Sarang Bridge","ch":62800},{"id":"B2","grp":"Bridge","name":"B2 Sg. Dudar Bridge","ch":64800},{"id":"B3","grp":"Bridge","name":"B3 Sg. Taburan Bridge","ch":68800},{"id":"B4","grp":"Bridge","name":"B4 Sg. Taringai Bridge","ch":77000},{"id":"C1","grp":"Culvert","name":"C1 (1.5m dia. pipe)","ch":63000},{"id":"C2","grp":"Culvert","name":"C2 (1.8m dia. pipe)","ch":63275},{"id":"C3","grp":"Culvert","name":"C3 (1.5m dia. pipe)","ch":63510},{"id":"C4","grp":"Culvert","name":"C4 (Box 2.5x2.5)","ch":63900},{"id":"C5","grp":"Culvert","name":"C5 (1.5m dia. pipe)","ch":65100},{"id":"C6","grp":"Culvert","name":"C6 (1.8m dia. pipe)","ch":65380},{"id":"C7","grp":"Culvert","name":"C7 (1.5m dia. pipe)","ch":65700},{"id":"C8","grp":"Culvert","name":"C8 (Box 2.5x2.5)","ch":66300},{"id":"C9","grp":"Culvert","name":"C9 (1.5m dia. pipe)","ch":66785},{"id":"C10","grp":"Culvert","name":"C10 (Box 2.5x2.5)","ch":67037},{"id":"C11","grp":"Culvert","name":"C11 (Box 3.0x3.0)","ch":67295},{"id":"C12","grp":"Culvert","name":"C12 (1.5m dia. pipe)","ch":69060},{"id":"C13","grp":"Culvert","name":"C13 (Box 3.0x3.0)","ch":69950},{"id":"C14","grp":"Culvert","name":"C14 (1.5m dia. pipe)","ch":70105},{"id":"C15","grp":"Culvert","name":"C15 (Box 3.0x3.0)","ch":70560},{"id":"C16","grp":"Culvert","name":"C16 (1.8m dia. pipe)","ch":71000},{"id":"C17","grp":"Culvert","name":"C17 (1.8m dia. pipe)","ch":71400},{"id":"C18","grp":"Culvert","name":"C18 (1.8m dia. pipe)","ch":71675},{"id":"C19","grp":"Culvert","name":"C19 (Box 4.2x4.8)","ch":71775},{"id":"C20","grp":"Culvert","name":"C20 (Box 2.5x2.5)","ch":72585},{"id":"C21","grp":"Culvert","name":"C21 (Box 2.5x2.5)","ch":72695},{"id":"C22","grp":"Culvert","name":"C22 (1.8m dia. pipe)","ch":73175},{"id":"C23","grp":"Culvert","name":"C23 (Box 2.0x2.0)","ch":73430},{"id":"C24","grp":"Culvert","name":"C24 (Box 2.0x3.0)","ch":73715},{"id":"C25","grp":"Culvert","name":"C25 (Box 2.5x3.5)","ch":73900},{"id":"C26","grp":"Culvert","name":"C26 (1.8m dia. pipe)","ch":74260},{"id":"C27","grp":"Culvert","name":"C27 (Box 2.0x3.5)","ch":74945},{"id":"C28","grp":"Culvert","name":"C28 (Box 2.0x3.5)","ch":75020},{"id":"C29","grp":"Culvert","name":"C29 (1.5m dia. pipe)","ch":75490},{"id":"C30","grp":"Culvert","name":"C30 (1.8m dia. pipe)","ch":75770},{"id":"C31","grp":"Culvert","name":"C31 (Box 2.0x3.0)","ch":75980},{"id":"C32","grp":"Culvert","name":"C32 (1.8m dia. pipe)","ch":77370},{"id":"JC1","grp":"Junction culvert","name":"JC1 (0.9m dia. pipe)","ch":63525,"side":"LHS"},{"id":"JC2","grp":"Junction culvert","name":"JC2 (0.9m dia. pipe)","ch":63625,"side":"RHS"},{"id":"JC3","grp":"Junction culvert","name":"JC3 (1.5m dia. pipe)","ch":68370,"side":"LHS"},{"id":"JC4","grp":"Junction culvert","name":"JC4 (0.9m dia. pipe)","ch":69525,"side":"LHS"},{"id":"JC5","grp":"Junction culvert","name":"JC5 (0.9m dia. pipe)","ch":71325,"side":"RHS"},{"id":"JC6","grp":"Junction culvert","name":"JC6 (1.5m dia. pipe)","ch":71430,"side":"LHS"},{"id":"JC7","grp":"Junction culvert","name":"JC7 (0.9m dia. pipe)","ch":72200,"side":"LHS"},{"id":"JC8","grp":"Junction culvert","name":"JC8 (0.9m dia. pipe)","ch":74575,"side":"RHS"},{"id":"JC9","grp":"Junction culvert","name":"JC9 (0.9m dia. pipe)","ch":74850,"side":"LHS"},{"id":"JC10","grp":"Junction culvert","name":"JC10 (0.9m dia. pipe)","ch":75400,"side":"LHS"},{"id":"JC11","grp":"Junction culvert","name":"JC11 (0.9m dia. pipe)","ch":75900,"side":"LHS"},{"id":"JC12","grp":"Junction culvert","name":"JC12 (0.9m dia. pipe)","ch":76450,"side":"LHS"},{"id":"JC13","grp":"Junction culvert","name":"JC13 (0.9m dia. pipe)","ch":77250,"side":"LHS"},{"id":"RSW1","grp":"Reinforced soil wall","name":"RSW Sg. Dudar","ch":64779},{"id":"RSW2","grp":"Reinforced soil wall","name":"RSW Sg. Taburan (1)","ch":68725},{"id":"RSW3","grp":"Reinforced soil wall","name":"RSW Sg. Taburan (2)","ch":68875}],"centreline":[[116.5468117,6.5806834,62700],[116.5473326,6.5841254,63084.9],[116.5473698,6.5843483,63109.9],[116.5474046,6.5845258,63129.9],[116.5474761,6.5848341,63164.9],[116.547548,6.5850956,63194.9],[116.5481937,6.5871674,63434.9],[116.548292,6.5875154,63474.9],[116.5483636,6.5878237,63509.9],[116.5484217,6.5881347,63544.8],[116.5484661,6.588448,63579.8],[116.5484968,6.588763,63614.8],[116.5485121,6.5890338,63644.8],[116.5485172,6.589305,63674.8],[116.5485122,6.5895762,63704.8],[116.5485002,6.5898019,63729.8],[116.5484766,6.5900722,63759.8],[116.5484428,6.5903413,63789.8],[116.548399,6.590609,63819.8],[116.5483548,6.5908307,63844.8],[116.5483037,6.5910508,63869.8],[116.5482579,6.5912258,63889.8],[116.5481945,6.5914428,63914.8],[116.548139,6.5916149,63934.8],[116.5472908,6.5939499,64209.5],[116.5471936,6.5942533,64244.7],[116.5471479,6.5944283,64264.7],[116.5471093,6.594605,64284.7],[116.5470589,6.5949173,64319.7],[116.5470304,6.5952324,64354.7],[116.547024,6.5955488,64389.7],[116.5470391,6.5958649,64424.7],[116.5476833,6.6047932,65414.5],[116.5477033,6.6050184,65439.5],[116.5477269,6.6051977,65459.5],[116.5477577,6.6053758,65479.5],[116.5477956,6.6055527,65499.5],[116.5478789,6.6058579,65534.5],[116.5479833,6.6061566,65569.5],[116.5481083,6.6064473,65604.5],[116.5482533,6.6067285,65639.5],[116.5484177,6.6069989,65674.5],[116.5486005,6.6072571,65709.4],[116.548801,6.6075019,65744.4],[116.5489544,6.6076678,65769.4],[116.5491492,6.6078566,65799.4],[116.549355,6.6080333,65829.4],[116.5495343,6.6081709,65854.4],[116.5497203,6.6082994,65879.4],[116.5499516,6.608441,65909.4],[116.5501505,6.6085483,65934.4],[116.5503546,6.6086456,65959.4],[116.5505211,6.6087159,65979.4],[116.550733,6.6087947,66004.4],[116.5542344,6.6100131,66414.4],[116.5544924,6.610097,66444.4],[116.5547107,6.6101554,66469.4],[116.5549317,6.6102029,66494.4],[116.55511,6.6102329,66514.4],[116.5552894,6.6102557,66534.4],[116.5554696,6.6102713,66554.4],[116.5556502,6.6102797,66574.4],[116.5558311,6.6102809,66594.4],[116.5560118,6.6102748,66614.4],[116.5561921,6.6102616,66634.4],[116.5563718,6.6102411,66654.4],[116.556595,6.6102054,66679.4],[116.5589036,6.6097606,66939.3],[116.5590379,6.609742,66954.3],[116.5591731,6.6097312,66969.3],[116.559399,6.6097313,66994.3],[116.5596239,6.609754,67019.3],[116.5598453,6.609799,67044.3],[116.5600611,6.6098659,67069.3],[116.5602692,6.609954,67094.3],[116.5604675,6.6100624,67119.3],[116.5606539,6.6101901,67144.3],[116.5608267,6.6103357,67169.3],[116.5609854,6.6104966,67194.3],[116.5682559,6.6184468,68385.6],[116.5683952,6.6186078,68409.1],[116.5685346,6.6187857,68434.1],[116.568665,6.6189703,68459.1],[116.56878,6.6191511,68482.8],[116.5710953,6.6230253,68981.9],[116.5712354,6.6232801,69014.1],[116.571351,6.6235254,69044.0],[116.5714518,6.6237772,69074.0],[116.5715372,6.6240347,69104.0],[116.5716071,6.6242967,69134.0],[116.5716532,6.624518,69159.0],[116.5716821,6.6246965,69179.0],[116.5717039,6.624876,69199.0],[116.5717949,6.6258664,69309.0],[116.5718134,6.6260008,69324.0],[116.5718395,6.6261339,69339.0],[116.5718866,6.6263084,69359.0],[116.571931,6.6264366,69374.0],[116.571983,6.6265618,69389.0],[116.5720638,6.6267235,69409.0],[116.5721328,6.6268403,69424.0],[116.5722264,6.626977,69442.3],[116.57232,6.6270951,69459.0],[116.5724105,6.6271961,69474.0],[116.5739048,6.6287069,69708.9],[116.5740587,6.6288718,69733.9],[116.5741445,6.6289774,69748.9],[116.5742485,6.6291253,69768.9],[116.5743403,6.6292811,69788.9],[116.5744193,6.6294437,69808.9],[116.5744995,6.6296549,69833.9],[116.5745481,6.6298291,69853.9],[116.5745892,6.6300513,69878.9],[116.5746059,6.6302313,69898.9],[116.5746092,6.6304573,69923.9],[116.5745842,6.632131,70109.0],[116.574589,6.6323106,70128.9],[116.5746072,6.6324905,70148.9],[116.5746303,6.6326241,70163.9],[116.5746614,6.6327561,70178.9],[116.5747003,6.632886,70193.8],[116.5747469,6.6330134,70208.8],[116.5748011,6.6331377,70223.8],[116.5748626,6.6332585,70238.8],[116.5749313,6.6333755,70253.8],[116.5750068,6.6334881,70268.8],[116.5751178,6.6336308,70288.8],[116.5752084,6.6337317,70303.8],[116.5753048,6.6338271,70318.8],[116.5754068,6.6339165,70333.8],[116.5755767,6.6340462,70357.5],[116.576212,6.6345002,70443.8],[116.5763543,6.6346119,70463.8],[116.5765255,6.6347594,70488.8],[116.5766892,6.6349152,70513.8],[116.576845,6.6350791,70538.8],[116.5769923,6.6352505,70563.8],[116.5771309,6.6354291,70588.8],[116.5772851,6.6356522,70618.8],[116.5774032,6.6358449,70643.8],[116.5775116,6.6360432,70668.8],[116.5776099,6.6362468,70693.8],[116.5777302,6.6365394,70728.8],[116.5781356,6.6376428,70858.8],[116.5782249,6.6378504,70883.8],[116.5783104,6.6380096,70903.7],[116.5784084,6.6381616,70923.7],[116.5785182,6.6383052,70943.7],[116.5786079,6.6384069,70958.7],[116.5787036,6.6385031,70973.7],[116.5788176,6.638604,70990.6],[116.5789478,6.6387039,71008.7],[116.5790605,6.6387794,71023.7],[116.5815417,6.6402682,71343.7],[116.5817304,6.6403927,71368.7],[116.5819065,6.6405342,71393.7],[116.5820368,6.6406596,71413.7],[116.5821585,6.6407933,71433.7],[116.5854995,6.6446481,71997.8],[116.5856277,6.6448063,72020.3],[116.5857226,6.6449423,72038.6],[116.5858144,6.645098,72058.6],[116.5858935,6.6452606,72078.6],[116.5859442,6.6453864,72093.6],[116.5859882,6.6455147,72108.6],[116.5862546,6.6463787,72208.6],[116.5863173,6.6465483,72228.6],[116.5863729,6.646672,72243.6],[116.5864583,6.6468314,72263.6],[116.5865561,6.6469834,72283.6],[116.5866658,6.6471271,72303.6],[116.5867554,6.6472289,72318.6],[116.5868841,6.6473559,72338.6],[116.5870225,6.6474722,72358.6],[116.5871698,6.6475771,72378.6],[116.5872855,6.6476479,72393.6],[116.5874052,6.6477116,72408.6],[116.5875281,6.647769,72423.6],[116.588316,6.6481114,72518.6],[116.5884369,6.6481728,72533.6],[116.588554,6.6482412,72548.6],[116.5887034,6.6483431,72568.6],[116.5888441,6.6484566,72588.6],[116.5889753,6.6485809,72608.6],[116.5890962,6.6487154,72628.6],[116.5892315,6.6488964,72653.6],[116.5893481,6.6490899,72678.6],[116.5894448,6.6492942,72703.5],[116.5895206,6.649507,72728.5],[116.5895557,6.649638,72743.5],[116.5895909,6.6498154,72763.5],[116.5897547,6.6508879,72883.5],[116.5898078,6.6511075,72908.5],[116.5898826,6.6513208,72933.5],[116.5899575,6.6514853,72953.5],[116.5900222,6.6516045,72968.5],[116.5900939,6.6517196,72983.5],[116.5901724,6.6518302,72998.5],[116.5902574,6.6519359,73013.5],[116.5903485,6.6520363,73028.5],[116.5904455,6.6521311,73043.5],[116.5905481,6.6522198,73058.5],[116.5907302,6.6523536,73083.5],[116.5908456,6.6524249,73098.5],[116.590965,6.6524892,73113.5],[116.5911719,6.65258,73138.5],[116.5913001,6.6526244,73153.5],[116.5914306,6.6526612,73168.5],[116.596378,6.653742,73728.5],[116.5966849,6.6538193,73763.5],[116.5968576,6.6538728,73783.5],[116.5970281,6.6539332,73803.5],[116.5973201,6.6540552,73838.5],[116.5976028,6.6541973,73873.5],[116.5977468,6.6542795,73891.8],[116.5978749,6.6543588,73908.5],[116.5980987,6.6545121,73938.5],[116.5983132,6.6546781,73968.5],[116.604745,6.6598832,74883.4],[116.6048846,6.6599982,74903.4],[116.60502,6.660118,74923.4],[116.6052139,6.6603077,74953.4],[116.6053961,6.6605086,74983.4],[116.6055384,6.6606842,75008.4],[116.6056974,6.6609039,75038.4],[116.6058197,6.6610941,75063.4],[116.6059105,6.6612504,75083.4],[116.6063329,6.6620499,75183.4],[116.6064285,6.6622034,75203.4],[116.6065359,6.6623487,75223.4],[116.606624,6.6624519,75238.4],[116.6067181,6.6625496,75253.4],[116.6068873,6.6626993,75278.4],[116.6070707,6.6628314,75303.4],[116.6072663,6.6629445,75328.4],[116.6074641,6.6630343,75352.4],[116.6076855,6.6631125,75378.4],[116.6180197,6.6664241,76578.4],[116.6182342,6.6664957,76603.4],[116.6184041,6.6665576,76623.4],[116.6186559,6.6666584,76653.4],[116.6189038,6.6667686,76683.4],[116.6256397,6.6699437,77506.8]],"sources":"Activities: WP12 Contract BQ (Bills 2–13); QC tests: Schedule of Testing Works (Quality Masterplan for QC Test). Structures: DR-DET-021 Rev 1 culvert schedule; BQ Bill 13 bridge chainages; BQ 8.7 RSW. Centreline: WP12 ALL CONTENT.kmz (tender alignment)."};
 </script>
 <script>
+/* ---------- v1.3.2: error log on this phone ----------
+   The last 50 script errors (time, app version, message, where) are kept in localStorage "sdr-errlog".
+   Nothing leaves the phone: Send feedback (Setup) adds the recent ones to the WhatsApp text, and Setup → Help and
+   feedback can copy or clear them. This file loads first, so errors while the app starts are caught too. */
+var ERRLOG_KEY = "sdr-errlog", ERRLOG_MAX = 50;
+function errList() { try { const l = JSON.parse(localStorage.getItem(ERRLOG_KEY) || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+function errLog(msg, where) {
+  try {
+    const l = errList(), m = String(msg || "error").slice(0, 300), w = String(where || "").slice(0, 120), t = new Date().toISOString();
+    const last = l[l.length - 1];
+    if (last && last.m === m && last.w === w) { last.n = (last.n || 1) + 1; last.t = t; }
+    else l.push({ t, v: typeof APP_VERSION !== "undefined" ? APP_VERSION.split(" ")[0] : "", m, w });
+    localStorage.setItem(ERRLOG_KEY, JSON.stringify(l.slice(-ERRLOG_MAX)));
+  } catch (e) {}
+}
+function errClear() { try { localStorage.removeItem(ERRLOG_KEY); } catch (e) {} }
+// errors of the last `days` days, newest first
+function errRecent(days = 14) { const since = Date.now() - days * 864e5; return errList().filter(x => Date.parse(x.t) >= since).reverse(); }
+function errText(max = 5, days = 14) {
+  return errRecent(days).slice(0, max).map(x => {
+    const d = new Date(x.t), p = n => String(n).padStart(2, "0");
+    return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())} v${x.v} ${x.m}${x.w ? " (" + x.w + ")" : ""}${x.n > 1 ? " ×" + x.n : ""}`;
+  }).join("\n");
+}
+window.addEventListener("error", e => {
+  if (!e || !e.message) return;   // a picture or file that failed to load is not a script error
+  errLog(e.message, (String(e.filename || "").split("/").pop() || "app") + ":" + (e.lineno || 0));
+});
+window.addEventListener("unhandledrejection", e => {
+  const r = e && e.reason; if (!r) return;
+  if (r.name === "AbortError" || r.name === "NotAllowedError") return;   // share cancelled, or the phone asked for a fresh tap
+  errLog((r.name ? r.name + ": " : "") + (r.message || String(r)), "promise");
+});
 "use strict";
 /* ============ WP12 Site Photo Report ============ */
-const APP_VERSION = "1.3.1 (15 Nov 2026)";
+const APP_VERSION = "1.3.2 (1 Dec 2026)";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1418,9 +1454,10 @@ async function sput(store, key, val) {
 }
 let storeWarnT = 0;
 function storeFailed(err) {
+  try { errLog((err && (err.name + ": " + err.message)) || "storage write refused", "storage"); } catch (e) {}
   if (Date.now() - storeWarnT < 60000) return; storeWarnT = Date.now();
   const full = err && /quota/i.test(err.name || err.message || "");
-  try { toast(full ? "The phone has no space left to keep this work. Save the ZIP now and free some space (delete old photos or apps)." : "This phone could not keep the last change. Save the report (ZIP) soon so nothing is lost.", 12000); } catch (e) {}
+  try { toast(full ? "The phone has no space left to keep this work. Back up everything now (Setup), then remove older kept reports or free some space on the phone." : "This phone could not keep the last change. Back up everything (Setup) or save the report soon so nothing is lost.", 12000); } catch (e) {}
 }
 async function sdel(store, key) {
   mem[store].delete(key);
@@ -2021,7 +2058,7 @@ async function importFiles(files, fromCamera, maxPx) {   // maxPx: larger size f
   // v1.3: photos already tagged fold to one line, so the new ones are easy to find
   photos.forEach(p => { if (cardDone(p)) p.col = true; });
   toast(`Adding ${files.length} photo${files.length > 1 ? "s" : ""}…`);
-  let added = 0, failed = [], heicFail = 0, heicFmt = "", dups = 0, heicNo = 0; const out = [];
+  let added = 0, failed = [], heicFail = 0, heicFmt = "", dups = 0, heicNo = 0, back = 0; const out = [];
   for (const f of files) {
     await new Promise(r => setTimeout(r, 0));   // v1.3.1: let the screen update between photos
     try {
@@ -2045,13 +2082,14 @@ async function importFiles(files, fromCamera, maxPx) {   // maxPx: larger size f
       if (ex.gps) p.gps = { lat: ex.gps.lat, lon: ex.gps.lon, src: "photo" };
       else if (fromCamera) { const fx = await waitFixGood(8000); if (fx) p.gps = { lat: fx.lat, lon: fx.lon, acc: fx.acc, src: "device" }; }   // v1.3.1: up to 8 s for a ±30 m fix
       applyGps(p);
+      if (restoreLost(p)) back++;   // v1.3.2: a photo the phone had lost: its tags come back
       blobs.set(p.id, { full: big.blob, thumb: th.blob, url: URL.createObjectURL(th.blob) });
       await sput("blobs", p.id, { full: big.blob, thumb: th.blob });
       // v1.2.6: a photo taken in the app keeps its camera original (to save to the phone, and for the ZIP)
       if (fromCamera) { const nm = origName(p, f); origs.set(p.id, new File([f], nm, { type: f.type || "image/jpeg" })); p.orig = 1; try { if (await sput("blobs", "o:" + p.id, { orig: f, name: nm, type: f.type || "image/jpeg" }) === false) { p.orig = 0; origs.delete(p.id); } } catch (e) { p.orig = 0; origs.delete(p.id); } }
       insertByTime(p);
       added++; out.push([p, f]);
-    } catch (e) { failed.push(f.name || "photo"); }
+    } catch (e) { failed.push(f.name || "photo"); errLog((e && e.message) || "import failed", "import " + ((f.type || "").split("/")[1] || "file")); }
   }
   if (fromCamera) GPS.hold = false;
   renderList(); saveDraft();
@@ -2060,7 +2098,7 @@ async function importFiles(files, fromCamera, maxPx) {   // maxPx: larger size f
     : `${failed.length} file(s) could not be opened (${failed.slice(0, 2).join(", ")}). The HEIC converter could not be loaded: it needs internet the first time. Try again with signal.`)
     : `${failed.length} file(s) could not be opened (${failed.slice(0, 2).join(", ")}). Use JPG, PNG or HEIC photos.`, 9000);
   else if (fromCamera && out.length && (settings.saveCopy || "auto") !== "off") offerSaveCopy(out.map(x => x[0]));
-  else toast(`${added} photo${added !== 1 ? "s" : ""} added` + (dups ? `. ${dups} ${dups > 1 ? "were" : "was"} already in the report and ${dups > 1 ? "were" : "was"} not added again.` : ""), dups ? 6000 : 2600);
+  else toast(`${added} photo${added !== 1 ? "s" : ""} added` + (back ? ` (${back} with ${back > 1 ? "their" : "its"} tags brought back)` : "") + (dups ? `. ${dups} ${dups > 1 ? "were" : "was"} already in the report and ${dups > 1 ? "were" : "was"} not added again.` : ""), dups ? 6000 : 2600);
   return out;
 }
 
@@ -2839,7 +2877,7 @@ window.addEventListener("popstate", () => {
   if (openSheets().length) sheetHistPush();
 });
 const onSheetClose = {};   // e.g. the scanner stops the camera when its sheet closes
-function closeSheet(s) { if (s === "#pdf-send" && pdfSendBusy) return; $(s).hidden = true; if (onSheetClose[s]) try { onSheetClose[s](); } catch (e) {} if ($$(".sheet").every(x => x.hidden)) { document.body.style.overflow = ""; sheetHistDrop(); } if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+function closeSheet(s) { $(s).hidden = true; if (onSheetClose[s]) try { onSheetClose[s](); } catch (e) {} if ($$(".sheet").every(x => x.hidden)) { document.body.style.overflow = ""; sheetHistDrop(); } if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
 document.addEventListener("click", e => {
   if (e.target.matches("[data-close]")) closeSheet("#" + e.target.closest(".sheet").id);
   else if (e.target.classList.contains("sheet")) closeSheet("#" + e.target.id);
@@ -2850,6 +2888,8 @@ function toast(msg, ms = 2600, btn, onBtn, onDone) {
   if (toastDone) { const d = toastDone; toastDone = null; d(); }
   clearTimeout(toastT);
   $("#toast-msg").textContent = msg; $("#toast").hidden = false;
+  // v1.3.2: over a screen with its buttons at the bottom, show the message at the top so it covers none of them
+  try { $("#toast").classList.toggle("top", openSheets().length > 0); } catch (e) {}
   const b = $("#toast-btn"); b.hidden = !btn; b.textContent = btn || "";
   b.onclick = () => { toastDone = null; $("#toast").hidden = true; onBtn && onBtn(); };
   toastDone = onDone || null;
@@ -4062,6 +4102,7 @@ function saveErr(e) {
   if (c === "too_large") return "The file is too large to save here. Try fewer photos per report.";
   if (c === "unavailable" || c === "not_granted" || c === "capability_disabled") return "Saving files isn't available in this view. Open the app from its web address to save and share.";
   if (e && e.name === "AbortError") return "Share cancelled.";
+  errLog((e && (e.name ? e.name + ": " : "") + e.message) || "save failed", "save");   // v1.3.2
   return "Could not save the file" + (e && e.message ? ": " + e.message : ".");
 }
 
@@ -4304,7 +4345,7 @@ $("#out-actions").addEventListener("click", async e => {
     return;
   }
   if (k === "pdf" || k === "pdfshare") {
-    startPdfSend(async () => { await assignRef(); const blob = await getPDF(); prog(false, 0, 0, ""); return { blob, name: baseName() + ".pdf" }; }, pdfMeta(), k === "pdfshare", async receipt => afterSave(receipt.mode === "folder" ? "PDF saved to the selected folder." : "PDF download requested."));
+    startPdfSend(async () => { await assignRef(); const blob = await getPDF(); prog(false, 0, 0, ""); return { blob, name: baseName() + ".pdf" }; }, pdfMeta(), k === "pdfshare", async receipt => afterSave(pdfSavedMsg(receipt)));
     return;
   }
   runOut(b, async () => {
@@ -4362,6 +4403,17 @@ $("#out-rfi").addEventListener("click", e => {
 /* ---------- PDF copy on the phone, before sharing (v1.2.8) ---------- */
 // Folder permission belongs to the browser. Downloads are requests, never verified folder writes.
 let pdfRoot = null, pdfSend = null, pdfSendBusy = false;
+/* v1.3.2 fix (1 Dec 2026): on Android, Chrome (since version 132) offers folders too, but asking again for a folder's
+   permission without a fresh tap, or a slow folder write, could leave the screen on "Saving a copy…" with every
+   button greyed out. Now: Android downloads the copy unless the user taps "Choose a folder"; the folder steps give up
+   after PDF_SAVE_WAIT and fall back to a download; Share PDF works as soon as the PDF is made; Close always works. */
+const IS_ANDROID = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent || "");
+const PDF_SAVE_WAIT = 20000;
+const pdfErrLog = (m, w) => { if (typeof errLog === "function") errLog(m, w); };
+function pdfTimeout(promise, ms, what) {
+  let t; const late = new Promise((_, rej) => { t = setTimeout(() => rej(Object.assign(new Error(what), { name: "TimeoutError" })), ms); });
+  return Promise.race([promise, late]).finally(() => clearTimeout(t));
+}
 async function loadPdfFolder() {
   try { pdfRoot = await sget("kv", "pdf-save-folder") || null; } catch (e) { pdfRoot = null; }
 }
@@ -4379,13 +4431,16 @@ function pdfMeta(kind = "report", code) {
   return { project: CFG.projectCode || "WP12", team: report.team || "TEAM", kind: kind === "report" && report.kind === "period" ? "period" : kind,
     date: kind === "rfl" || kind === "board" ? (RFL.insp || today()) : kind === "rfi" ? rfiDay(code) : (report.date || today()) };
 }
-async function pdfDestination() {
+async function pdfDestination(chosen = false) {
   if (IN_CLAUDE || typeof window.showDirectoryPicker !== "function") return null;
   if (pdfRoot) {
     const opts = { mode: "readwrite" };
-    if (await pdfRoot.queryPermission(opts) === "granted" || await pdfRoot.requestPermission(opts) === "granted") return pdfRoot;
+    if (await pdfTimeout(pdfRoot.queryPermission(opts), 5000, "The phone did not answer about the folder.") === "granted") return pdfRoot;
+    if (IS_ANDROID && !chosen) return null;   // Android: no permission prompt without a fresh tap; download instead
+    if (await pdfRoot.requestPermission(opts) === "granted") return pdfRoot;
     throw new Error("Folder permission was not granted. Choose a folder or download a copy.");
   }
+  if (IS_ANDROID && !chosen) return null;     // Android: download by default; More save options → Choose a folder
   // Called directly by the user's button, before building the PDF can consume the tap permission.
   const root = await window.showDirectoryPicker({ id: "wp12-sdr-pdf", mode: "readwrite", startIn: "documents" });
   pdfRoot = root;
@@ -4429,24 +4484,44 @@ function renderPdfSend() {
   $("#pdf-send-status").textContent = s.status || "Preparing PDF…";
   $("#pdf-send-share-status").textContent = s.shareStatus || "";
   $("#pdf-send-note").textContent = s.receipt && s.receipt.mode === "folder" ? "Pick WhatsApp in the sharing menu. Cancelling sharing keeps your saved copy." : "Pick WhatsApp in the sharing menu. Check Downloads or Files for the downloaded copy.";
-  $("#pdf-send-share").disabled = pdfSendBusy || !s.receipt || !canShareFiles([new File([s.blob || ""], s.name || "report.pdf", { type: "application/pdf" })]);
+  // Share works once a copy is saved, and also while saving a copy is still waiting (it may never answer).
+  // After a failed or cancelled save, Retry save / Download PDF copy come first, as in v1.2.8.
+  $("#pdf-send-share").disabled = pdfShareBusy || !s.blob || (!s.receipt && !pdfSendBusy) || !canShareFiles([new File([s.blob || ""], s.name || "report.pdf", { type: "application/pdf" })]);
   $("#pdf-send-save").disabled = pdfSendBusy || !s.blob;
   $("#pdf-send-save").hidden = !!s.receipt;
   $("#pdf-send-folder").hidden = IN_CLAUDE || typeof window.showDirectoryPicker !== "function";
+  $("#pdf-send-folder").textContent = pdfRoot ? "Choose another folder" : "Save to a folder";
   $("#pdf-send-folder").disabled = pdfSendBusy || !s.blob;
   $("#pdf-send-download").disabled = pdfSendBusy || !s.blob;
   $("#pdf-send-zip").disabled = pdfSendBusy || !s.blob;
-  $("#pdf-send-close").disabled = pdfSendBusy;
+  $("#pdf-send-close").disabled = false;   // never trap the user on this screen
 }
 async function storePreparedPdf(root) {
   const s = pdfSend; pdfArchiveParts(s.meta);
   let receipt;
-  if (root) receipt = await writePdfArchive(root, s.meta, s.name, s.blob);
-  else { await saveFile(s.blob, s.name); receipt = { mode: "download", name: s.name }; }
+  if (root) {
+    try { receipt = await pdfTimeout(writePdfArchive(root, s.meta, s.name, s.blob), PDF_SAVE_WAIT, "Saving to the folder took too long."); }
+    catch (e) {
+      if (e.name !== "TimeoutError" && e.name !== "NotAllowedError" && e.name !== "SecurityError") throw e;
+      pdfErrLog(e.name + ": folder save, " + e.message, "pdf save");
+      await saveFile(s.blob, s.name); receipt = { mode: "download", name: s.name, fellBack: true };
+    }
+  } else { await saveFile(s.blob, s.name); receipt = { mode: "download", name: s.name }; }
   s.receipt = receipt;
-  s.status = receipt.mode === "folder" ? "Saved to the selected folder." : "Download requested. Check Downloads or Files. This browser controls the destination folder.";
-  if (!s.logged && s.onSaved) { s.logged = true; try { await s.onSaved(receipt); } catch (e) {} }
+  s.status = receipt.mode === "folder" ? "Saved to the selected folder." : (receipt.fellBack ? "The folder did not answer, so a copy was downloaded instead. " : "") + "Download requested. Check Downloads or Files. This browser controls the destination folder.";
+  renderPdfSend();   // show the result now: logging in the Register below must never hold the screen
+  await pdfLogSaved(s, receipt);
 }
+// Log the report in the Register (and keep it for 30 days). Waits at most PDF_LOG_WAIT: a phone whose storage does
+// not answer must not leave Save & share on "Saving a copy…" (seen on Firefox as well as on Android).
+const PDF_LOG_WAIT = 8000;
+async function pdfLogSaved(s, receipt) {
+  if (s.logged || !s.onSaved) return;
+  s.logged = true;
+  try { await pdfTimeout(Promise.resolve().then(() => s.onSaved(receipt)), PDF_LOG_WAIT, "Logging the report in the Register took too long."); }
+  catch (e) { pdfErrLog((e && (e.name ? e.name + ": " : "") + e.message) || "log failed", "pdf log"); }
+}
+function pdfSavedMsg(r) { return r.mode === "folder" ? "PDF saved to the selected folder." : r.mode === "share" ? "PDF shared." : "PDF download requested."; }
 function pdfSaveFailure(e) {
   if (!pdfSend.blob) {
     pdfSend.status = "The PDF could not be prepared. " + saveErr(e);
@@ -4461,43 +4536,60 @@ async function startPdfSend(build, meta, share = true, onSaved) {
   pdfSendBusy = true;
   // Catch immediately: a cancelled picker must not become an unhandled rejection during a slow build.
   const destination = pdfDestination().then(root => ({ root }), error => ({ error }));
-  pdfSend = { meta, onSaved, share, status: "Preparing PDF…" };
+  const me = pdfSend = { meta, onSaved, share, status: "Preparing PDF…" };
+  const live = () => pdfSend === me && !me.gone;   // false once the screen was closed or another PDF started
+  let slow = 0;
   $("#toast").hidden = true;
   openSheet("#pdf-send");
   try {
     renderPdfSend();
-    const result = await build(); pdfSend.blob = result.blob; pdfSend.name = pdfSafeName(result.name, "report.pdf");
-    pdfSend.status = "Saving a copy…"; renderPdfSend();
+    const result = await build(); me.blob = result.blob; me.name = pdfSafeName(result.name, "report.pdf");
+    if (!live()) return;
+    me.status = "Saving a copy…"; renderPdfSend();
+    slow = setTimeout(() => {   // the folder picker or permission has not answered: say what can be done meanwhile
+      if (live() && !me.receipt) { me.shareStatus = "Saving is taking long. Tap Share PDF now, or Close and use Save PDF on the report screen."; renderPdfSend(); }
+    }, PDF_SAVE_WAIT);
     const dest = await destination; if (dest.error) throw dest.error;
+    if (!live()) return;
     await storePreparedPdf(dest.root);
-  } catch (e) { pdfSaveFailure(e); }
-  finally { pdfSendBusy = false; if (typeof prog === "function") prog(false, 0, 0, ""); renderPdfSend(); }
-  if (pdfSend.receipt && share) await sharePreparedPdf();
+  } catch (e) { if (live()) pdfSaveFailure(e); else pdfErrLog((e && e.message) || "save failed", "pdf save (closed)"); }
+  finally {
+    clearTimeout(slow);
+    if (pdfSend === me) { pdfSendBusy = false; if (typeof prog === "function") prog(false, 0, 0, ""); renderPdfSend(); }
+  }
+  if (live() && me.receipt && share && !me.shared) await sharePreparedPdf();
 }
+// Closing the screen while a save is still waiting lets go of it, so the next Save & share starts fresh.
+if (typeof onSheetClose !== "undefined") onSheetClose["#pdf-send"] = () => { if (pdfSendBusy && pdfSend) { pdfSend.gone = true; pdfSendBusy = false; pdfErrLog("Save & share closed while saving", "pdf save"); } };
 async function retryPdfSave(download = false, changeFolder = false) {
   if (pdfSendBusy || !pdfSend || !pdfSend.blob) return;
   if (changeFolder) pdfRoot = null;
-  const destination = download ? Promise.resolve(null) : pdfDestination();
+  const destination = download ? Promise.resolve(null) : pdfDestination(true);
   pdfSendBusy = true; pdfSend.status = "Saving a copy…"; renderPdfSend();
   try { await storePreparedPdf(await destination); pdfSend.shareStatus = "Ready. Tap Share PDF to choose WhatsApp."; }
   catch (e) { pdfSaveFailure(e); }
   finally { pdfSendBusy = false; renderPdfSend(); }
 }
+let pdfShareBusy = false;
 async function sharePreparedPdf() {
   const s = pdfSend;
-  if (pdfSendBusy || !s || !s.receipt || !s.blob) return;
-  const file = new File([s.blob], s.receipt.name, { type: "application/pdf" });
+  if (pdfShareBusy || !s || !s.blob) return;
+  const name = s.receipt ? s.receipt.name : s.name;
+  const file = new File([s.blob], name, { type: "application/pdf" });
   if (!canShareFiles([file])) { s.shareStatus = "Open the saved PDF in Files or Downloads to share it to WhatsApp."; renderPdfSend(); return; }
-  pdfSendBusy = true;
+  pdfShareBusy = true;
   try {
     // Invoke immediately on retry taps; do not await storage, rendering or a PDF rebuild first.
-    const sharing = navigator.share({ files: [file], title: s.receipt.name });
+    const sharing = navigator.share({ files: [file], title: name });
     s.shareStatus = "Sharing…"; renderPdfSend(); await sharing;
-    s.shareStatus = "PDF handed to the sharing menu. Delivery is handled by the selected app.";
+    s.shared = true;
+    s.shareStatus = "PDF handed to the sharing menu. Delivery is handled by the selected app."; renderPdfSend();
+    // shared before a copy was saved: still log the report in the Register
+    await pdfLogSaved(s, { mode: "share", name });
   } catch (e) {
-    const kept = s.receipt.mode === "folder" ? "Your saved copy is kept." : "Check Downloads or Files for the downloaded copy.";
+    const kept = !s.receipt ? "No copy is saved on the phone yet." : s.receipt.mode === "folder" ? "Your saved copy is kept." : "Check Downloads or Files for the downloaded copy.";
     s.shareStatus = e && e.name === "AbortError" ? "Sharing cancelled. " + kept : e && e.name === "NotAllowedError" ? "Ready. Tap Share PDF to choose WhatsApp." : "Sharing could not start. " + kept + " Tap Share PDF to retry.";
-  } finally { pdfSendBusy = false; renderPdfSend(); }
+  } finally { pdfShareBusy = false; renderPdfSend(); }
 }
 $("#pdf-send-share").addEventListener("click", sharePreparedPdf);
 $("#pdf-send-save").addEventListener("click", () => retryPdfSave());
@@ -6064,7 +6156,7 @@ function renderRegister() {
       return `<div class="rgrow"><div class="t"><span>${esc(dShort(e.date))}${e.dateTo && e.dateTo !== e.date ? " – " + esc(dShort(e.dateTo)) : ""}</span><span class="tag">${esc(e.team || "")}</span><span class="muted small">${esc([e.name, e.desig].filter(Boolean).join(", "))}</span>${e.ref ? `<span class="mono small">${esc(e.ref)}${e.rev > 1 ? " Rev. " + e.rev : ""}</span>` : ""}</div>
         <div class="s">${sm ? sm.n : (e.photos || []).length} photos · ${esc(acts.slice(0, 4).join("; "))}${acts.length > 4 ? "…" : ""}</div>
         <div class="s">${c1 ? "CH " + esc(c1) + (c2 !== c1 ? " – " + esc(c2) : "") : ""}${e.zone ? " · " + esc(e.zone) : ""}${rf.length ? " · RFI " + esc(rf.join(", ")) : ""}</div>
-        <div class="r"><span class="small muted">${e.source === "this device" ? "This device" : e.source === "scanned record" ? "Scanned record (summary): import the PDF for the photos" : "Imported"}${e.synced ? " · sent to team sheet" : ""}</span>${archRegisterHTML(e)}<button class="tbtn danger" type="button" data-rgdel="${esc(e.rid)}">Remove</button></div></div>`;
+        <div class="r"><span class="small muted">${e.source === "this device" ? "This device" : e.source === "scanned record" ? "Scanned record (summary): import the PDF for the photos" : "Imported"}${e.synced ? " · sent to team sheet" : ""}</span>${archRegisterHTML(e)}<button class="tbtn danger" type="button" data-rgdel="${esc(e.rid)}" title="Remove this line from the Register">Remove line</button></div></div>`;
     }).join("");
   } else if (regTab === "rfis") {
     const rows = rfiRows(es);
@@ -6342,7 +6434,8 @@ function deviceText() {
   return `${os}, ${br}${inst ? ", home-screen app" : ""}`;
 }
 function feedbackUrl() {
-  const t = `WP12 SDR feedback – App ${APP_VERSION.split(" ")[0]} – ${deviceText()}\n\nWhat I tried to do:\n\nWhat happened:\n\n(Add a screenshot if you can.)`;
+  const er = typeof errText === "function" ? errText(5, 14) : "";   // v1.3.2: the latest errors on this phone, if any
+  const t = `WP12 SDR feedback – App ${APP_VERSION.split(" ")[0]} – ${deviceText()}\n\nWhat I tried to do:\n\nWhat happened:\n\n(Add a screenshot if you can.)` + (er ? `\n\nRecent errors on this phone:\n${er}` : "");
   return "https://wa.me/?text=" + encodeURIComponent(t);
 }
 // this app's GitHub repository: worked out from the GitHub Pages address, or the WP12 repository
@@ -6357,7 +6450,7 @@ function guideUrl() { return docsUrl("user-guide.html"); }
 function changesUrl() { return docsUrl("changelog.html"); }
 function renderSettings() {
   renderDataPanel();
-  $("#st-feedback").href = feedbackUrl();
+  $("#st-feedback").href = feedbackUrl(); renderErrInfo();
   $("#st-help").href = guideUrl(); $("#st-help").hidden = false; $("#st-changes").href = changesUrl(); $("#st-lic").href = docsUrl("licences.html"); $("#st-news").href = docsUrl("news.html");
   $("#st-rfl").checked = rflShow(); $("#st-dwg").checked = dwgOn(); $("#st-docscan").checked = docScanOn(); renderDwgInfo();
   $("#st-qr").innerHTML = qrSVG(appUrl(), 124); $("#st-url").textContent = appUrl(); $("#st-pdfqr").checked = settings.pdfQR !== false; $("#st-recqr").checked = settings.recQR === true;
@@ -7028,7 +7121,7 @@ $("#pv-save").addEventListener("click", async () => {
   }
   const { blob, name, kind, code } = pvState;
   startPdfSend(async () => ({ blob, name }), pdfMeta(kind, code), false,
-    async receipt => { if (kind === "rfl") { rflKeep(); rflShared(); } else await afterSave(receipt.mode === "folder" ? "PDF saved to the selected folder." : "PDF download requested."); });
+    async receipt => { if (kind === "rfl") { rflKeep(); rflShared(); } else await afterSave(pdfSavedMsg(receipt)); });
 });
 $("#pv-share").addEventListener("click", async () => {
   if (!pvState) return;
@@ -7039,7 +7132,7 @@ $("#pv-share").addEventListener("click", async () => {
   }
   const { blob, name, kind, code } = pvState;
   startPdfSend(async () => ({ blob, name }), pdfMeta(kind, code), true,
-    async receipt => { if (kind === "rfl") { rflKeep(); rflShared(); } else await afterSave(receipt.mode === "folder" ? "PDF saved to the selected folder." : "PDF download requested."); });
+    async receipt => { if (kind === "rfl") { rflKeep(); rflShared(); } else await afterSave(pdfSavedMsg(receipt)); });
 });
 
 // Word document (experimental): the report as an editable .docx, built here with JSZip (no server).
@@ -7403,10 +7496,124 @@ async function renderDataPanel() {
   let used = "";
   try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); used = `The app uses about ${(e.usage / 1048576).toFixed(0)} MB on this phone. `; } } catch (e) {}
   await archLoad(); const kept = Object.values(ARCH).filter(a => a.kind === "sent").length;
-  el.textContent = `${used}${kept} report${kept === 1 ? "" : "s"} kept for correction (${ARCH_DAYS} days). ${settings.lastBackup ? "Last backup: " + new Date(settings.lastBackup).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + "." : "No backup made yet."}`;
+  let kept0 = "";   // v1.3.2: whether the browser has agreed to keep the app's data when space is low
+  try { if (navigator.storage && navigator.storage.persisted) kept0 = (await navigator.storage.persisted()) ? "The browser keeps this data when space is low. " : ""; } catch (e) {}
+  if (isIOS() && !isStandalone()) kept0 += "On iPhone, add the app to the Home Screen so its data is not cleared after 7 days unused. ";
+  el.textContent = `${used}${kept0}${kept} report${kept === 1 ? "" : "s"} kept for correction (${ARCH_DAYS} days). ${settings.lastBackup ? "Last backup: " + new Date(settings.lastBackup).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + "." : "No backup made yet."}`;
   $("#st-keeppast").checked = settings.keepPast !== false;
 }
 $("#st-keeppast").addEventListener("change", e => { settings.keepPast = e.target.checked; saveDraft(); renderDataPanel(); });
+/* ---------- v1.3.2: keeping data safe ----------
+   - iPhone / iPad: Safari (and every iPhone browser) can clear a website's saved data when the site is not opened for
+     7 days; an app added to the Home Screen is exempt. A notice asks once (then every 14 days when snoozed) to add it.
+     The Home Screen app has its own storage, so the notice says to Back up everything first and Restore there.
+   - Storage: when the browser's space for the app is more than 80 % used, or under 100 MB is left, a notice offers a
+     backup and removing older kept reports.
+   - Missing photos: boot leaves out draft photos whose picture is gone (as before) but now says so, and keeps their
+     tags for 30 days (settings.lostPhotos); adding the same photo again (same file name, same size or time) brings
+     the tags back.
+   - Year-end break: from 10 to 31 December, a backup reminder when the last backup is older than 3 days. */
+function isIOS() { const u = navigator.userAgent || ""; return /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1); }
+function isStandalone() { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (e) { return false; } }
+const snoozed = k => { const s = (settings.snooze || {})[k]; return !!s && Date.now() < Date.parse(s); };
+function snooze(k, days) { settings.snooze = Object.assign({}, settings.snooze, { [k]: new Date(Date.now() + days * 864e5).toISOString() }); saveDraft(); }
+async function hasWork() {
+  if (photos.length) return true;
+  try { await regLoad(); if (Object.keys(REG.reports || {}).length) return true; } catch (e) {}
+  return false;
+}
+async function storeState() {
+  try {
+    if (!navigator.storage || !navigator.storage.estimate) return null;
+    const e = await navigator.storage.estimate(); if (!e.quota) return null;
+    return { usage: e.usage || 0, quota: e.quota, low: (e.usage || 0) / e.quota > 0.8 || e.quota - (e.usage || 0) < 100 * 1048576 };
+  } catch (e) { return null; }
+}
+const MB = n => (n / 1048576 >= 1024 ? (n / 1073741824).toFixed(1) + " GB" : Math.round(n / 1048576) + " MB");
+
+// notices added to the main screen by showNotices (13): [key, html, [[action, label], …]]
+async function safetyNotices() {
+  const out = [];
+  const lost = (settings.lostPhotos || []).filter(x => x.newly);
+  if (lost.length) {
+    out.push(["lost", `<b>${lost.length} photo${lost.length > 1 ? "s" : ""} of your draft could not be found on this phone</b> and ${lost.length > 1 ? "were" : "was"} left out: ${esc(lost.slice(0, 3).map(x => x.file || "photo").join(", "))}${lost.length > 3 ? "…" : ""}. The browser cleared ${lost.length > 1 ? "their pictures" : "its picture"}. Add ${lost.length > 1 ? "them" : "it"} again from the gallery: the tags (activity, chainage, remarks) come back by themselves.`, [["lostok", "OK"]]]);
+  }
+  if (isIOS() && !isStandalone() && !settings.a2hsDone && !snoozed("a2hs") && await hasWork()) {
+    out.push(["a2hs", `<b>Add this app to your Home Screen to keep your work safe.</b> On iPhone, the browser can clear a website's photos, drafts and Register if it is not opened for 7 days. An app on the Home Screen is kept. <br>1. Tap <b>Back up everything</b> (the Home Screen app starts empty).<br>2. Tap <b>Share</b> <span aria-hidden="true">⎙</span> → <b>Add to Home Screen</b>.<br>3. Open the app from the Home Screen → Setup → <b>Restore from a backup file</b>.`, [["backup", "Back up everything"], ["a2hsdone", "Already added"], ["a2hslater", "Later"]]]);
+  }
+  const st = await storeState();
+  if (st && st.low && !snoozed("space")) {
+    out.push(["space", `<b>Space for this app is running low</b> (${MB(st.usage)} used of ${MB(st.quota)}). Back up everything, then remove older kept reports (Setup → Your data on this phone) or free some space on the phone, so new photos can be kept.`, [["backup", "Back up now"], ["spacesetup", "Open Setup"], ["spacelater", "Later"]]]);
+  }
+  const d = new Date(), last = settings.lastBackup ? Date.parse(settings.lastBackup) : 0;
+  if (d.getMonth() === 11 && d.getDate() >= 10 && Date.now() - last > 3 * 864e5 && !snoozed("yearend") && await hasWork()) {
+    out.push(["yearend", `<b>Before the year-end break: back up everything.</b> One file with your photos, drafts, Register and drawings. Keep it in Google Drive, OneDrive or on a computer.`, [["backup", "Back up now"], ["yearlater", "Later"]]]);
+  }
+  return out;
+}
+// actions of these notices; returns true when handled
+function safetyAction(a, box) {
+  if (a === "lostok") { (settings.lostPhotos || []).forEach(x => delete x.newly); saveDraft(); box.remove(); return true; }
+  if (a === "a2hsdone") { settings.a2hsDone = true; saveDraft(); box.remove(); return true; }
+  if (a === "a2hslater") { snooze("a2hs", 14); box.remove(); return true; }
+  if (a === "spacelater") { snooze("space", 1); box.remove(); return true; }
+  if (a === "spacesetup") { box.remove(); $("#btn-settings").click(); setTimeout(() => { const el = $("#st-data"); if (el) el.scrollIntoView({ block: "start" }); }, 300); return true; }
+  if (a === "yearlater") { snooze("yearend", 3); box.remove(); return true; }
+  return false;
+}
+
+// boot: a draft photo whose picture is gone (cleared by the browser) is left out; keep its tags to bring back
+const LOST_SKIP = ["id", "w", "h", "rot", "orig", "col", "fsize"];
+function noteLost(list) {
+  if (!list.length) return;
+  const keep = (settings.lostPhotos || []).filter(x => Date.now() - Date.parse(x.at) < 30 * 864e5);
+  for (const p of list) keep.push({ at: new Date().toISOString(), newly: 1, file: p.file || "", fsize: p.fsize || 0, time: p.time || 0, tags: JSON.parse(JSON.stringify(p)) });
+  settings.lostPhotos = keep.slice(-100);
+  errLog(`${list.length} draft photo(s) had no picture on this phone`, "boot");
+}
+// importFiles: the same photo added again gets its tags back
+function restoreLost(p) {
+  const l = settings.lostPhotos; if (!l || !l.length || !p.file) return false;
+  const i = l.findIndex(x => x.file === p.file && ((x.fsize && x.fsize === p.fsize) || (x.time && x.time === p.time)));
+  if (i < 0) return false;
+  const t = l[i].tags || {};
+  for (const [k, v] of Object.entries(t)) if (!LOST_SKIP.includes(k) && k !== "gps" && k !== "auto") p[k] = v;
+  if (t.gps && !p.gps) p.gps = t.gps;
+  l.splice(i, 1); return true;
+}
+
+// Setup → Your data on this phone: remove kept reports older than 7 days (two taps)
+async function archTrim(days) {
+  await archLoad(); const cut = Date.now() - days * 864e5; let n = 0;
+  for (const [k, a] of Object.entries(ARCH)) if (a.kind === "sent" && Date.parse(a.saved || 0) < cut) { await archDropKey(k); n++; }
+  if (n) await archSave();
+  return n;
+}
+let trimArmed = 0;
+$("#st-trim").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  if (Date.now() - trimArmed > 4000) { trimArmed = Date.now(); b.textContent = "Tap again to remove"; return; }
+  trimArmed = 0; b.textContent = "Remove kept reports older than 7 days";
+  const n = await archTrim(7); renderDataPanel();
+  toast(n ? `${n} kept report${n > 1 ? "s" : ""} removed. The Register lines stay.` : "No kept reports older than 7 days.", 4000);
+});
+
+// a message can be closed by tapping it
+$("#toast-msg").addEventListener("click", () => { $("#toast").hidden = true; });
+
+// Setup → Help and feedback: errors on this phone
+function renderErrInfo() {
+  const el = $("#st-errinfo"); if (!el) return;
+  const n = errRecent(14).reduce((s, x) => s + (x.n || 1), 0);
+  el.textContent = n ? `${n} error${n > 1 ? "s" : ""} on this phone in the last 14 days. Send feedback adds the latest ones to your message.` : "No errors recorded on this phone in the last 14 days.";
+  $("#st-errcopy").hidden = !n; $("#st-errclear").hidden = !n;
+}
+$("#st-errcopy").addEventListener("click", async () => {
+  const t = `WP12 SDR errors – App ${APP_VERSION.split(" ")[0]} – ${deviceText()}\n` + errText(50, 30);
+  try { await navigator.clipboard.writeText(t); toast("Error list copied. Paste it in WhatsApp with your feedback."); }
+  catch (e) { toast("Could not copy on this phone. Use Send feedback instead.", 4000); }
+});
+$("#st-errclear").addEventListener("click", () => { errClear(); renderErrInfo(); toast("Error list cleared"); });
 /* ---------- sample photos ---------- */
 $("#btn-sample").addEventListener("click", async () => {
   const samples = [
@@ -7444,7 +7651,7 @@ $("#btn-sample").addEventListener("click", async () => {
 });
 
 /* ---------- notices ---------- */
-const WHATS_NEW = "Version 1.3.1: correct a shared report (Register → Open again to correct, it prints as Rev. 2), back up everything to one file (Setup), make a report from selected photos, rotate a photo, and a GPS chip that shows when the position is locked to the alignment (tap it for the GPS test).";
+const WHATS_NEW = "Version 1.3.2: Save & share no longer gets stuck on Saving a copy (Share PDF and Close always work). It also keeps your work safer: iPhone users are asked to add the app to the Home Screen (so the phone does not clear it), the app warns when its space runs low or a photo has gone missing, and Send feedback now carries any errors so problems can be found quickly.";
 async function showNotices() {
   const ver = APP_VERSION.split(" ")[0], out = [];
   const existing = settings.seenVersion || settings.setupStamp || settings.name || photos.length;
@@ -7463,11 +7670,15 @@ async function showNotices() {
       if (days >= 7 && !snoozed) out.push(["exp", `<b>Back up everything.</b> ${settings.lastExport ? `Last backup ${days} days ago.` : `No backup made yet (${own.length} report${own.length > 1 ? "s" : ""} logged).`} One file with your photos, drafts, Register and drawings, in case this phone is lost or its browser data is cleared. Keep it in Google Drive, OneDrive or on a computer.`, [["backup", "Back up now"], ["later", "Later"]]]);
     }
   } catch (e) {}
+  try { out.push(...await safetyNotices()); } catch (e) { errLog(e.message, "notices"); }   // v1.3.2
+  // the year-end reminder replaces the weekly one when both would show
+  if (out.some(x => x[0] === "yearend")) { const i = out.findIndex(x => x[0] === "exp"); if (i >= 0) out.splice(i, 1); }
   $("#notices").innerHTML = out.map(([k, h, bs]) => `<div class="notice" data-n="${k}"><div>${h}</div><div class="nbtns">${bs.map(([a, t], ix) => `<button type="button" class="btn${ix === 0 ? " pri" : ""}" data-nact="${a}">${t}</button>`).join("")}</div></div>`).join("");
 }
 $("#notices").addEventListener("click", async e => {
   const b = e.target.closest("[data-nact]"); if (!b) return;
   const box = b.closest(".notice"), a = b.dataset.nact;
+  if (safetyAction(a, box)) return;
   if (a === "ok") { settings.seenVersion = APP_VERSION.split(" ")[0]; saveDraft(); box.remove(); }
   else if (a === "later") { settings.snoozeExport = new Date(Date.now() + 864e5).toISOString(); saveDraft(); box.remove(); }
   else if (a === "backup") { box.remove(); $("#st-backup").click(); }
@@ -7496,12 +7707,15 @@ async function keepStorage() {
     if (d && d.report) report = Object.assign(newReport(), d.report);
     if (!report.rid) report.rid = uid();
     if (d && Array.isArray(d.photos)) {
+      const lost = [];
       for (const p of d.photos) {
         const b = await sget("blobs", p.id);
         if (b && b.full) { blobs.set(p.id, { full: b.full, thumb: b.thumb || b.full, url: URL.createObjectURL(b.thumb || b.full) }); photos.push(p); }
+        else lost.push(p);
       }
+      noteLost(lost);   // v1.3.2: say so, and keep the tags to bring back when the photo is added again
     }
-  } catch (e) {}
+  } catch (e) { errLog(e.message, "boot draft"); }
   $$(".rfipre").forEach(x => x.textContent = CFG.rfiPrefix);
   await dwgLoad();
   try { await archLoad(); await archPrune(); } catch (e) {}   // v1.3.1: past reports kept 30 days
@@ -7534,7 +7748,7 @@ $("#btn-theme").addEventListener("click", () => {
 /* v1.3.1: "New version ready" bar. The app is updated when it is opened with signal; a phone that keeps the app open
    for days would not notice. Every 30 minutes (and when the app comes back to the screen) it reads sw.js, which names
    the newest version's cache; when that differs from this copy's, a bar offers Reload. */
-const APP_CACHE = "wp12sdr-v19";
+const APP_CACHE = "wp12sdr-v20";
 let updLast = 0;
 async function checkUpdate(force) {
   if (IN_CLAUDE || !navigator.onLine || location.protocol === "file:") return;

@@ -95,12 +95,12 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 @media print{.top,nav.side,aside.toc,.pn,footer .no-print{display:none}.layout{display:block}body{background:#fff}}
 </style></head><body>
 <header class="top"><button class="btn menu" id="menu" type="button" aria-label="Menu">☰</button>
-<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.1</span><span class="sp"></span>
+<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.2</span><span class="sp"></span>
 <input type="search" id="q" style="flex:0 1 auto" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off"><div id="res"></div>
 <button class="btn" id="theme" type="button" aria-label="Light or dark">◐</button><a class="btn acc hide-s" href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></header>
-<div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p" href="user-guide.html">User guide</a><a class="p on" href="roadmap.html">Roadmap</a><ol><li><a href="#where-we-are-version-130-the-stable-release">Where we are: version 1.3.0, the stable release</a></li><li><a href="#rollout-nov-dec-2026">Rollout, Nov – Dec 2026</a></li><li><a href="#how-feedback-is-handled">How feedback is handled</a></li><li><a href="#version-14-planned">Version 1.4: planned</a></li><li><a href="#later">Later</a></li></ol><a class="p" href="changelog.html">What changed</a><a class="p" href="news.html">News</a><a class="p" href="licences.html">Licences</a></nav>
+<div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p" href="user-guide.html">User guide</a><a class="p on" href="roadmap.html">Roadmap</a><ol><li><a href="#where-we-are-version-13-the-stable-release">Where we are: version 1.3, the stable release</a></li><li><a href="#rollout-nov-dec-2026">Rollout, Nov – Dec 2026</a></li><li><a href="#how-feedback-is-handled">How feedback is handled</a></li><li><a href="#version-14-chosen-at-the-one-month-review">Version 1.4: chosen at the one-month review</a></li><li><a href="#version-15-the-new-main-screen">Version 1.5: the new main screen</a></li><li><a href="#later">Later</a></li></ol><a class="p" href="changelog.html">What changed</a><a class="p" href="news.html">News</a><a class="p" href="licences.html">Licences</a></nav>
 <main><article><h1>Roadmap</h1><p class=lead>What is planned and what is being tried</p><p>Plan for the WP12 Site Photo Report after the pilot: the stable release, the rollout to all CST, WPC and SOR site staff, and what comes next. Dates are targets and may move; changes are noted in the <a href="changelog.html">change log</a>.</p>
-<h2 id="where-we-are-version-130-the-stable-release">Where we are: version 1.3.0, the stable release</h2>
+<h2 id="where-we-are-version-13-the-stable-release">Where we are: version 1.3, the stable release</h2>
 <p>The pilot ran from 12 October to 13 November 2026 on versions 1.2.3 to 1.2.8 and was judged successful (<a href="news-2026-11-13-pilot-results.html">the pilot in numbers</a>). Version 1.3.0 closes it:</p>
 <ul>
 <li>the features tried during the pilot are part of the app; the <em>Experimental</em> labels are gone, and Setup → <strong>Optional features</strong> hides the ones a person does not use;</li>
@@ -109,6 +109,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </ul>
 <p>From 1.3.0 the app is maintained as a stable release: fixes come as 1.3.1, 1.3.2 …; new features wait for 1.4.</p>
 <p><strong>Version 1.3.1</strong> (15 Nov 2026) answers the first requests after the pilot: report from selected photos, open a past report again to correct it (same ref. no., <em>Rev. 2</em>; reports kept on the phone for 30 days), back up and restore everything to one file, rotate a photo, and a GPS overhaul (a GPS chip on the main screen, chainage filled in only for a ±30 m fix, a GPS test screen, <em>Use my location now</em>, date and GPS written into saved photos). Details: <a href="news-2026-11-15-version-1-3-1.html">Version 1.3.1</a>.</p>
+<p><strong>Version 1.3.2</strong> (1 Dec 2026) is a safety and maintenance update with no new screens: Save &amp; share no longer gets stuck on <em>Saving a copy…</em> on Android, iPhone users are asked to add the app to the Home Screen (so the phone does not clear its data), the app warns when its space runs low or a photo's picture has gone missing (and brings its tags back when the photo is added again), a year-end backup reminder, an error list on the phone that <em>Send feedback</em> carries, messages that no longer cover buttons, and larger buttons. Behind the scenes: one command runs every check, GitHub checks the published app after each upload, and the libraries inside the app were reviewed. Details: <a href="news-2026-11-29-version-1-3-2.html">Version 1.3.2</a>.</p>
 <h2 id="rollout-nov-dec-2026">Rollout, Nov – Dec 2026</h2>
 <div class="tw"><table>
 <thead>
@@ -141,7 +142,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <tr>
 <td>4. One-month review</td>
 <td>Fri 11 Dec 2026</td>
-<td>Feedback gathered; the 1.4 list confirmed</td>
+<td>Feedback gathered (each team is asked three short questions beforehand); the teams choose what goes into 1.4 from the list below</td>
 <td>List agreed</td>
 </tr>
 </tbody>
@@ -173,8 +174,45 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </tr>
 </tbody>
 </table></div>
-<h2 id="version-14-planned">Version 1.4: planned</h2>
-<p>Version 1.4 is the first feature release after go-live. Each item is built behind a switch, tried with a few users first, and only then made the default. The details, with a picture of each, are in the post <a href="news-2026-11-12-whats-next-1-4.html">What's coming in version 1.4</a>.</p>
+<h2 id="version-14-chosen-at-the-one-month-review">Version 1.4: chosen at the one-month review</h2>
+<p>Version 1.4 is the first feature release after go-live. What goes in is chosen with the teams at the review on 11 December, from the list below and from what users ask for. Each feature is built behind a switch, tried with a few users first, and only then made the default. Pictures of each are in the post <a href="news-2026-11-12-whats-next-1-4.html">What's coming in version 1.4</a>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Candidate</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Favourite activities</td>
+<td>The activities a person uses most sit at the top of the activity list</td>
+</tr>
+<tr>
+<td>Report type and subject</td>
+<td><em>Daily progress</em>, <em>Inspection</em>, <em>Site observation</em> or <em>Site visit</em>, plus an optional subject (e.g. <em>Bored piling</em>), in the PDF title and file name</td>
+</tr>
+<tr>
+<td>Register filters and weekly summary</td>
+<td>Filter the Register by chainage range, zone, activity or status, and make a one-page weekly summary</td>
+</tr>
+<tr>
+<td>First-run setup</td>
+<td>Three short steps the first time the app opens: team, name and initials, caption language</td>
+</tr>
+<tr>
+<td>Photo mark-up and crop</td>
+<td>Crop, and draw an arrow, a circle or a short note on a photo, to point at the defect or item (rotate came early, in 1.3.1)</td>
+</tr>
+<tr>
+<td>Cover page (optional)</td>
+<td>A first page with the preparer, a contents list, a summary and the report record QR code</td>
+</tr>
+</tbody>
+</table></div>
+<p>Maintenance in 1.4: the PDF library (jsPDF) is updated to its current version, with every PDF layout drawn and compared before and after (see the library review in DEVELOPING.md).</p>
+<h2 id="version-15-the-new-main-screen">Version 1.5: the new main screen</h2>
+<p>The larger change waits until people are settled with 1.4, so it can be tried on a stable app:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -190,30 +228,6 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <tr>
 <td>RFI tab</td>
 <td>Everything about inspections in one place: Today's RFIs, the RFI inspection list, request tickets and the RFI photo records</td>
-</tr>
-<tr>
-<td>Photo mark-up and crop</td>
-<td>Crop, and draw an arrow, a circle or a short note on a photo, to point at the defect or item (rotate came early, in 1.3.1)</td>
-</tr>
-<tr>
-<td>Favourite activities</td>
-<td>The activities a person uses most sit at the top of the activity list</td>
-</tr>
-<tr>
-<td>Report type and subject</td>
-<td><em>Daily progress</em>, <em>Inspection</em>, <em>Site observation</em> or <em>Site visit</em>, plus an optional subject (e.g. <em>Bored piling</em>), in the PDF title and file name</td>
-</tr>
-<tr>
-<td>Cover page (optional)</td>
-<td>A first page with the preparer, a contents list, a summary and the report record QR code</td>
-</tr>
-<tr>
-<td>Register filters and weekly summary</td>
-<td>Filter the Register by chainage range, zone, activity or status, and make a one-page weekly summary</td>
-</tr>
-<tr>
-<td>First-run setup</td>
-<td>Three short steps the first time the app opens: team, name and initials, caption language</td>
 </tr>
 </tbody>
 </table></div>
@@ -275,7 +289,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </table></div>
 <div class="pn"><a href="user-guide.html"><small>Previous</small><b>User guide</b></a><a href="changelog.html"><small>Next</small><b>What changed</b></a></div>
 <footer><span>Made by WPN.</span><span><a href="licences.html">Licences</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr">Repository</a> · <a href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></span></footer></article></main>
-<aside class="toc"><b>On this page</b><a href="#where-we-are-version-130-the-stable-release">Where we are: version 1.3.0, the stable release</a><a href="#rollout-nov-dec-2026">Rollout, Nov – Dec 2026</a><a href="#how-feedback-is-handled">How feedback is handled</a><a href="#version-14-planned">Version 1.4: planned</a><a href="#later">Later</a></aside></div><script>
+<aside class="toc"><b>On this page</b><a href="#where-we-are-version-13-the-stable-release">Where we are: version 1.3, the stable release</a><a href="#rollout-nov-dec-2026">Rollout, Nov – Dec 2026</a><a href="#how-feedback-is-handled">How feedback is handled</a><a href="#version-14-chosen-at-the-one-month-review">Version 1.4: chosen at the one-month review</a><a href="#version-15-the-new-main-screen">Version 1.5: the new main screen</a><a href="#later">Later</a></aside></div><script>
 (function(){
 var d=document,b=d.body,r=d.documentElement;
 try{var t=localStorage.getItem('wp12doc-theme');if(t)r.setAttribute('data-theme',t)}catch(e){}

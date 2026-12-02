@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 @media print{.top,nav.side,aside.toc,.pn,footer .no-print{display:none}.layout{display:block}body{background:#fff}}
 </style></head><body>
 <header class="top"><button class="btn menu" id="menu" type="button" aria-label="Menu">☰</button>
-<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.1</span><span class="sp"></span>
+<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.2</span><span class="sp"></span>
 <input type="search" id="q" style="flex:0 1 auto" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off"><div id="res"></div>
 <button class="btn" id="theme" type="button" aria-label="Light or dark">◐</button><a class="btn acc hide-s" href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></header>
 <div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p on" href="index.html">Home</a><ol><li><a href="#what-it-is-for">What it is for</a></li><li><a href="#what-it-does">What it does</a></li><li><a href="#getting-started">Getting started</a></li><li><a href="#daily-use">Daily use</a></li><li><a href="#records-and-data">Records and data</a></li><li><a href="#accuracy-notes">Accuracy notes</a></li><li><a href="#updating-the-setup">Updating the setup</a></li><li><a href="#using-it-on-other-work-packages">Using it on other work packages</a></li><li><a href="#user-guide-version-history-and-roadmap">User guide, version history and roadmap</a></li><li><a href="#files">Files</a></li><li><a href="#ringkasan-bm">Ringkasan (BM)</a></li></ol><a class="p" href="user-guide.html">User guide</a><a class="p" href="roadmap.html">Roadmap</a><a class="p" href="changelog.html">What changed</a><a class="p" href="news.html">News</a><a class="p" href="licences.html">Licences</a></nav>
@@ -296,11 +296,15 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </tr>
 <tr>
 <td><strong>Works offline</strong></td>
-<td>Once opened, it works without signal on site. Drafts are kept if the phone closes the browser. The app asks the browser to keep its data.</td>
+<td>Once opened, it works without signal on site. Drafts are kept if the phone closes the browser. The app asks the browser to keep its data, warns when its space runs low or a photo's picture has gone missing, and asks iPhone users to add it to the Home Screen.</td>
 </tr>
 <tr>
 <td><strong>Back up everything</strong></td>
 <td>Setup → <strong>Back up everything</strong> saves the draft, photos, Register, kept reports, RFI lists, drawings and settings in one ZIP file; <strong>Restore from a backup file</strong> brings them back on the same or a new phone. A weekly reminder offers it.</td>
+</tr>
+<tr>
+<td><strong>Problems found quickly</strong></td>
+<td>The app keeps a list of errors on the phone; <em>Send feedback on WhatsApp</em> adds the latest ones to the message. Nothing is sent unless the user sends it.</td>
 </tr>
 <tr>
 <td><strong>Feedback</strong></td>
@@ -314,7 +318,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <ol>
 <li>Open <a href="https://cstwp12-admin.github.io/wp12-sdr/">cstwp12-admin.github.io/wp12-sdr</a> on your phone.</li>
 <li>Add it to the home screen:
-   - <strong>iPhone (Safari):</strong> Share → <em>Add to Home Screen</em>
+   - <strong>iPhone (Safari):</strong> Share → <em>Add to Home Screen</em>. Do this on every iPhone: the browser on an iPhone can clear a website's data when it is not opened for 7 days; a Home Screen app is kept
    - <strong>Android (Chrome):</strong> menu ⋮ → <em>Install app</em> or <em>Add to home screen</em></li>
 <li>Open it from the home screen icon. The project setup (logos, zones, activity list, structures and centreline) loads by itself.</li>
 <li>In <strong>Report details</strong>, choose your team (CST, WPC or SOR) and enter your name and designation. These are remembered.</li>

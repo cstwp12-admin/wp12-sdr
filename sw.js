@@ -1,4 +1,4 @@
-const C="wp12sdr-v19";
+const C="wp12sdr-v20";
 const PRE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","jsqr.min.js","pdfjs.min.js","pdfjs.worker.min.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PRE).then(()=>c.add("heic2any.min.js").catch(()=>0))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("wp12sdr-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
