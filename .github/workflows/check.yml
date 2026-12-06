@@ -1,0 +1,25 @@
+# v1.3.2: after every upload to main, GitHub runs a quick check of the published app (about 2 minutes).
+# Result: a green tick or a red cross beside the commit (Code tab), and under the Actions tab.
+# It only reads the files; it changes nothing on the site.
+name: Check the app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the test browser
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Check the published app
+        run: python .github/smoke.py
