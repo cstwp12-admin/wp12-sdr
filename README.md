@@ -8,7 +8,7 @@ Take or add the day's photos, tag each one with the activity (BQ item), chainage
 
 **Open the app:** [cstwp12-admin.github.io/wp12-sdr](https://cstwp12-admin.github.io/wp12-sdr/) **New to the app?** Read the [user guide](GUIDE.md).
 
-**Status:** version 1.4.0 (6 Dec 2026), the first feature release after the stable release 1.3.0.
+**Status:** version 1.4.1 (6 Dec 2026), the first feature release after the stable release 1.3.0.
 
 **News:** [Version 1.4: the fuller activity list, favourites, Google Earth and coverage](posts/2026-12-06-version-1-4.md) · [The pilot in numbers: report card](posts/2026-11-13-pilot-results.md) · [What's coming in version 1.4](posts/2026-11-12-whats-next-1-4.md) · [From site photos to an RFI photo record: a worked example](posts/2026-10-22-rfi-photo-records.md) · [Effective daily reporting with the app (v1.2.5)](posts/2026-10-13-effective-daily-reporting.md) · [The pilot starts on 13 October](posts/2026-10-12-pilot-starts.md)
 

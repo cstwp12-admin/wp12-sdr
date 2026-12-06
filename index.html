@@ -1481,7 +1481,7 @@ window.addEventListener("unhandledrejection", e => {
 });
 "use strict";
 /* ============ WP12 Site Photo Report ============ */
-const APP_VERSION = "1.4.0 (6 Dec 2026)";
+const APP_VERSION = "1.4.1 (6 Dec 2026)";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -3971,7 +3971,7 @@ async function pdfPhotos(k, items, title, cells, onProg, intro) {
       doc.setFont("helvetica", "normal"); doc.setFontSize(6.8 * zc); doc.setTextColor(...PC.muted); doc.text(T(kk), tx, ty);
       doc.setFontSize(7.6 * zc); doc.setTextColor(...PC.ink); doc.setFont("helvetica", kk === locL || kk === lab("status", fl) ? "bold" : "normal");
       doc.text(shown, tx + kw, ty, { lineHeightFactor: 1.15 });
-      if (kk === locL) pdfMapLink(doc, p, tx + kw + doc.getTextWidth(shown[0] || "") + 2, ty, tx + tw, zc);
+      if (kk === locL) pdfMapLink(doc, p, tx + kw + doc.getTextWidth(shown[0] || "") + 2, ty, tx + tw, zc, fl);
       ty += shown.length * lh + 0.5;
     }
   }
@@ -4125,8 +4125,8 @@ async function buildPDF(lang, withSummary, onProg) {
    the ROW after LAP Tambahan 2 (CFG.row), bridges, culverts and a numbered dot for each photo. Optional small
    map in each photo's caption box at 1 and 2 per page (settings.mapMini), optional OpenStreetMap background
    (settings.mapBg) and Google Maps links (settings.mapLink). The map and the alignment diagram are separate ticks. */
-Object.assign(L.en, { mptitle: "PHOTO LOCATIONS ON THE MAP", mpkey: "Key map", mpgps: "Photo (GPS position)", mpch: "Photo (at its chainage)", mprow: "ROW", mpbr: "Bridge", mpcul: "Culvert", mpnone: "{n} photo{s} without a position not shown", mpsrc: "ROW after LAP Tambahan 2. Positions from the photo GPS, or the chainage on the centreline.", mpbg: "Background © OpenStreetMap contributors (openstreetmap.org/copyright).", mplink: "Google Maps" });
-Object.assign(L.bm, { mptitle: "LOKASI FOTO DI PETA", mpkey: "Peta kunci", mpgps: "Foto (kedudukan GPS)", mpch: "Foto (pada rantaian)", mprow: "ROW", mpbr: "Jambatan", mpcul: "Pembetung", mpnone: "{n} foto tanpa kedudukan tidak ditunjukkan", mpsrc: "ROW selepas LAP Tambahan 2. Kedudukan daripada GPS foto, atau rantaian pada garis tengah.", mpbg: "Latar © penyumbang OpenStreetMap (openstreetmap.org/copyright).", mplink: "Google Maps" });
+Object.assign(L.en, { mptitle: "PHOTO LOCATIONS ON THE MAP", mpkey: "Key map", mpgps: "Photo (GPS position)", mpch: "Photo (at its chainage)", mprow: "ROW", mpbr: "Bridge", mpcul: "Culvert", mpnone: "{n} photo{s} without a position not shown", mpsrc: "ROW after LAP Tambahan 2. Positions from the photo GPS, or the chainage on the centreline.", mpbg: "Background © OpenStreetMap contributors (openstreetmap.org/copyright).", mplink: "Google Maps", mpsat: "Satellite", mpfix: "{n} photo GPS position{s} outside the ROW or away from the tagged chainage placed at the chainage." });
+Object.assign(L.bm, { mptitle: "LOKASI FOTO DI PETA", mpkey: "Peta kunci", mpgps: "Foto (kedudukan GPS)", mpch: "Foto (pada rantaian)", mprow: "ROW", mpbr: "Jambatan", mpcul: "Pembetung", mpnone: "{n} foto tanpa kedudukan tidak ditunjukkan", mpsrc: "ROW selepas LAP Tambahan 2. Kedudukan daripada GPS foto, atau rantaian pada garis tengah.", mpbg: "Latar © penyumbang OpenStreetMap (openstreetmap.org/copyright).", mplink: "Google Maps", mpsat: "Satelit", mpfix: "{n} kedudukan GPS foto di luar ROW atau jauh daripada rantaian yang ditanda diletakkan pada rantaian." });
 function mapOn() { return settings.map === true && !!CL; }
 function mapMiniOn() { return !!CL && settings.mapMini === true; }
 // local metres, north up (the same projection as the centreline)
@@ -4134,12 +4134,41 @@ function mxy(lon, lat) { return [(lon - CL.lon0) * CL.kx, (lat - CL.lat0) * CL.k
 function clXY() { return CL.xy.map(([x, y]) => [x, y]); }
 function rowXY(side) { const r = CFG.row && CFG.row[side]; return Array.isArray(r) ? r.map(p => mxy(p[0], p[1])) : []; }
 function chXY(ch, off = 0) { const ll = pointAt(ch, off); return ll ? mxy(ll.lon, ll.lat) : null; }
-// where a photo was taken: its GPS when on or near the road, else its chainage (LHS / RHS 15 m off the centreline)
+// where a photo was taken. Phone GPS can be tens of metres out, so the GPS is used only when it is believable:
+// inside the ROW (5 m tolerance; 40 m from the centreline where no ROW line is known) and, when a chainage is
+// tagged, within 50 m of it along the road. Otherwise the photo is placed at its chainage (LHS / RHS 15 m off
+// the centreline), or, with no chainage tagged, at the chainage its GPS gives. `fixed` marks such a photo.
+const POS_ROW_TOL = 5, POS_CH_TOL = 50, POS_NO_ROW = 40;
+function rowOffsetAt(c, side) {
+  const a = chXY(c), r = rowXY(side); if (!a || r.length < 2) return null;
+  let best = Infinity;
+  for (let i = 0; i < r.length - 1; i++) {
+    const [ax, ay] = r[i], [bx, by] = r[i + 1], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1e-9;
+    const t = Math.max(0, Math.min(1, ((a[0] - ax) * dx + (a[1] - ay) * dy) / l2));
+    best = Math.min(best, Math.hypot(a[0] - ax - t * dx, a[1] - ay - t * dy));
+  }
+  return best < 500 ? best : null;
+}
+function sideOff(side) { return side === "LHS" ? 15 : side === "RHS" ? -15 : 0; }
+// ch, side as tagged; gps {lat, lon} or null → { xy, gps: true } | { xy, gps: false, fixed?: true } | null
+function placeXY(ch, side, gps) {
+  const c = parseCH(ch), at = isNaN(c) ? null : chXY(c, sideOff(side));
+  if (gps && isFinite(gps.lat) && isFinite(gps.lon)) {
+    const w = locate(gps.lat, gps.lon);
+    if (w && !w.beyond) {
+      const s = w.side === "LHS" ? "LHS" : "RHS", lim = rowOffsetAt(w.ch, s);
+      const inRow = w.off <= (lim == null ? POS_NO_ROW : lim + POS_ROW_TOL), nearCh = !at || Math.abs(w.ch - c) <= POS_CH_TOL;
+      if (inRow && nearCh) return { xy: mxy(gps.lon, gps.lat), gps: true };
+      if (at) return { xy: at, gps: false, fixed: true };
+      const q = chXY(w.ch, sideOff(w.side)); if (q) return { xy: q, gps: false, fixed: true };
+    }
+  }
+  return at ? { xy: at, gps: false } : null;
+}
 function photoXY(p) {
   if (p.offsite) return null;
-  if (p.gps && isFinite(p.gps.lat) && isFinite(p.gps.lon) && !(p.auto && p.auto.far)) return { xy: mxy(p.gps.lon, p.gps.lat), gps: true };
-  const c = parseCH(p.ch); if (isNaN(c)) return null;
-  const xy = chXY(c, p.side === "LHS" ? 15 : p.side === "RHS" ? -15 : 0); return xy ? { xy, gps: false } : null;
+  const g = p.gps && !(p.auto && p.auto.far) ? p.gps : null;
+  return placeXY(p.ch, p.side, g);
 }
 // Liang–Barsky: the part of a segment inside the box, or null
 function clipSeg(a, b, e) {
@@ -4284,7 +4313,10 @@ async function pdfMapSection(k, y, items) {
   const miss = items.length - items.filter(it => photoXY(it.p)).length;
   if (miss) { doc.setTextColor(...PC.muted); doc.text(T(lab("mpnone", fl).replace("{n}", miss).replace("{s}", miss > 1 ? "s" : "")), M + CW, y + 1, { align: "right" }); }
   y += 4;
-  doc.setFontSize(5.8); doc.setTextColor(...PC.muted); doc.text(T(lab("mpsrc", fl) + (bgD ? " " + lab("mpbg", fl) : "")), M, y + 1); y += 5;
+  const nfix = items.filter(it => { const w = photoXY(it.p); return w && w.fixed; }).length;
+  doc.setFontSize(5.8); doc.setTextColor(...PC.muted); doc.text(T(lab("mpsrc", fl) + (bgD ? " " + lab("mpbg", fl) : "")), M, y + 1); y += 3.2;
+  if (nfix) { doc.text(T(lab("mpfix", fl).replace("{n}", nfix).replace("{s}", nfix > 1 ? "s" : "")), M, y + 1); y += 3.2; }
+  y += 1.8;
   return y;
 }
 // ---- the small map with each photo (v1.4, PDF only, in the caption box at 1 and 2 per page): 400 m around the photo, drawn through a painter in the PDF (mm) and, for the 1.5 phone map, on
@@ -4465,12 +4497,15 @@ function pdfAttr(doc, xr, yb, fs) {
 }
 // a link that opens the photo's spot in Google Maps (no key, nothing loaded: a plain address)
 function mapUrl(p) { const w = photoXY(p); if (!w) return ""; const ll = llOf(w.xy); return `https://www.google.com/maps/search/?api=1&query=${ll.lat.toFixed(6)},${ll.lon.toFixed(6)}`; }
-function pdfMapLink(doc, p, x, ty, xmax, zc) {
-  if (!mapLinkOn()) return; const u = mapUrl(p); if (!u) return;
-  const fs = 6.8 * zc, t = lab("mplink", "en"); doc.setFont("helvetica", "normal"); doc.setFontSize(fs);
-  const w = doc.getTextWidth(t); if (x + w > xmax) return;
-  doc.setTextColor(26, 103, 178); doc.text(t, x, ty); doc.setDrawColor(26, 103, 178); doc.setLineWidth(0.15); doc.line(x, ty + 0.5, x + w, ty + 0.5);
-  doc.link(x, ty - fs * 0.36, w, fs * 0.45, { url: u });
+// the same spot in Google's satellite view (Maps URLs: map_action=map, basemap=satellite)
+function satUrl(p) { const w = photoXY(p); if (!w) return ""; const ll = llOf(w.xy); return `https://www.google.com/maps/@?api=1&map_action=map&center=${ll.lat.toFixed(6)},${ll.lon.toFixed(6)}&zoom=19&basemap=satellite`; }
+function pdfMapLink(doc, p, x, ty, xmax, zc, fl) {
+  if (!mapLinkOn()) return; const u = mapUrl(p), v = satUrl(p); if (!u) return;
+  const fs = 6.8 * zc; doc.setFont("helvetica", "normal"); doc.setFontSize(fs);
+  const one = (t, url) => { const w = doc.getTextWidth(t); if (x + w > xmax) return false;
+    doc.setTextColor(26, 103, 178); doc.text(t, x, ty); doc.setDrawColor(26, 103, 178); doc.setLineWidth(0.15); doc.line(x, ty + 0.5, x + w, ty + 0.5);
+    doc.link(x, ty - fs * 0.36, w, fs * 0.45, { url }); x += w + 2.2; return true; };
+  if (one(lab("mplink", "en"), u)) one(lab("mpsat", fl === "bm" ? "bm" : "en"), v);
 }
 /* ---------- v1.4: optional cover page (Report screen → Add a cover page; settings.cover) ----------
    Page 1: report type and subject, the key figures, a contents list with page numbers (filled in at the end,
@@ -4483,17 +4518,17 @@ function coverOn() { return settings.cover === true; }
 async function pdfCover(k, title, cells) {
   const { doc, M, CW, W, H } = k, T = pdfSafe, lg = k.lang, fl = k.fl;
   let y = pdfPage(k, title, cells) + 8;
-  // title block
-  doc.setFillColor(...PC.ink); doc.rect(M, y, CW, k.subj ? 36 : 28, "F");
-  doc.setFillColor(...PC.acc); doc.rect(M, y, 3, k.subj ? 36 : 28, "F");
+  // the band under the header: the date in full and who prepared it (the title and subject are in the header already)
+  doc.setFillColor(...PC.ink); doc.rect(M, y, CW, 28, "F");
+  doc.setFillColor(...PC.acc); doc.rect(M, y, 3, 28, "F");
   doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold");
-  let fs = 19; doc.setFontSize(fs); const tl = T(title);
+  const longDate = isPeriod() ? dateText() : new Date((report.date || today()) + "T00:00").toLocaleDateString(fl === "bm" ? "ms-MY" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  let fs = 19; doc.setFontSize(fs); const tl = T(longDate);
   while (fs > 11 && doc.getTextWidth(tl) > CW - 16) { fs -= 0.5; doc.setFontSize(fs); }
-  doc.text(doc.splitTextToSize(tl, CW - 16).slice(0, 2), M + 9, y + 11);
-  if (k.subj) { doc.setFontSize(13); doc.setTextColor(255, 180, 138); doc.text(doc.splitTextToSize(T(k.subj), CW - 16)[0], M + 9, y + 21); }
+  doc.text(tl, M + 9, y + 12);
   doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(201, 211, 218);
-  doc.text(T([dateText(), report.team, refFull()].filter(Boolean).join("   ·   ")), M + 9, y + (k.subj ? 30 : 22));
-  y += (k.subj ? 36 : 28) + 7;
+  doc.text(doc.splitTextToSize(T([report.team, [report.name, report.designation].filter(Boolean).join(", "), refFull()].filter(Boolean).join("   ·   ")), CW - 16)[0], M + 9, y + 21);
+  y += 28 + 7;
   // key figures
   const acts = new Map(); let chs = [];
   photos.forEach(p => { actsOf(p).forEach(e => { const n = entryName(e, fl); if (n) acts.set(n, (acts.get(n) || 0) + 1); }); [parseCH(p.ch), parseCH(p.ch2)].forEach(v => { if (!isNaN(v)) chs.push(v); }); });
@@ -8399,10 +8434,11 @@ $("#st-errclear").addEventListener("click", () => { errClear(); renderErrInfo();
 // KML: one pin per photo. A photo with GPS uses it; otherwise its chainage on the centreline (LHS / RHS set 15 m off).
 function kmlEsc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c])); }
 const KML_SIDE = { LHS: 15, RHS: -15 };
+// v1.4.1: the same rule as the PDF maps (placeXY): GPS only when inside the ROW and near the tagged chainage
 function kmlPoint(ch, side, gps) {
-  if (gps && isFinite(gps.lat) && isFinite(gps.lon)) return { lat: gps.lat, lon: gps.lon, src: "GPS" };
-  const c = parseCH(ch); if (!CL || isNaN(c)) return null;
-  const ll = pointAt(c, KML_SIDE[side] || 0); return ll ? { lat: ll.lat, lon: ll.lon, src: "chainage" } : null;
+  if (!CL) return gps && isFinite(gps.lat) && isFinite(gps.lon) ? { lat: gps.lat, lon: gps.lon, src: "GPS" } : null;
+  const w = placeXY(ch, side, gps); if (!w) return null;
+  const ll = llOf(w.xy); return { lat: ll.lat, lon: ll.lon, src: w.gps ? "GPS" : "chainage", fixed: !!w.fixed };
 }
 // pins: [{name, lines: [text], lat, lon, style}]; adds the centreline and the bridges for reference
 function kmlDoc(title, pins) {
@@ -8429,9 +8465,9 @@ function reportPins() {
   const out = [];
   photos.forEach((p, i) => {
     if (p.offsite) return;
-    const pt = kmlPoint(p.ch, p.side, p.gps); if (!pt) return;
+    const pt = kmlPoint(p.ch, p.side, p.gps && !(p.auto && p.auto.far) ? p.gps : null); if (!pt) return;
     out.push({ name: `${i + 1}. ${actName(p, "en") || "Photo"}`, lat: pt.lat, lon: pt.lon, style: pt.src === "GPS" ? "ph" : "pc",
-      lines: [`${reportRef()} · ${dayText(photoDay(p), false)} ${timeStr(p.time)}`, p.ch ? "CH " + normCH(p.ch) + (p.ch2 ? " – " + normCH(p.ch2) : "") + (p.side ? " " + p.side : "") : "", STRUCT.get(p.struct)?.name || "", refFor(p), rfiCode(p) ? "RFI " + CFG.rfiPrefix + rfiCode(p) : "", statusLine(p, "en"), p.rem || "", "Position: " + (pt.src === "GPS" ? "photo GPS" : "chainage on the centreline")] });
+      lines: [`${reportRef()} · ${dayText(photoDay(p), false)} ${timeStr(p.time)}`, p.ch ? "CH " + normCH(p.ch) + (p.ch2 ? " – " + normCH(p.ch2) : "") + (p.side ? " " + p.side : "") : "", STRUCT.get(p.struct)?.name || "", refFor(p), rfiCode(p) ? "RFI " + CFG.rfiPrefix + rfiCode(p) : "", statusLine(p, "en"), p.rem || "", "Position: " + (pt.src === "GPS" ? "photo GPS" : pt.fixed ? "chainage on the centreline (photo GPS outside the ROW or away from the chainage)" : "chainage on the centreline")] });
   });
   return out;
 }
@@ -8661,7 +8697,7 @@ $("#btn-sample").addEventListener("click", async () => {
 });
 
 /* ---------- notices ---------- */
-const WHATS_NEW = "Version 1.4: over 50 more site stages in the activity list, favourite activities (tap ☆), bridges with their chainage ranges, a Google Earth file and a Coverage view in the Register. New options, each off until you choose it: report type and subject, a cover page, a map of photo locations in the PDF, photo mark-up and crop, and Register filters with a weekly summary. Photo pages now fit the photos (1 per page added), maps can have OpenStreetMap streets behind them, and captioned photos have the caption below the photo unless you choose On the photo.";
+const WHATS_NEW = "Version 1.4.1: on the report maps, a photo whose GPS falls outside the ROW or away from its chainage is now placed at its chainage; the cover page no longer repeats the title; and the Google Maps link has a Satellite link beside it. Version 1.4 brought the fuller activity list, favourites, maps, a cover page and mark-up.";
 async function showNotices() {
   const ver = APP_VERSION.split(" ")[0], out = [];
   const existing = settings.seenVersion || settings.setupStamp || settings.name || photos.length;
@@ -8758,7 +8794,7 @@ $("#btn-theme").addEventListener("click", () => {
 /* v1.3.1: "New version ready" bar. The app is updated when it is opened with signal; a phone that keeps the app open
    for days would not notice. Every 30 minutes (and when the app comes back to the screen) it reads sw.js, which names
    the newest version's cache; when that differs from this copy's, a bar offers Reload. */
-const APP_CACHE = "wp12sdr-v21";
+const APP_CACHE = "wp12sdr-v22";
 let updLast = 0;
 async function checkUpdate(force) {
   if (IN_CLAUDE || !navigator.onLine || location.protocol === "file:") return;
