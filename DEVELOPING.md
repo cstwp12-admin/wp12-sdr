@@ -65,8 +65,8 @@ The app uses open-source libraries, kept as files in `src/libs/` (no internet ne
 
 | Library | Version in the app | Used for | State | Decision |
 |---|---|---|---|---|
-| jsPDF | 2.5.1 | Making the PDFs | Newer versions (3.x, 4.x) fix three security issues: two need a crafted image passed to `addImage` (the app passes only the user's own photos, logos and drawings, re-encoded on the phone), one affects only the Node.js server build (not used) | Keep for 1.3.x. Update to the current version in 1.4, with every PDF layout drawn and compared before and after |
-| pdf.js | 3.11.174 (legacy build) | Preview, drawings from PDF, Import PDF | The known issue in versions before 4.2.67 (code run from a crafted PDF font) is blocked by `isEvalSupported: false`, which every call in the app sets | Keep; a newer legacy build when 1.4 updates jsPDF. Any new `getDocument` call must also set `isEvalSupported: false` |
+| jsPDF | 2.5.1 | Making the PDFs | Newer versions (3.x, 4.x) fix three security issues: two need a crafted image passed to `addImage` (the app passes only the user's own photos, logos and drawings, re-encoded on the phone), one affects only the Node.js server build (not used) | Keep for 1.3.x and 1.4.x. Update to the current version in 1.5 (moved from 1.4), with every PDF layout drawn and compared before and after |
+| pdf.js | 3.11.174 (legacy build) | Preview, drawings from PDF, Import PDF | The known issue in versions before 4.2.67 (code run from a crafted PDF font) is blocked by `isEvalSupported: false`, which every call in the app sets | Keep; a newer legacy build when 1.5 updates jsPDF. Any new `getDocument` call must also set `isEvalSupported: false` |
 | JSZip | 3.10.1 | ZIP files, backups, Word files | Current release; no open issue known | Keep |
 | qrcode-generator | 1.4.4 | QR codes | No open issue known | Keep |
 | jsQR | 1.4.0 | Reading QR codes where the phone has no reader of its own | No longer updated by its author; works | Keep. If it ever breaks, phones with a built-in reader (most Android Chrome) still scan; others can paste the link |

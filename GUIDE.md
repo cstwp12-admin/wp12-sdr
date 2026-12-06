@@ -126,8 +126,8 @@ Every photo needs an activity and a location; the other fields are optional and 
 
 | Field | What to enter | Example |
 | --- | --- | --- |
-| **Activity** | Tap the activity box, search in English or BM, or by BQ item no. Tap each activity that applies (they get a tick), then **Done**. QC tests are marked *QC*. Not in the list? Type it under *Not in the list?* and tap **Add**. | *Berm drain – concreting* + *Cube test – G30* |
-| **Structure** | Pick a bridge, culvert or wall. Its drawing chainage fills in; adjust it to the actual position. | *B3 Sg. Taburan Bridge* |
+| **Activity** | Tap the activity box, search in English or BM, or by BQ item no. Tap each activity that applies (they get a tick), then **Done**. QC tests are marked *QC*. Tap **☆** beside the ones you use most: they open first under **★ Favourites** (tap ★ again to remove). Not in the list? Type it under *Not in the list?* and tap **Add**. | *Berm drain – concreting* + *Cube test – G30* |
+| **Structure** | Pick a bridge, culvert or wall. Its drawing chainage fills in; adjust it to the actual position. Bridges show their start and end chainage; when a typed or GPS chainage falls on a bridge, the card offers **Set as the structure**, so that bridge's own BQ items print. | *B3 Sg. Taburan Bridge* |
 | **On the alignment / Elsewhere** | Leave *On the alignment* for work on the road. For a photo at the site laboratory, a third-party laboratory, a factory, a precast yard or another site, tap **Elsewhere** and type the place; the place is printed instead of a chainage and is remembered for next time. | *Site laboratory WP12* |
 | **Chainage** | Check the GPS chainage, or type it. For a stretch of work, tap **+ Chainage to** and type the end chainage; **× Remove** takes the range off. | *70+120*, or *70+120* to *70+300* |
 | **Side** | LHS, RHS, CL or Both. | *RHS* |
@@ -147,6 +147,7 @@ When a photo has its activity and location, tap **Done** at the bottom of its ca
 
 ### Save time when photos share the same tags
 
+- **Mark up and crop** (new in 1.4): tap **✎ Mark up** under the photo. Choose **Arrow** (drag from the tail to the tip), **Circle** (drag across the item), **Note** (type a short note, then tap where it goes) or **Crop** (drag across the part to keep). **Undo** takes off the last mark; **Save** keeps it. The marked-up photo is used in the PDF, the captioned photos, Word and the ZIP, and the card shows *Marked up*. Tap **Mark up** again to change it, or **Back to the original photo** to remove all marks and the crop. Turning the photo after marking it up keeps the marks on the turned photo.
 - **Same as previous** (on each card from photo 2): copies the activity, structure, element, status, RFI no. and remarks from the photo above. A photo with its own GPS chainage keeps it.
 - **Tag several photos at once:** tick **Select** on each photo, tap **Tag selected**, fill in only the fields to change, then **Apply**. Empty fields leave each photo as it is. Drawings and the date taken can be set this way too.
 - **Use my location now:** in *Tag selected*, fills the chainage and side of the selected photos from the phone's position now. Use it on site for photos taken with the phone camera that have no location.
@@ -167,11 +168,19 @@ Tap **Generate report** at the bottom of the screen. The report screen opens wit
    - changing captions or details keeps the same no.;
    - the count is kept on this phone, so after clearing the phone's data, check the no. of a second report on the same day.
 2. **Check before you share.** The box lists photos with no activity or no location. Tap a photo number to go straight to that photo, fix it, then tap **Generate report** again.
-3. **Photos per page.** **2 per page** (the default) gives larger, clearer photos; **4 per page** gives a shorter report. Each choice shows how many pages it makes.
-4. **Summary table.** Leave *Include summary table on page 1* ticked for a list of all photos on the first page.
-5. **Alignment diagram.** Tick *Include alignment diagram* to add a line of the whole alignment on page 1 (see below), with optional structure lines under it.
+The options for the PDF sit in one tinted panel, **1 PDF layout**, apart from **2 Save or share** below it.
+
+3. **Photos per page.** **1 per page** (new in 1.4) for close-ups and defects, **2 per page** (the default) for larger, clearer photos, or **4 per page** for a shorter report. Each choice shows how many pages it makes.
+   - **Fit the layout to the photos** (on unless you untick it, new in 1.4): a report of one photo gets the whole page, a report of two photos at 4 per page uses 2 per page, and two upright (portrait) photos one after the other at 2 per page sit side by side, each as tall as the page allows. A single landscape photo on its own page has its caption straight under it.
+   - Every photo is printed whole: nothing is trimmed, so a photo whose shape differs from its box gets a grey margin.
+4. **Summary table.** Leave *Summary table* ticked for a list of all photos on the first page.
+5. **Alignment diagram.** Tick *Alignment diagram* to add a line of the whole alignment on page 1 (see below), with optional structure lines under it.
+   - **Cover page** (new in 1.4). Tick *Cover page* for a first page with the report type and subject, the number of photos, activities and RFIs, the chainage range, a contents list with page numbers, the activities in the report, a *Prepared by* line (your name, designation, team and the date) and a QR code of the report record. There are no signature boxes: the PDF is shared, not signed (the RFI photo record keeps its own sign-off).
+   - **Map of photo locations** (new in 1.4). Tick *Map of photo locations* for a map on page 1: a small key map of the whole alignment and a larger map of the stretch photographed, with the centreline, the ROW (after LAP Tambahan 2), the bridges, the culverts, chainages and a numbered dot for each photo. A full dot is a photo with its own GPS position; a ring is a photo placed at its chainage on the centreline (15 m to the left or right when LHS or RHS is set). The map and the alignment diagram are separate ticks: use either, or both. Tick *Small map with each photo* for a 400 m map of each photo's spot: the road, the ROW, chainages every 100 m, nearby culverts and bridges, the chainage and side of the photo, a north arrow and a 100 m scale. It sits at the right of the caption box under the photo, never in the photo box; on those pages the caption box is a little taller so long details still fit. It is shown at 1 and 2 per page; at 4 per page it would be too small to read, so the page-1 map with its numbered photos shows where each one is. A long caption is set in slightly smaller type before anything is cut off. The small map is in the PDF only, not on captioned photos.
+   - **Map background** (new in 1.4, shown when the map or the small maps are ticked). **Plain** (the default) or **Streets (OpenStreetMap)**: the key map, the detail map and the small maps get OpenStreetMap streets, rivers and villages behind them, softened so the alignment, ROW and photo dots stay on top, with the credit *© OpenStreetMap contributors*. Streets need internet while the PDF is made; only the tiles for the maps in that PDF are loaded, and nothing is kept for offline use. With no internet, or when the OpenStreetMap server refuses the request (it then sends an *Access blocked* picture, which the app never prints), the PDF is still made with the plain map, and a message says why. Streets work only from the app's web address: a copy of the app opened from a file on a computer is refused by the server. OpenStreetMap shows what volunteers have mapped, mostly the old roads and villages, so our centreline and ROW remain the reference.
+   - **Google Maps link on each location** (new in 1.4, off until ticked). A blue *Google Maps* link after each photo's location, and on each numbered dot of the page-1 map: the reader taps it and Google Maps opens at that spot, where satellite view is one tap away. It is a plain link: nothing is loaded while the PDF is made.
 6. **Location strip on each photo.** *Under the caption* (the default), *Top of the photo* or *Off*. For team CST a second line under it shows the **CST sections** (CST-S1 to CST-S5, one IOW each) as a thin blue-grey line, apart from the project's zone bar above it, with the photo's section highlighted; a photo at a structure is also tagged *CST structures*. Setup → *Project* switches the sections line on or off, and lets you change the sections (names, from and to chainages, and the tag for photos at a structure); **Use project sections** goes back to the project's. Each photo gets a small line of the whole alignment, with its zone shaded and a marker at its chainage, e.g. *CH 70+120 RHS · Zone 3*, in the PDF and on the captioned photos. Photos marked *Elsewhere* show their place instead.
-7. **Drawing pages** (when photos have drawing refs): *Auto*, *1 per page*, *2 per page* or *4 per page* (section 5).
+7. **Drawings** (drawing pages, shown when photos have drawing refs): *Auto*, *1 per page*, *2 per page* or *4 per page* (section 5).
 
 The phone remembers these choices.
 
@@ -189,7 +198,7 @@ Each button makes its file the first time and reuses it after:
 
 - **Preview** (beside the PDF button): the pages in the app before sending them. **Save & share PDF** at the bottom of the preview sends the same file. (The preview downloads its PDF viewer the first time, so do it once with signal.)
 - **Save PDF** saves a copy; **Save & share PDF** saves first, then opens the share menu: pick WhatsApp, then the group. Supported browsers use your selected folder; other browsers request a download to Downloads or Files. Once made, its size shows in the PDF row.
-- **Captioned photos**: each photo with its caption, renamed in order. **Preview** shows them first. *Caption*: **On the photo** (as before) or **Below the photo** (the photo whole, the caption as a table under it). *Show*: tap the parts to leave out or add, e.g. the **photo no.** (off by default), the **team**, **your name**, the BQ / QC ref. or the location strip. The same choices apply to Quick post.
+- **Captioned photos**: each photo with its caption, renamed in order. **Preview** shows them first. *Caption*: **Below the photo** (the default from 1.4: the photo whole, the caption as a table under it) or **On the photo** (a compact band over the bottom of the photo, at most 5 short lines: heading, activity, status and RFI no., remarks cut to one line; the location strip goes under the photo). *Show*: tap the parts to leave out or add, e.g. the **photo no.** (off by default), the **team**, **your name**, the BQ / QC ref. or the location strip. The same choices apply to Quick post.
 - **Copy text**: a short list of activities and chainages to paste with the PDF.
 - **Save Word**: the same report as an editable Word file (.docx), set out like the PDF, saved to the phone (Downloads, or Files on iPhone). Open it in Word or WPS, edit, then send it from there. **Share Word** opens the share menu instead. If nothing appears, tap **Save again** in the bar at the bottom.
 - **Save ZIP**: the PDF, captioned photos, RFI photo records and a CSV photo log, for your own files.
@@ -211,6 +220,10 @@ Both can be switched off or on in Setup → *Share this app*.
 
 <p><img src="guide/stamp.jpg" alt="A captioned photo: date, time, team, chainage, activity, BQ ref, RFI no., drawing, status and the location strip printed on the photo" width="560"></p>
 
+### Report type and subject (optional)
+
+Setup → Optional features → *Ask for a report type and subject*. Report details then has **Report type** (*Daily progress*, *Inspection*, *Site observation* or *Site visit*) and **Subject** (for example *Bored piling at B3*). The PDF title follows the type (*SITE INSPECTION PHOTO REPORT*), the subject is printed under it, and both go into the file name, the Word title, the WhatsApp message and the Register. Leave the type as *Site photo report* for the usual title.
+
 ### Alignment diagram
 
 The diagram shows where the day's photos were taken along the whole alignment. Each marker carries the photo number:
@@ -222,7 +235,7 @@ The diagram shows where the day's photos were taken along the whole alignment. E
 - a line under the diagram gives the chainage range covered, e.g. *Photos from CH 68+800 to 70+200 (Zone 2, Zone 3)*;
 - photos with no chainage, or more than 150 m from the road by GPS, are left out, and a note says how many.
 
-**Structure lines.** Under *Include alignment diagram*, tick **Bridges**, **Pipe culverts**, **Box culverts**, **Junction culverts** and **RS walls** to show each on its own line, with the structure no. at its drawing chainage. Structure positions are indicative.
+**Structure lines.** Under *Alignment diagram*, tick **Bridges**, **Pipe culverts**, **Box culverts**, **Junction culverts** and **RS walls** to show each on its own line, with the structure no. at its drawing chainage. Structure positions are indicative.
 
 <p><img src="guide/diagram.png" alt="Alignment diagram: zone lengths 2.10, 4.00, 3.55 and 5.16 km and the total length above the line, photo markers 1,6 on the line, 5 above and 2–4 below, with bridge and box culvert lines under it" width="720"></p>
 
@@ -238,7 +251,7 @@ Photos with no camera date show a **Date taken** box in orange (section 2); *Che
 
 Saving or sharing a report also logs it in the **Register** (section 7).
 
-The app remembers your **Include summary table on page 1** choice on this device, as it does the photo layout. The **copy button** (two small squares) beside the report reference copies the reference for WhatsApp or file searches; if copying is unavailable, the reference is selected for manual copying.
+The app remembers your **Summary table** choice on this device, as it does the photo layout. The **copy button** (two small squares) beside the report reference copies the reference for WhatsApp or file searches; if copying is unavailable, the reference is selected for manual copying.
 
 <p><img src="guide/pdf-report-options.png" alt="Report output: Copy reference with manual selection fallback, page-layout counts and remembered summary-table choice" width="300"></p>
 
@@ -284,7 +297,7 @@ Add a drawing once; it stays in the drawing library on your phone and can be att
 
 5. **It is attached** to the photo you started from (*Attached*), and listed in the library. Tap **Done**.
 6. **On other photos**, a photo at the same structure, or with a chainage in the drawing's range, shows the drawing as a suggestion (e.g. *+ PNP/002*): one tap attaches it. Otherwise tap **+ Drawing ref** and pick it from the library. **Tag selected** attaches drawings to several photos at once.
-7. **On the report screen**, choose **Drawing pages**: *Auto* (a wide snippet such as a plan takes the full width; two upright snippets such as sections share a row), *1 per page* (each drawing fitted to its own page; a wide drawing gets a landscape page), *2 per page* or *4 per page*.
+7. **On the report screen**, choose the drawing pages under **Drawings**: *Auto* (a wide snippet such as a plan takes the full width; two upright snippets such as sections share a row), *1 per page* (each drawing fitted to its own page; a wide drawing gets a landscape page), *2 per page* or *4 per page*.
 
 **Scan a paper drawing.** Tap **Scan with camera** and take a photo of the sheet. Drag the 4 orange corners onto the corners of the sheet (or of the part you need), tap **Straighten**, then **Enhance**. An A-size sheet is set to its exact shape.
 
@@ -337,7 +350,10 @@ Every report you save or share is logged in the **Register** on your phone, so y
 
 <p><img src="guide/register.png" alt="Register, Photos view: one line per photo with chainage, date, activity, BQ ref, element, RFI no. and status" width="300"></p>
 
-- **Views:** *Reports* (one line per report), *RFIs* (one line per RFI photo record, with the status of its photos) and *Photos* (one line per photo).
+- **Views:** *Reports* (one line per report), *RFIs* (one line per RFI photo record, with the status of its photos), *Photos* (one line per photo) and *Coverage* (the alignment in 200 m boxes, 1 km per row, with the number of photos in each; set From, To and Team to see one week or one team; the longest stretch without a photo is named above).
+- **More filters** (new in 1.4): a chainage range (*CH from*, *CH to*), a zone, an activity group and a status. They apply to every view, the coverage, the Google Earth file and the weekly summary; *Clear filters* takes them off.
+- **Weekly summary (PDF)** (new in 1.4): one PDF for the dates, team and filters chosen (the last 7 days when no dates are set): the coverage of the alignment in 200 m stretches, the activities photographed (photos, days, chainage range and latest status) and the RFI photo records.
+- **Google Earth (KML):** saves a file with a pin for each photo in the current filters (its GPS position, or its chainage on the centreline as a grey pin), with the centreline and bridges. Open it in Google Earth on a phone or laptop. The report screen has the same for one report.
 - **Filters:** date from and to, team, and a search box for activity, chainage, RFI no., structure or name.
 - **Export CSV:** saves the current view as a CSV file that opens in Excel.
 - **Import log (CSV):** adds another person's records. Use the `photo_log.csv` inside their ZIP.
@@ -465,7 +481,7 @@ These features were tried during the pilot and are now part of the app. Each one
 | Feature | Where | Default |
 | --- | --- | --- |
 | Drawings and references | Photo card → *+ Drawing / ref.*; Setup → *Optional features* | Shown |
-| Alignment diagram and structure lines | Report screen → *Include alignment diagram* | Off |
+| Alignment diagram and structure lines | Report screen → *Alignment diagram* | Off |
 | Period report (week or month) | Report details → *Report type* | Daily |
 | Word document (report, RFI photo record, RFI list) | *Save Word* / *Share Word* buttons | – |
 | Scan a document or page | A button beside *Take photo* and a tile in Quick post; Setup → *Optional features* switches it off | On |

@@ -8,9 +8,9 @@ Take or add the day's photos, tag each one with the activity (BQ item), chainage
 
 **Open the app:** [cstwp12-admin.github.io/wp12-sdr](https://cstwp12-admin.github.io/wp12-sdr/) **New to the app?** Read the [user guide](GUIDE.md).
 
-**Status:** version 1.3.0, the first stable release after the October 2026 pilot.
+**Status:** version 1.4.0 (6 Dec 2026), the first feature release after the stable release 1.3.0.
 
-**News:** [The pilot in numbers: report card](posts/2026-11-13-pilot-results.md) · [What's coming in version 1.4](posts/2026-11-12-whats-next-1-4.md) · [From site photos to an RFI photo record: a worked example](posts/2026-10-22-rfi-photo-records.md) · [Effective daily reporting with the app (v1.2.5)](posts/2026-10-13-effective-daily-reporting.md) · [The pilot starts on 13 October](posts/2026-10-12-pilot-starts.md)
+**News:** [Version 1.4: the fuller activity list, favourites, Google Earth and coverage](posts/2026-12-06-version-1-4.md) · [The pilot in numbers: report card](posts/2026-11-13-pilot-results.md) · [What's coming in version 1.4](posts/2026-11-12-whats-next-1-4.md) · [From site photos to an RFI photo record: a worked example](posts/2026-10-22-rfi-photo-records.md) · [Effective daily reporting with the app (v1.2.5)](posts/2026-10-13-effective-daily-reporting.md) · [The pilot starts on 13 October](posts/2026-10-12-pilot-starts.md)
 
 <p>
   <img src="screenshot-app.png" alt="The app on a phone: report details, photo list with GPS chainage and activity" width="280">
@@ -35,7 +35,7 @@ It replaces forwarding loose photos to WhatsApp groups. Those photos are hard to
 
 | | |
 |---|---|
-| **Activity list from the contract BQ** | 143 activities grouped by bill (earthworks, ground treatment, drainage, pavement, bridges, road furniture, ESCP, traffic, safety, QA testing & inspection, weather). Each shows its BQ item no., e.g. *Berm drain – concreting · BQ 9.2.3*. Bridge items show the BQ ref for the selected bridge. Search works in English or BM. |
+| **Activity list from the contract BQ** | 195 activities grouped by bill (earthworks, ground treatment, drainage, pavement, bridges, road furniture, ESCP, traffic, safety, QA testing & inspection, maintenance, weather), checked against the construction drawings so each site stage can be picked (e.g. *Pipe culvert – BRC A6 placing*, *Bored piling – concreting*). Each shows its BQ item no., e.g. *Berm drain – concreting · BQ 9.2.3*. Bridge items show the BQ ref for the selected bridge. Favourites (☆) open first. Search works in English or BM. |
 | **QC tests required by the contract** | 50 quality control tests that are not BQ items: joint sampling, laboratory tests, FDT, coring, plate load, CBR, DCP, spray rate, gradation, cube tests (G20–G50, grout), rebound hammer, RC pipe, geotextile and PVD tests. They are marked **QC** in the list and in the report, e.g. *Cube test – G40 · QC*. |
 | **More than one activity per photo** | A photo can be tagged with several activities, e.g. *Box culvert – concreting* + *Cube test – G30*. Tap each one in the list, then **Done**. |
 | **Chainage from GPS** | Photos with a GPS position get their chainage and side (LHS/RHS) from the WP12 centreline, e.g. *CH 70+000, 20 m RHS*. A **GPS chip** above *Take photo* shows when the position is good and where it falls on the alignment; the chainage is filled in by itself only for a fix of ±30 m or better (a rougher one is offered on the card), and **GPS test** shows the position in site terms with steps to fix a poor one. Chainage can always be typed or adjusted by hand. For a stretch of work, tap **+ Chainage to** beside it, e.g. *CH 70+120 – 70+300*. |
@@ -51,7 +51,7 @@ It replaces forwarding loose photos to WhatsApp groups. Those photos are hard to
 | **Report from selected photos** | Select photos and tap **Report from selected**: the PDF, captioned photos and message use only those, and the other photos stay in the draft. |
 | **Correct a shared report** | Shared reports stay on the phone with their photos for 30 days. **Open again to correct** in the Register reloads one; it is shared again with the same ref. no. and **Rev. 2**. |
 | **Tag many photos at once** | Select several photos and apply the same activity, chainage, side, status, RFI no. or remarks in one step, or **Use my location now** for the chainage. **Same as previous** copies the tags and remarks from the photo above, but keeps a photo's own GPS chainage. |
-| **PDF report** | A4, 2 photos per page (the default) or 4 per page, with logos for each team (an image or a text, e.g. JKR + WPC, or JKR + CST for internal reports), report details, weather, an optional summary table, and a caption under each photo. Captions in English, Bahasa Malaysia, or both. |
+| **PDF report** | A4, 1, 2 (the default) or 4 photos per page, fitted to the number and shape of the photos, with logos for each team (an image or a text, e.g. JKR + WPC, or JKR + CST for internal reports), report details, weather, an optional summary table, and a caption under each photo. Captions in English, Bahasa Malaysia, or both. |
 | **Captioned photos** | Each photo with the date, time, chainage, activity, BQ ref and RFI printed on it, renamed in order (e.g. `20261009_CST_03_CH71+770_Box-culvert-concreting.jpg`). The caption stays with the photo when it is forwarded. *Preview* shows them before sharing; the photo no. (off by default) and team on the first line can be switched on or off. |
 | **Location strip** | A small line of the whole alignment on each photo, with its zone shaded and a marker at its chainage, under the caption (default) or across the top of the photo, in the PDF and on captioned photos. |
 | **Share the app** | Setup shows a QR code of the app's address. Page 1 of every PDF report has a *Get the app* QR code (RFI records and the RFI list: at the end of the last page). |
@@ -95,7 +95,7 @@ It replaces forwarding loose photos to WhatsApp groups. Those photos are hard to
 
 1. **Take photo** at site, or **Add photos** from the gallery afterwards.
 2. For each photo, or for several selected together, choose the **activity** (one or more) and check the **chainage** and **side** (tap **+ Chainage to** for a stretch of work). Add the level or element (e.g. *Berm 3*, *Layer 2*, *P2*), structure, status, RFI no. and remarks where needed.
-3. Tap **Generate report**, check the list of photos still missing an activity or chainage, choose 2 or 4 photos per page and, if wanted, the alignment diagram, then:
+3. Tap **Generate report**, check the list of photos still missing an activity or chainage, choose 1, 2 or 4 photos per page and, if wanted, the alignment diagram, then:
    - **Save PDF** or **Save & share PDF** (the app saves a copy first, then opens the sharing menu; pick WhatsApp and the group);
    - **Share photos**: the captioned photos;
    - **Copy text**: the WhatsApp summary;
@@ -156,7 +156,7 @@ Step-by-step instructions with screenshots are in [GUIDE.md](GUIDE.md); in the a
 | `GUIDE.md`, `guide/` | User guide and its screenshots |
 | `posts/` | News posts: the pilot announcement, how-to posts, what comes next |
 | `CHANGELOG.md` | Revision history |
-| `ROADMAP.md` | Rollout plan, what comes in version 1.4, future features |
+| `ROADMAP.md` | Rollout plan, what came in version 1.4, what comes in 1.5, future features |
 | `TEAM_REGISTER.md`, `Code.gs` | Optional: guide and script for a team register in Google Sheets |
 | `screenshot-*.png` | Pictures used on this page |
 

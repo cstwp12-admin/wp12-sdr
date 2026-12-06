@@ -42,3 +42,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## Fonts
 
 Barlow, Barlow Condensed and IBM Plex Mono are licensed under the SIL Open Font Licence, Version 1.1 (https://openfontlicense.org). The app loads them from Google Fonts and does not copy them into the repository.
+
+## Map background (optional, from 1.4.0)
+
+When *Map background: Streets (OpenStreetMap)* is chosen on the report screen, the PDF maps show map tiles loaded at that moment from the OpenStreetMap tile server. The map data is © OpenStreetMap contributors, available under the Open Database Licence ([copyright and licence](https://www.openstreetmap.org/copyright)); each map carries the credit "© OpenStreetMap contributors". The tiles are not copied into the repository or kept for offline use, as the [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/) requires.
