@@ -95,10 +95,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 @media print{.top,nav.side,aside.toc,.pn,footer .no-print{display:none}.layout{display:block}body{background:#fff}}
 </style></head><body>
 <header class="top"><button class="btn menu" id="menu" type="button" aria-label="Menu">☰</button>
-<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.2</span><span class="sp"></span>
+<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.4.0</span><span class="sp"></span>
 <input type="search" id="q" style="flex:0 1 auto" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off"><div id="res"></div>
 <button class="btn" id="theme" type="button" aria-label="Light or dark">◐</button><a class="btn acc hide-s" href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></header>
-<div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p" href="user-guide.html">User guide</a><a class="p" href="roadmap.html">Roadmap</a><a class="p" href="changelog.html">What changed</a><a class="p" href="news.html">News</a><a class="p on" href="licences.html">Licences</a><ol><li><a href="#notes-on-the-lgpl-parts">Notes on the LGPL parts</a></li><li><a href="#apache-20">Apache-2.0</a></li><li><a href="#mit-licence">MIT licence</a></li><li><a href="#fonts">Fonts</a></li></ol></nav>
+<div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p" href="user-guide.html">User guide</a><a class="p" href="roadmap.html">Roadmap</a><a class="p" href="changelog.html">What changed</a><a class="p" href="news.html">News</a><a class="p on" href="licences.html">Licences</a><ol><li><a href="#notes-on-the-lgpl-parts">Notes on the LGPL parts</a></li><li><a href="#apache-20">Apache-2.0</a></li><li><a href="#mit-licence">MIT licence</a></li><li><a href="#fonts">Fonts</a></li><li><a href="#map-background-optional-from-140">Map background (optional, from 1.4.0)</a></li></ol></nav>
 <main><article><h1>Licences</h1><p class=lead>The open-source parts the app is built on</p><p>WP12 Site Photo Report is made by WPN (see <code>LICENSE</code>). It includes the open-source components below. Each is used under its own licence. The notices stay inside the library files themselves (<code>src/libs/</code>, and the copies the build publishes), and this file lists them in one place. The same list is in the app: Setup → About and licences.</p>
 <div class="tw"><table>
 <thead>
@@ -196,9 +196,11 @@ THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRES
 </code></pre>
 <h2 id="fonts">Fonts</h2>
 <p>Barlow, Barlow Condensed and IBM Plex Mono are licensed under the SIL Open Font Licence, Version 1.1 (https://openfontlicense.org). The app loads them from Google Fonts and does not copy them into the repository.</p>
+<h2 id="map-background-optional-from-140">Map background (optional, from 1.4.0)</h2>
+<p>When <em>Map background: Streets (OpenStreetMap)</em> is chosen on the report screen, the PDF maps show map tiles loaded at that moment from the OpenStreetMap tile server. The map data is © OpenStreetMap contributors, available under the Open Database Licence (<a href="https://www.openstreetmap.org/copyright">copyright and licence</a>); each map carries the credit "© OpenStreetMap contributors". The tiles are not copied into the repository or kept for offline use, as the <a href="https://operations.osmfoundation.org/policies/tiles/">OpenStreetMap tile usage policy</a> requires.</p>
 <div class="pn"><a href="news.html"><small>Previous</small><b>News</b></a><span></span></div>
 <footer><span>Made by WPN.</span><span><a href="licences.html">Licences</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr">Repository</a> · <a href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></span></footer></article></main>
-<aside class="toc"><b>On this page</b><a href="#notes-on-the-lgpl-parts">Notes on the LGPL parts</a><a href="#apache-20">Apache-2.0</a><a href="#mit-licence">MIT licence</a><a href="#fonts">Fonts</a></aside></div><script>
+<aside class="toc"><b>On this page</b><a href="#notes-on-the-lgpl-parts">Notes on the LGPL parts</a><a href="#apache-20">Apache-2.0</a><a href="#mit-licence">MIT licence</a><a href="#fonts">Fonts</a><a href="#map-background-optional-from-140">Map background (optional, from 1.4.0)</a></aside></div><script>
 (function(){
 var d=document,b=d.body,r=d.documentElement;
 try{var t=localStorage.getItem('wp12doc-theme');if(t)r.setAttribute('data-theme',t)}catch(e){}

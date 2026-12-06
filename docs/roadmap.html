@@ -95,10 +95,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 @media print{.top,nav.side,aside.toc,.pn,footer .no-print{display:none}.layout{display:block}body{background:#fff}}
 </style></head><body>
 <header class="top"><button class="btn menu" id="menu" type="button" aria-label="Menu">☰</button>
-<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.2</span><span class="sp"></span>
+<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.4.0</span><span class="sp"></span>
 <input type="search" id="q" style="flex:0 1 auto" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off"><div id="res"></div>
 <button class="btn" id="theme" type="button" aria-label="Light or dark">◐</button><a class="btn acc hide-s" href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></header>
-<div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p" href="user-guide.html">User guide</a><a class="p on" href="roadmap.html">Roadmap</a><ol><li><a href="#where-we-are-version-13-the-stable-release">Where we are: version 1.3, the stable release</a></li><li><a href="#rollout-nov-dec-2026">Rollout, Nov – Dec 2026</a></li><li><a href="#how-feedback-is-handled">How feedback is handled</a></li><li><a href="#version-14-chosen-at-the-one-month-review">Version 1.4: chosen at the one-month review</a></li><li><a href="#version-15-the-new-main-screen">Version 1.5: the new main screen</a></li><li><a href="#later">Later</a></li></ol><a class="p" href="changelog.html">What changed</a><a class="p" href="news.html">News</a><a class="p" href="licences.html">Licences</a></nav>
+<div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p" href="user-guide.html">User guide</a><a class="p on" href="roadmap.html">Roadmap</a><ol><li><a href="#where-we-are-version-13-the-stable-release">Where we are: version 1.3, the stable release</a></li><li><a href="#rollout-nov-dec-2026">Rollout, Nov – Dec 2026</a></li><li><a href="#how-feedback-is-handled">How feedback is handled</a></li><li><a href="#version-14-activity-list-favourites-maps">Version 1.4: activity list, favourites, maps</a></li><li><a href="#version-15-the-new-main-screen-and-the-map-on-the-phone">Version 1.5: the new main screen and the map on the phone</a></li><li><a href="#later">Later</a></li></ol><a class="p" href="changelog.html">What changed</a><a class="p" href="news.html">News</a><a class="p" href="licences.html">Licences</a></nav>
 <main><article><h1>Roadmap</h1><p class=lead>What is planned and what is being tried</p><p>Plan for the WP12 Site Photo Report after the pilot: the stable release, the rollout to all CST, WPC and SOR site staff, and what comes next. Dates are targets and may move; changes are noted in the <a href="changelog.html">change log</a>.</p>
 <h2 id="where-we-are-version-13-the-stable-release">Where we are: version 1.3, the stable release</h2>
 <p>The pilot ran from 12 October to 13 November 2026 on versions 1.2.3 to 1.2.8 and was judged successful (<a href="news-2026-11-13-pilot-results.html">the pilot in numbers</a>). Version 1.3.0 closes it:</p>
@@ -142,8 +142,8 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <tr>
 <td>4. One-month review</td>
 <td>Fri 11 Dec 2026</td>
-<td>Feedback gathered (each team is asked three short questions beforehand); the teams choose what goes into 1.4 from the list below</td>
-<td>List agreed</td>
+<td>Feedback gathered on 1.4 (each team is asked three short questions beforehand); what the RFI tab and the map in 1.5 should show first</td>
+<td>Priorities for 1.5 agreed</td>
 </tr>
 </tbody>
 </table></div>
@@ -174,45 +174,76 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </tr>
 </tbody>
 </table></div>
-<h2 id="version-14-chosen-at-the-one-month-review">Version 1.4: chosen at the one-month review</h2>
-<p>Version 1.4 is the first feature release after go-live. What goes in is chosen with the teams at the review on 11 December, from the list below and from what users ask for. Each feature is built behind a switch, tried with a few users first, and only then made the default. Pictures of each are in the post <a href="news-2026-11-12-whats-next-1-4.html">What's coming in version 1.4</a>.</p>
+<h2 id="version-14-activity-list-favourites-maps">Version 1.4: activity list, favourites, maps</h2>
+<p><strong>Version 1.4.0</strong> (Dec 2026) is the first feature release after go-live. The five new report options are off until a person chooses them. Photo pages now fit the photos, and captioned photos have the caption below the photo by default:</p>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Candidate</th>
+<th>Change</th>
 <th>What it gives</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>Revised activity list</td>
+<td>245 activities (193 before), checked against the BQ and the construction drawings. Stages that one BQ item lumps together are now separate: pipe culvert lean concrete, BRC A6 and bedding concreting (DR-DET-009); box culvert base, walls and top slab; culvert inlet and outlet; R&R; pile embankment; soil nailing and horizontal drains; reinforced soil wall (5 stages) and rock toe; bored piling (boring, casing, cage, concreting, cut-off); abutment, bearing plinth, pier and crosshead; precast beam casting and stressing; deck; reno mattress and gabion; street lighting. Site stages the BQ does not itemise are added too (the giant segmental box culvert C19 cast in situ, abutment backfill, compaction trial). A new <em>Maintenance (Bill 4)</em> group. Existing activities keep their IDs, so old photos and Register lines stay correct</td>
+</tr>
+<tr>
 <td>Favourite activities</td>
-<td>The activities a person uses most sit at the top of the activity list</td>
+<td>Tap ☆ beside an activity; <em>★ Favourites</em> opens first in the activity list</td>
 </tr>
 <tr>
-<td>Report type and subject</td>
-<td><em>Daily progress</em>, <em>Inspection</em>, <em>Site observation</em> or <em>Site visit</em>, plus an optional subject (e.g. <em>Bored piling</em>), in the PDF title and file name</td>
+<td>Bridges</td>
+<td>Start and end chainage of each bridge from the GA drawings; a photo whose chainage is on a bridge offers to set it as the structure, so that bridge's BQ items print. The fourth bridge is <em>Sg. Taringai / Mandawang</em></td>
 </tr>
 <tr>
-<td>Register filters and weekly summary</td>
-<td>Filter the Register by chainage range, zone, activity or status, and make a one-page weekly summary</td>
+<td>Google Earth (KML)</td>
+<td>From the report screen and the Register: a pin for each photo (GPS position, or its chainage on the centreline) with the centreline and bridges</td>
 </tr>
 <tr>
-<td>First-run setup</td>
-<td>Three short steps the first time the app opens: team, name and initials, caption language</td>
+<td>Coverage</td>
+<td>Register → <em>Coverage</em>: the alignment in 200 m boxes, with the number of photos in each for the dates and team chosen, and the longest stretch without a photo</td>
 </tr>
 <tr>
-<td>Photo mark-up and crop</td>
-<td>Crop, and draw an arrow, a circle or a short note on a photo, to point at the defect or item (rotate came early, in 1.3.1)</td>
+<td>Report type and subject (optional)</td>
+<td><em>Daily progress</em>, <em>Inspection</em>, <em>Site observation</em> or <em>Site visit</em>, plus a subject (e.g. <em>Bored piling at B3</em>), in the PDF title and file name (Setup → Optional features)</td>
 </tr>
 <tr>
 <td>Cover page (optional)</td>
-<td>A first page with the preparer, a contents list, a summary and the report record QR code</td>
+<td>A first page with the preparer, key figures, a contents list, the activities, a Prepared by line and the report record QR code (no signature boxes)</td>
+</tr>
+<tr>
+<td>Map of photo locations in the PDF (optional)</td>
+<td>Page 1 shows a key map of the alignment and a map of the stretch photographed, with the ROW after LAP Tambahan 2, bridges, culverts and numbered photo dots; optionally a small 400 m map in each photo's caption box. The map and the line diagram are separate ticks: either one, or both</td>
+</tr>
+<tr>
+<td>Photo mark-up and crop</td>
+<td>Crop, and draw an arrow, a circle or a short note on a photo to point at the defect or item; the original is kept so it can be undone</td>
+</tr>
+<tr>
+<td>Register filters and weekly summary</td>
+<td>Filter the Register by chainage range, zone, activity group or status, and make a one-page weekly summary PDF</td>
+</tr>
+<tr>
+<td>Photo pages fitted to the photos</td>
+<td><em>1 per page</em> added; one photo gets the whole page, two photos at 4 per page use 2 per page, two upright photos sit side by side; photos are never trimmed. The small map sits in the caption box (1 and 2 per page) and never covers a photo</td>
+</tr>
+<tr>
+<td>Map background and links (optional)</td>
+<td><em>Streets (OpenStreetMap)</em> under the page-1 maps and the small maps when online; a <em>Google Maps</em> link on each photo's location</td>
+</tr>
+<tr>
+<td>Captioned photos</td>
+<td>Caption below the photo by default; <em>On the photo</em> is a short band of at most 5 lines</td>
+</tr>
+<tr>
+<td>GitHub check</td>
+<td>The published app is checked after every upload</td>
 </tr>
 </tbody>
 </table></div>
-<p>Maintenance in 1.4: the PDF library (jsPDF) is updated to its current version, with every PDF layout drawn and compared before and after (see the library review in DEVELOPING.md).</p>
-<h2 id="version-15-the-new-main-screen">Version 1.5: the new main screen</h2>
-<p>The larger change waits until people are settled with 1.4, so it can be tried on a stable app:</p>
+<h2 id="version-15-the-new-main-screen-and-the-map-on-the-phone">Version 1.5: the new main screen and the map on the phone</h2>
+<p>The larger changes wait until people are settled with 1.4, so they can be tried on a stable app:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -223,11 +254,27 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <tbody>
 <tr>
 <td>New main screen with tabs</td>
-<td><em>Report</em>, <em>RFI</em> and <em>Register</em> tabs at the bottom of the screen, so each job has its own place. The classic layout stays available in Setup while people get used to it</td>
+<td><em>Report</em>, <em>RFI</em>, <em>Register</em> and <em>Map</em> tabs at the bottom of the screen, so each job has its own place. The classic layout stays available in Setup while people get used to it</td>
 </tr>
 <tr>
 <td>RFI tab</td>
 <td>Everything about inspections in one place: Today's RFIs, the RFI inspection list, request tickets and the RFI photo records</td>
+</tr>
+<tr>
+<td>Map on the phone</td>
+<td>Photos as dots on the drawn alignment with the ROW and bridges; the nearest structure on the GPS chip; a warning when a photo's position is outside the ROW</td>
+</tr>
+<tr>
+<td>Map background that works offline</td>
+<td>Rivers, villages and existing roads taken once from OpenStreetMap data and built into the app, for the phone map and the PDF maps, with no signal needed</td>
+</tr>
+<tr>
+<td>Camera direction</td>
+<td>Which way the camera faced, from the phone's compass when the photo is taken in the app: an arrow on the maps and <em>facing NE</em> in the caption</td>
+</tr>
+<tr>
+<td>PDF library update</td>
+<td>jsPDF and pdf.js updated (moved from 1.4), with every PDF layout drawn and compared before and after</td>
 </tr>
 </tbody>
 </table></div>
@@ -246,8 +293,8 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <td>A zoomed strip of the day's chainage range; a small preview on the report screen; <em>Rectification required</em> in red, <em>Inspected</em> in green</td>
 </tr>
 <tr>
-<td>More photo layouts</td>
-<td><em>1 per page</em> for defects and close-ups, and a <em>photo log</em> layout (photo left, caption table right, 3 per page)</td>
+<td>Photo log layout</td>
+<td>Photo left, caption table right, 3 per page (<em>1 per page</em> came in 1.4.0)</td>
 </tr>
 <tr>
 <td>Shared team register (Google Sheet)</td>
@@ -264,6 +311,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <tr>
 <td>Photo map by chainage</td>
 <td>Photos for a period on a strip map or map view</td>
+</tr>
+<tr>
+<td>First-run setup</td>
+<td>Three short steps the first time the app opens: team, name and initials, caption language</td>
 </tr>
 <tr>
 <td>Weather by period</td>
@@ -289,7 +340,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </table></div>
 <div class="pn"><a href="user-guide.html"><small>Previous</small><b>User guide</b></a><a href="changelog.html"><small>Next</small><b>What changed</b></a></div>
 <footer><span>Made by WPN.</span><span><a href="licences.html">Licences</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr">Repository</a> · <a href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></span></footer></article></main>
-<aside class="toc"><b>On this page</b><a href="#where-we-are-version-13-the-stable-release">Where we are: version 1.3, the stable release</a><a href="#rollout-nov-dec-2026">Rollout, Nov – Dec 2026</a><a href="#how-feedback-is-handled">How feedback is handled</a><a href="#version-14-chosen-at-the-one-month-review">Version 1.4: chosen at the one-month review</a><a href="#version-15-the-new-main-screen">Version 1.5: the new main screen</a><a href="#later">Later</a></aside></div><script>
+<aside class="toc"><b>On this page</b><a href="#where-we-are-version-13-the-stable-release">Where we are: version 1.3, the stable release</a><a href="#rollout-nov-dec-2026">Rollout, Nov – Dec 2026</a><a href="#how-feedback-is-handled">How feedback is handled</a><a href="#version-14-activity-list-favourites-maps">Version 1.4: activity list, favourites, maps</a><a href="#version-15-the-new-main-screen-and-the-map-on-the-phone">Version 1.5: the new main screen and the map on the phone</a><a href="#later">Later</a></aside></div><script>
 (function(){
 var d=document,b=d.body,r=d.documentElement;
 try{var t=localStorage.getItem('wp12doc-theme');if(t)r.setAttribute('data-theme',t)}catch(e){}

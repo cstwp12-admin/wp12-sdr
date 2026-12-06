@@ -95,7 +95,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 @media print{.top,nav.side,aside.toc,.pn,footer .no-print{display:none}.layout{display:block}body{background:#fff}}
 </style></head><body>
 <header class="top"><button class="btn menu" id="menu" type="button" aria-label="Menu">☰</button>
-<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.3.2</span><span class="sp"></span>
+<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.4.0</span><span class="sp"></span>
 <input type="search" id="q" style="flex:0 1 auto" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off"><div id="res"></div>
 <button class="btn" id="theme" type="button" aria-label="Light or dark">◐</button><a class="btn acc hide-s" href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></header>
 <div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p on" href="user-guide.html">User guide</a><ol><li><a href="#quick-guide-the-3-daily-steps">Quick guide: the 3 daily steps</a></li><li><a href="#quick-post-snap-caption-send">Quick post: snap, caption, send</a></li><li><a href="#1-install-the-app-and-set-up-once">Install the app and set up once</a></li><li><a href="#2-add-photos">Add photos</a></li><li><a href="#3-tag-each-photo">Tag each photo</a></li><li><a href="#4-generate-and-share-the-report">Generate and share the report</a></li><li><a href="#5-drawings-and-references-step-by-step">Drawings and references: step by step</a></li><li><a href="#6-rfi-photo-record">RFI photo record</a></li><li><a href="#7-register-and-backup">Register and backup</a></li><li><a href="#8-rfi-inspection-list-request-tickets-and-todays-rfis">RFI inspection list, request tickets and Today&#x27;s RFIs</a></li><li><a href="#9-qr-codes-scan-and-share">QR codes: scan and share</a></li><li><a href="#10-optional-features">Optional features</a></li><li><a href="#11-updates-feedback-and-common-problems">Updates, feedback and common problems</a></li></ol><a class="p" href="roadmap.html">Roadmap</a><a class="p" href="changelog.html">What changed</a><a class="p" href="news.html">News</a><a class="p" href="licences.html">Licences</a></nav>
@@ -246,12 +246,12 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <tbody>
 <tr>
 <td><strong>Activity</strong></td>
-<td>Tap the activity box, search in English or BM, or by BQ item no. Tap each activity that applies (they get a tick), then <strong>Done</strong>. QC tests are marked <em>QC</em>. Not in the list? Type it under <em>Not in the list?</em> and tap <strong>Add</strong>.</td>
+<td>Tap the activity box, search in English or BM, or by BQ item no. Tap each activity that applies (they get a tick), then <strong>Done</strong>. QC tests are marked <em>QC</em>. Tap <strong>☆</strong> beside the ones you use most: they open first under <strong>★ Favourites</strong> (tap ★ again to remove). Not in the list? Type it under <em>Not in the list?</em> and tap <strong>Add</strong>.</td>
 <td><em>Berm drain – concreting</em> + <em>Cube test – G30</em></td>
 </tr>
 <tr>
 <td><strong>Structure</strong></td>
-<td>Pick a bridge, culvert or wall. Its drawing chainage fills in; adjust it to the actual position.</td>
+<td>Pick a bridge, culvert or wall. Its drawing chainage fills in; adjust it to the actual position. Bridges show their start and end chainage; when a typed or GPS chainage falls on a bridge, the card offers <strong>Set as the structure</strong>, so that bridge's own BQ items print.</td>
 <td><em>B3 Sg. Taburan Bridge</em></td>
 </tr>
 <tr>
@@ -311,6 +311,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <p>When a photo has its activity and location, tap <strong>Done</strong> at the bottom of its card. The card folds to <strong>one line</strong> (photo, activity, time, chainage and status) and the next photo that still needs tags opens. Tap a folded line to open it again. When you add more photos, the photos already tagged fold by themselves, so the new ones are easy to find; photos that still need an activity or location stay open. <strong>Collapse all / Expand all</strong> above the list folds or opens every card. Under <strong>Done</strong>, the small row has <strong>↑ / ↓</strong> (move the photo), <strong>Rotate</strong> and <strong>Remove</strong>.</p>
 <h3 id="save-time-when-photos-share-the-same-tags">Save time when photos share the same tags</h3>
 <ul>
+<li><strong>Mark up and crop</strong> (new in 1.4): tap <strong>✎ Mark up</strong> under the photo. Choose <strong>Arrow</strong> (drag from the tail to the tip), <strong>Circle</strong> (drag across the item), <strong>Note</strong> (type a short note, then tap where it goes) or <strong>Crop</strong> (drag across the part to keep). <strong>Undo</strong> takes off the last mark; <strong>Save</strong> keeps it. The marked-up photo is used in the PDF, the captioned photos, Word and the ZIP, and the card shows <em>Marked up</em>. Tap <strong>Mark up</strong> again to change it, or <strong>Back to the original photo</strong> to remove all marks and the crop. Turning the photo after marking it up keeps the marks on the turned photo.</li>
 <li><strong>Same as previous</strong> (on each card from photo 2): copies the activity, structure, element, status, RFI no. and remarks from the photo above. A photo with its own GPS chainage keeps it.</li>
 <li><strong>Tag several photos at once:</strong> tick <strong>Select</strong> on each photo, tap <strong>Tag selected</strong>, fill in only the fields to change, then <strong>Apply</strong>. Empty fields leave each photo as it is. Drawings and the date taken can be set this way too.</li>
 <li><strong>Use my location now:</strong> in <em>Tag selected</em>, fills the chainage and side of the selected photos from the phone's position now. Use it on site for photos taken with the phone camera that have no location.</li>
@@ -329,12 +330,23 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
    - if you change the photos of a report that was already shared or saved, the next one becomes a new report with the next no.;
    - changing captions or details keeps the same no.;
    - the count is kept on this phone, so after clearing the phone's data, check the no. of a second report on the same day.</li>
-<li><strong>Check before you share.</strong> The box lists photos with no activity or no location. Tap a photo number to go straight to that photo, fix it, then tap <strong>Generate report</strong> again.</li>
-<li><strong>Photos per page.</strong> <strong>2 per page</strong> (the default) gives larger, clearer photos; <strong>4 per page</strong> gives a shorter report. Each choice shows how many pages it makes.</li>
-<li><strong>Summary table.</strong> Leave <em>Include summary table on page 1</em> ticked for a list of all photos on the first page.</li>
-<li><strong>Alignment diagram.</strong> Tick <em>Include alignment diagram</em> to add a line of the whole alignment on page 1 (see below), with optional structure lines under it.</li>
+<li>
+<p><strong>Check before you share.</strong> The box lists photos with no activity or no location. Tap a photo number to go straight to that photo, fix it, then tap <strong>Generate report</strong> again.
+The options for the PDF sit in one tinted panel, <strong>1 PDF layout</strong>, apart from <strong>2 Save or share</strong> below it.</p>
+</li>
+<li>
+<p><strong>Photos per page.</strong> <strong>1 per page</strong> (new in 1.4) for close-ups and defects, <strong>2 per page</strong> (the default) for larger, clearer photos, or <strong>4 per page</strong> for a shorter report. Each choice shows how many pages it makes.
+   - <strong>Fit the layout to the photos</strong> (on unless you untick it, new in 1.4): a report of one photo gets the whole page, a report of two photos at 4 per page uses 2 per page, and two upright (portrait) photos one after the other at 2 per page sit side by side, each as tall as the page allows. A single landscape photo on its own page has its caption straight under it.
+   - Every photo is printed whole: nothing is trimmed, so a photo whose shape differs from its box gets a grey margin.</p>
+</li>
+<li><strong>Summary table.</strong> Leave <em>Summary table</em> ticked for a list of all photos on the first page.</li>
+<li><strong>Alignment diagram.</strong> Tick <em>Alignment diagram</em> to add a line of the whole alignment on page 1 (see below), with optional structure lines under it.
+   - <strong>Cover page</strong> (new in 1.4). Tick <em>Cover page</em> for a first page with the report type and subject, the number of photos, activities and RFIs, the chainage range, a contents list with page numbers, the activities in the report, a <em>Prepared by</em> line (your name, designation, team and the date) and a QR code of the report record. There are no signature boxes: the PDF is shared, not signed (the RFI photo record keeps its own sign-off).
+   - <strong>Map of photo locations</strong> (new in 1.4). Tick <em>Map of photo locations</em> for a map on page 1: a small key map of the whole alignment and a larger map of the stretch photographed, with the centreline, the ROW (after LAP Tambahan 2), the bridges, the culverts, chainages and a numbered dot for each photo. A full dot is a photo with its own GPS position; a ring is a photo placed at its chainage on the centreline (15 m to the left or right when LHS or RHS is set). The map and the alignment diagram are separate ticks: use either, or both. Tick <em>Small map with each photo</em> for a 400 m map of each photo's spot: the road, the ROW, chainages every 100 m, nearby culverts and bridges, the chainage and side of the photo, a north arrow and a 100 m scale. It sits at the right of the caption box under the photo, never in the photo box; on those pages the caption box is a little taller so long details still fit. It is shown at 1 and 2 per page; at 4 per page it would be too small to read, so the page-1 map with its numbered photos shows where each one is. A long caption is set in slightly smaller type before anything is cut off. The small map is in the PDF only, not on captioned photos.
+   - <strong>Map background</strong> (new in 1.4, shown when the map or the small maps are ticked). <strong>Plain</strong> (the default) or <strong>Streets (OpenStreetMap)</strong>: the key map, the detail map and the small maps get OpenStreetMap streets, rivers and villages behind them, softened so the alignment, ROW and photo dots stay on top, with the credit <em>© OpenStreetMap contributors</em>. Streets need internet while the PDF is made; only the tiles for the maps in that PDF are loaded, and nothing is kept for offline use. With no internet, or when the OpenStreetMap server refuses the request (it then sends an <em>Access blocked</em> picture, which the app never prints), the PDF is still made with the plain map, and a message says why. Streets work only from the app's web address: a copy of the app opened from a file on a computer is refused by the server. OpenStreetMap shows what volunteers have mapped, mostly the old roads and villages, so our centreline and ROW remain the reference.
+   - <strong>Google Maps link on each location</strong> (new in 1.4, off until ticked). A blue <em>Google Maps</em> link after each photo's location, and on each numbered dot of the page-1 map: the reader taps it and Google Maps opens at that spot, where satellite view is one tap away. It is a plain link: nothing is loaded while the PDF is made.</li>
 <li><strong>Location strip on each photo.</strong> <em>Under the caption</em> (the default), <em>Top of the photo</em> or <em>Off</em>. For team CST a second line under it shows the <strong>CST sections</strong> (CST-S1 to CST-S5, one IOW each) as a thin blue-grey line, apart from the project's zone bar above it, with the photo's section highlighted; a photo at a structure is also tagged <em>CST structures</em>. Setup → <em>Project</em> switches the sections line on or off, and lets you change the sections (names, from and to chainages, and the tag for photos at a structure); <strong>Use project sections</strong> goes back to the project's. Each photo gets a small line of the whole alignment, with its zone shaded and a marker at its chainage, e.g. <em>CH 70+120 RHS · Zone 3</em>, in the PDF and on the captioned photos. Photos marked <em>Elsewhere</em> show their place instead.</li>
-<li><strong>Drawing pages</strong> (when photos have drawing refs): <em>Auto</em>, <em>1 per page</em>, <em>2 per page</em> or <em>4 per page</em> (section 5).</li>
+<li><strong>Drawings</strong> (drawing pages, shown when photos have drawing refs): <em>Auto</em>, <em>1 per page</em>, <em>2 per page</em> or <em>4 per page</em> (section 5).</li>
 </ol>
 <p>The phone remembers these choices.</p>
 <p><strong>Report from selected photos.</strong> To share a report of only some photos (for example the 5 photos of one inspection out of 12), select them on the main screen and tap <strong>Report from selected</strong>. The report screen says <em>Report from 5 of 12 photos</em>; the PDF, captioned photos, ZIP and WhatsApp message use only those photos, numbered from 01. <strong>Use all 12 photos</strong> switches back. When you close the report screen, all 12 photos are still in your draft, in their order, and a message says so. Then tap <strong>Generate report</strong> for the daily report of all photos (it gets the next ref. no.).</p>
@@ -346,7 +358,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <ul>
 <li><strong>Preview</strong> (beside the PDF button): the pages in the app before sending them. <strong>Save &amp; share PDF</strong> at the bottom of the preview sends the same file. (The preview downloads its PDF viewer the first time, so do it once with signal.)</li>
 <li><strong>Save PDF</strong> saves a copy; <strong>Save &amp; share PDF</strong> saves first, then opens the share menu: pick WhatsApp, then the group. Supported browsers use your selected folder; other browsers request a download to Downloads or Files. Once made, its size shows in the PDF row.</li>
-<li><strong>Captioned photos</strong>: each photo with its caption, renamed in order. <strong>Preview</strong> shows them first. <em>Caption</em>: <strong>On the photo</strong> (as before) or <strong>Below the photo</strong> (the photo whole, the caption as a table under it). <em>Show</em>: tap the parts to leave out or add, e.g. the <strong>photo no.</strong> (off by default), the <strong>team</strong>, <strong>your name</strong>, the BQ / QC ref. or the location strip. The same choices apply to Quick post.</li>
+<li><strong>Captioned photos</strong>: each photo with its caption, renamed in order. <strong>Preview</strong> shows them first. <em>Caption</em>: <strong>Below the photo</strong> (the default from 1.4: the photo whole, the caption as a table under it) or <strong>On the photo</strong> (a compact band over the bottom of the photo, at most 5 short lines: heading, activity, status and RFI no., remarks cut to one line; the location strip goes under the photo). <em>Show</em>: tap the parts to leave out or add, e.g. the <strong>photo no.</strong> (off by default), the <strong>team</strong>, <strong>your name</strong>, the BQ / QC ref. or the location strip. The same choices apply to Quick post.</li>
 <li><strong>Copy text</strong>: a short list of activities and chainages to paste with the PDF.</li>
 <li><strong>Save Word</strong>: the same report as an editable Word file (.docx), set out like the PDF, saved to the phone (Downloads, or Files on iPhone). Open it in Word or WPS, edit, then send it from there. <strong>Share Word</strong> opens the share menu instead. If nothing appears, tap <strong>Save again</strong> in the bar at the bottom.</li>
 <li><strong>Save ZIP</strong>: the PDF, captioned photos, RFI photo records and a CSV photo log, for your own files.</li>
@@ -366,6 +378,8 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 
 <p><img loading="lazy" src="../guide/stamp.jpg" alt="A captioned photo: date, time, team, chainage, activity, BQ ref, RFI no., drawing, status and the location strip printed on the photo" width="560"></p>
 
+<h3 id="report-type-and-subject-optional">Report type and subject (optional)</h3>
+<p>Setup → Optional features → <em>Ask for a report type and subject</em>. Report details then has <strong>Report type</strong> (<em>Daily progress</em>, <em>Inspection</em>, <em>Site observation</em> or <em>Site visit</em>) and <strong>Subject</strong> (for example <em>Bored piling at B3</em>). The PDF title follows the type (<em>SITE INSPECTION PHOTO REPORT</em>), the subject is printed under it, and both go into the file name, the Word title, the WhatsApp message and the Register. Leave the type as <em>Site photo report</em> for the usual title.</p>
 <h3 id="alignment-diagram">Alignment diagram</h3>
 <p>The diagram shows where the day's photos were taken along the whole alignment. Each marker carries the photo number:</p>
 <ul>
@@ -376,7 +390,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <li>a line under the diagram gives the chainage range covered, e.g. <em>Photos from CH 68+800 to 70+200 (Zone 2, Zone 3)</em>;</li>
 <li>photos with no chainage, or more than 150 m from the road by GPS, are left out, and a note says how many.</li>
 </ul>
-<p><strong>Structure lines.</strong> Under <em>Include alignment diagram</em>, tick <strong>Bridges</strong>, <strong>Pipe culverts</strong>, <strong>Box culverts</strong>, <strong>Junction culverts</strong> and <strong>RS walls</strong> to show each on its own line, with the structure no. at its drawing chainage. Structure positions are indicative.</p>
+<p><strong>Structure lines.</strong> Under <em>Alignment diagram</em>, tick <strong>Bridges</strong>, <strong>Pipe culverts</strong>, <strong>Box culverts</strong>, <strong>Junction culverts</strong> and <strong>RS walls</strong> to show each on its own line, with the structure no. at its drawing chainage. Structure positions are indicative.</p>
 <p><img loading="lazy" src="../guide/diagram.png" alt="Alignment diagram: zone lengths 2.10, 4.00, 3.55 and 5.16 km and the total length above the line, photo markers 1,6 on the line, 5 above and 2–4 below, with bridge and box culvert lines under it" width="720"></p>
 
 <h3 id="period-report-a-week-or-a-month">Period report: a week or a month</h3>
@@ -388,7 +402,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </ul>
 <p>Photos with no camera date show a <strong>Date taken</strong> box in orange (section 2); <em>Check before you share</em> lists photos whose date is not confirmed or outside the period. The photos stay on this phone until you start a New report, so keep the app on the Home Screen and <strong>Save ZIP</strong> at least once a week.</p>
 <p>Saving or sharing a report also logs it in the <strong>Register</strong> (section 7).</p>
-<p>The app remembers your <strong>Include summary table on page 1</strong> choice on this device, as it does the photo layout. The <strong>copy button</strong> (two small squares) beside the report reference copies the reference for WhatsApp or file searches; if copying is unavailable, the reference is selected for manual copying.</p>
+<p>The app remembers your <strong>Summary table</strong> choice on this device, as it does the photo layout. The <strong>copy button</strong> (two small squares) beside the report reference copies the reference for WhatsApp or file searches; if copying is unavailable, the reference is selected for manual copying.</p>
 <p><img loading="lazy" src="../guide/pdf-report-options.png" alt="Report output: Copy reference with manual selection fallback, page-layout counts and remembered summary-table choice" width="300"></p>
 
 <h3 id="saving-a-pdf-copy-before-sharing">Saving a PDF copy before sharing</h3>
@@ -423,7 +437,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <ol start="5">
 <li><strong>It is attached</strong> to the photo you started from (<em>Attached</em>), and listed in the library. Tap <strong>Done</strong>.</li>
 <li><strong>On other photos</strong>, a photo at the same structure, or with a chainage in the drawing's range, shows the drawing as a suggestion (e.g. <em>+ PNP/002</em>): one tap attaches it. Otherwise tap <strong>+ Drawing ref</strong> and pick it from the library. <strong>Tag selected</strong> attaches drawings to several photos at once.</li>
-<li><strong>On the report screen</strong>, choose <strong>Drawing pages</strong>: <em>Auto</em> (a wide snippet such as a plan takes the full width; two upright snippets such as sections share a row), <em>1 per page</em> (each drawing fitted to its own page; a wide drawing gets a landscape page), <em>2 per page</em> or <em>4 per page</em>.</li>
+<li><strong>On the report screen</strong>, choose the drawing pages under <strong>Drawings</strong>: <em>Auto</em> (a wide snippet such as a plan takes the full width; two upright snippets such as sections share a row), <em>1 per page</em> (each drawing fitted to its own page; a wide drawing gets a landscape page), <em>2 per page</em> or <em>4 per page</em>.</li>
 </ol>
 <p><strong>Scan a paper drawing.</strong> Tap <strong>Scan with camera</strong> and take a photo of the sheet. Drag the 4 orange corners onto the corners of the sheet (or of the part you need), tap <strong>Straighten</strong>, then <strong>Enhance</strong>. An A-size sheet is set to its exact shape.</p>
 <p><img loading="lazy" src="../guide/dwg_scan.png" alt="Scanning a paper drawing: the 4 corners dragged onto the sheet, and the straightened result" width="560"></p>
@@ -468,7 +482,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <p><img loading="lazy" src="../guide/register.png" alt="Register, Photos view: one line per photo with chainage, date, activity, BQ ref, element, RFI no. and status" width="300"></p>
 
 <ul>
-<li><strong>Views:</strong> <em>Reports</em> (one line per report), <em>RFIs</em> (one line per RFI photo record, with the status of its photos) and <em>Photos</em> (one line per photo).</li>
+<li><strong>Views:</strong> <em>Reports</em> (one line per report), <em>RFIs</em> (one line per RFI photo record, with the status of its photos), <em>Photos</em> (one line per photo) and <em>Coverage</em> (the alignment in 200 m boxes, 1 km per row, with the number of photos in each; set From, To and Team to see one week or one team; the longest stretch without a photo is named above).</li>
+<li><strong>More filters</strong> (new in 1.4): a chainage range (<em>CH from</em>, <em>CH to</em>), a zone, an activity group and a status. They apply to every view, the coverage, the Google Earth file and the weekly summary; <em>Clear filters</em> takes them off.</li>
+<li><strong>Weekly summary (PDF)</strong> (new in 1.4): one PDF for the dates, team and filters chosen (the last 7 days when no dates are set): the coverage of the alignment in 200 m stretches, the activities photographed (photos, days, chainage range and latest status) and the RFI photo records.</li>
+<li><strong>Google Earth (KML):</strong> saves a file with a pin for each photo in the current filters (its GPS position, or its chainage on the centreline as a grey pin), with the centreline and bridges. Open it in Google Earth on a phone or laptop. The report screen has the same for one report.</li>
 <li><strong>Filters:</strong> date from and to, team, and a search box for activity, chainage, RFI no., structure or name.</li>
 <li><strong>Export CSV:</strong> saves the current view as a CSV file that opens in Excel.</li>
 <li><strong>Import log (CSV):</strong> adds another person's records. Use the <code>photo_log.csv</code> inside their ZIP.</li>
@@ -616,7 +633,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 </tr>
 <tr>
 <td>Alignment diagram and structure lines</td>
-<td>Report screen → <em>Include alignment diagram</em></td>
+<td>Report screen → <em>Alignment diagram</em></td>
 <td>Off</td>
 </tr>
 <tr>

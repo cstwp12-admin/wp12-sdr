@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Version 1.4: the fuller activity list, maps, cover page and mark-up · WP12 Site Photo Report</title>
+<meta name="description" content="6 December 2026 · WPN. Site photos with captions, reports and RFI lists for Pan Borneo Sabah Phase 1B, Work Package 12.">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F5F7F8;--surface:#FFFFFF;--sunk:#EDF0F2;--ink:#14212B;--muted:#596873;--line:#D3DAE0;--accent:#B93A0A;--accent2:#D9480F;--accent-soft:#FDEBDF;--side:#14212B;--side-ink:#E6ECF0;--side-muted:#97A5AF;--code:#EDF0F2;--shadow:0 1px 2px rgba(20,33,43,.06),0 8px 24px rgba(20,33,43,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E1418;--surface:#172027;--sunk:#121A20;--ink:#E6ECF0;--muted:#97A5AF;--line:#2A3640;--accent:#FF8A4D;--accent2:#FF7A33;--accent-soft:#3A2214;--side:#0A1014;--code:#1D2830;--shadow:none}}
+:root[data-theme=dark]{--bg:#0E1418;--surface:#172027;--sunk:#121A20;--ink:#E6ECF0;--muted:#97A5AF;--line:#2A3640;--accent:#FF8A4D;--accent2:#FF7A33;--accent-soft:#3A2214;--side:#0A1014;--code:#1D2830;--shadow:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:var(--accent2)}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;height:60px;padding:0 18px;background:var(--side);color:var(--side-ink);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.top .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:.2px}
+.plate{background:var(--accent2);color:#fff;font:600 13px "IBM Plex Mono",ui-monospace,monospace;padding:3px 8px;border-radius:5px}
+.top .ver{font:500 12px "IBM Plex Mono",ui-monospace,monospace;color:var(--side-muted)}
+.top .sp{flex:1}.bt{white-space:nowrap}
+.top input[type=search]{width:min(260px,34vw);height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;padding:0 12px;font:inherit;font-size:15px}
+.top input::placeholder{color:var(--side-muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:9px 16px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:42px;cursor:pointer;font-size:15.5px}
+.btn.acc{background:var(--accent2);border-color:var(--accent2);color:#fff}.btn.acc:hover{background:var(--accent);color:#fff}
+.top .btn{min-height:36px;padding:6px 12px;font-size:16px;background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.top .btn.acc{background:var(--accent2);border-color:var(--accent2)}
+.menu{display:none}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr) 220px;max-width:1380px;margin:0 auto;gap:0}
+nav.side{position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow:auto;padding:22px 14px 40px 18px;border-right:1px solid var(--line)}
+nav.side .grp{font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:2px 0 10px 10px}
+nav.side a.p{display:block;padding:8px 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:600}
+nav.side a.p:hover{background:var(--sunk)}
+nav.side a.p.on{background:var(--accent-soft);color:var(--accent)}
+nav.side ol{list-style:none;margin:2px 0 10px;padding:0 0 0 12px;border-left:2px solid var(--line);margin-left:14px}
+nav.side ol a{display:block;padding:4px 10px;color:var(--muted);text-decoration:none;font-size:14.5px;line-height:1.35;border-radius:6px}
+nav.side ol a:hover,nav.side ol a.on{color:var(--accent);background:var(--sunk)}
+main{padding:34px clamp(18px,4vw,52px) 70px;min-width:0}
+article{max-width:820px}
+article h1{font:700 40px/1.08 "Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;letter-spacing:.3px;margin:0 0 6px}
+.lead{color:var(--muted);font-size:18px;margin:0 0 26px}
+article h2{font:700 27px/1.15 "Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;letter-spacing:.4px;margin:44px 0 12px;padding-top:22px;border-top:1px solid var(--line)}
+article h2:first-of-type{border-top:0;padding-top:0;margin-top:30px}
+article h3{font-size:20px;margin:30px 0 8px}
+article h4{font-size:17px;margin:22px 0 6px}
+article p,article li{max-width:75ch}
+article img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);margin:6px 0}
+article p>img+img{margin-left:8px}
+article code{font:500 .88em "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:2px 6px;border-radius:5px}
+article pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow:auto;border:1px solid var(--line)}article pre code{background:none;padding:0}
+article blockquote{margin:16px 0;padding:10px 16px;border-left:4px solid var(--accent2);background:var(--accent-soft);border-radius:0 10px 10px 0}
+article details{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 14px;margin:12px 0}
+article summary{cursor:pointer;font-weight:600}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--sunk);text-align:left;font-weight:600;white-space:nowrap}
+th,td{padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+aside.toc{position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow:auto;padding:34px 18px 40px 6px;font-size:14px}
+aside.toc b{display:block;font:600 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+aside.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 0 4px 12px;border-left:2px solid var(--line);line-height:1.35}
+aside.toc a:hover,aside.toc a.on{color:var(--accent);border-left-color:var(--accent2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;background:linear-gradient(135deg,#14212B 0%,#1E3544 100%);color:#fff;border-radius:18px;padding:36px clamp(22px,4vw,44px);margin:0 0 30px;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--accent2)}
+.hero .k{font:600 12.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase;color:#F08A5D}
+.hero h1{color:#fff;font-size:clamp(34px,5vw,52px);margin:8px 0 10px}
+.hero p{color:#D7DEE3;font-size:18px;margin:0 0 22px;max-width:46ch}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}.hero .btn.acc{background:var(--accent2);border-color:var(--accent2)}
+.hero img{width:190px;border-radius:22px;border:3px solid #0A1014;box-shadow:0 16px 40px rgba(0,0,0,.4);margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin:0 0 10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.card b{display:block;font-size:17.5px;margin-bottom:4px}.card span{color:var(--muted);font-size:15px;line-height:1.45;display:block}
+.card .n{font:600 13px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent2);margin-bottom:6px}
+.rel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 22px 14px;margin:0 0 16px;box-shadow:var(--shadow)}
+.rel header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:6px}
+.rel h2{border:0!important;padding:14px 0 10px!important;margin:0!important;font-size:25px!important}
+.rel .date{color:var(--muted);font:500 13.5px "IBM Plex Mono",ui-monospace,monospace}
+.badge{background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;letter-spacing:.5px;text-transform:uppercase}
+.rel ul{padding-left:20px;margin:10px 0 0}.rel li{margin:0 0 9px;max-width:none}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:50px 0 0}
+.pn a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;background:var(--surface)}
+.pn a small{display:block;color:var(--muted);font:500 12px "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.6px}
+.pn a b{color:var(--ink)}.pn a:last-child{text-align:right}.pn a:hover{border-color:var(--accent2)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:var(--muted);font-size:14.5px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+#res{position:absolute;right:18px;top:56px;width:min(420px,calc(100vw - 36px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.25);max-height:70vh;overflow:auto;display:none}
+#res a{display:block;padding:10px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}#res a:last-child{border:0}#res a:hover{background:var(--sunk)}
+#res small{display:block;color:var(--muted)}#res b{color:var(--accent)}
+@media (max-width:1180px){.layout{grid-template-columns:250px minmax(0,1fr)}aside.toc{display:none}}
+@media (max-width:640px){.bt{display:none}}
+@media (max-width:860px){.layout{display:block}.menu{display:inline-flex}
+ nav.side{position:fixed;left:0;top:60px;bottom:0;width:min(310px,86vw);z-index:25;background:var(--bg);transform:translateX(-102%);transition:transform .2s,visibility .2s;visibility:hidden}
+ body.nav nav.side{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.35)}
+ .hero{grid-template-columns:1fr}.hero img{display:none}.top .ver,.top .hide-s{display:none}.top input[type=search]{width:100%;min-width:0}.top .sp{display:none}#q{flex:1}
+ article h1{font-size:34px}.pn{grid-template-columns:1fr}}
+.newslist{display:grid;gap:12px;margin-top:8px}.newscard{display:grid;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}.newscard:hover{border-color:var(--accent)}.newscard b{font-size:19px;line-height:1.3}.newscard .date{font:500 12.5px "IBM Plex Mono",ui-monospace,monospace;color:var(--muted)}.newscard span:last-child{color:var(--muted);font-size:15px}
+@media print{.top,nav.side,aside.toc,.pn,footer .no-print{display:none}.layout{display:block}body{background:#fff}}
+</style></head><body>
+<header class="top"><button class="btn menu" id="menu" type="button" aria-label="Menu">☰</button>
+<a class="brand" href="index.html"><span class="plate">WP12</span><span class="bt">Site Photo Report</span></a><span class="ver">v1.4.0</span><span class="sp"></span>
+<input type="search" id="q" style="flex:0 1 auto" placeholder="Search  ( / )" aria-label="Search the documentation" autocomplete="off"><div id="res"></div>
+<button class="btn" id="theme" type="button" aria-label="Light or dark">◐</button><a class="btn acc hide-s" href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></header>
+<div class="layout"><nav class="side" aria-label="Pages"><div class="grp">Documentation</div><a class="p" href="index.html">Home</a><a class="p" href="user-guide.html">User guide</a><a class="p" href="roadmap.html">Roadmap</a><a class="p" href="changelog.html">What changed</a><a class="p on" href="news.html">News</a><ol><li><a href="#what-changes-for-you">What changes for you</a></li><li><a href="#the-activity-list-follows-the-work-on-site">The activity list follows the work on site</a></li><li><a href="#favourites">Favourites</a></li><li><a href="#bridges">Bridges</a></li><li><a href="#google-earth">Google Earth</a></li><li><a href="#coverage-in-the-register">Coverage in the Register</a></li><li><a href="#report-type-and-subject">Report type and subject</a></li><li><a href="#cover-page">Cover page</a></li><li><a href="#map-of-photo-locations">Map of photo locations</a></li><li><a href="#photo-pages-that-fit-the-photos">Photo pages that fit the photos</a></li><li><a href="#captions-that-leave-the-photo-clear">Captions that leave the photo clear</a></li><li><a href="#mark-up-and-crop-a-photo">Mark up and crop a photo</a></li><li><a href="#register-filters-and-the-weekly-summary">Register filters and the weekly summary</a></li><li><a href="#whats-next">What&#x27;s next</a></li></ol><a class="p" href="licences.html">Licences</a></nav>
+<main><article><h1>Version 1.4: the fuller activity list, maps, cover page and mark-up</h1><p class=lead>6 December 2026 · WPN</p><p>Version 1.4 is the first feature release after the stable release. The activity list now follows the work on site, not only the BQ: stages that one BQ item lumps together can be picked one by one. Favourite activities open first, bridges know their chainage range, your photos can be opened in Google Earth, and the Register shows which stretches of the road have photos. Five new report options, each off until you choose it, add a report type and subject, a cover page, a map of photo locations, photo mark-up and crop, and Register filters with a weekly summary.</p>
+<p><img loading="lazy" src="../posts/img/v14-update-card.png" alt="Version 1.4 update card: what changes for you, with screenshots of favourites, Set as the structure, Google Earth and Coverage" width="640"></p>
+
+<p>The app updates by itself: open it with signal. If it is already open, a bar at the top says <em>A new version of the app is ready</em>; tap <strong>Reload</strong> (your draft is kept). Setup shows <strong>1.4.0</strong> at the bottom.</p>
+<h2 id="what-changes-for-you">What changes for you</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fuller activity list</strong></td>
+<td>52 more activities: the stages photographed on site, checked against the BQ and the construction drawings</td>
+</tr>
+<tr>
+<td><strong>Favourite activities</strong></td>
+<td>Tap ☆ beside an activity; <em>★ Favourites</em> opens first next time</td>
+</tr>
+<tr>
+<td><strong>Bridges with chainage ranges</strong></td>
+<td>A chainage on a bridge offers to set the bridge as the structure, so its own BQ items print</td>
+</tr>
+<tr>
+<td><strong>Google Earth (KML)</strong></td>
+<td>A file with a pin for each photo, from the report screen or the Register</td>
+</tr>
+<tr>
+<td><strong>Register → Coverage</strong></td>
+<td>The alignment in 200 m boxes, with the number of photos in each and the longest stretch without one</td>
+</tr>
+<tr>
+<td><strong>Report type and subject</strong> (optional)</td>
+<td><em>Daily progress</em>, <em>Inspection</em>, <em>Site observation</em> or <em>Site visit</em>, and a subject, in the PDF title and file name</td>
+</tr>
+<tr>
+<td><strong>Cover page</strong> (optional)</td>
+<td>Key figures, contents with page numbers, the activities, who prepared it and the report record QR code</td>
+</tr>
+<tr>
+<td><strong>Map of photo locations</strong> (optional)</td>
+<td>A key map and a map of the stretch photographed on page 1, with the ROW, bridges and numbered photos; a small map in each photo's caption box if wanted</td>
+</tr>
+<tr>
+<td><strong>Mark up and crop</strong></td>
+<td>Arrows, circles, short notes and a crop on a photo, undone with one tap</td>
+</tr>
+<tr>
+<td><strong>Register filters and weekly summary</strong></td>
+<td>Filter by chainage, zone, activity group or status; a one-page weekly summary PDF</td>
+</tr>
+<tr>
+<td><strong>Photo pages fitted to the photos</strong></td>
+<td><em>1 per page</em> added; one photo gets the whole page, two photos at 4 per page use 2 per page, two upright photos sit side by side</td>
+</tr>
+<tr>
+<td><strong>Map background and links</strong> (optional)</td>
+<td>OpenStreetMap streets under the maps when online; a <em>Google Maps</em> link on each photo's location</td>
+</tr>
+<tr>
+<td><strong>Captions that leave the photo clear</strong></td>
+<td>Captioned photos have the caption below the photo by default; <em>On the photo</em> is now a short band of at most 5 lines</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nothing you already have changes. Old photos, drafts and Register lines keep their activities, and reports look the same unless you choose one of the new options, apart from the photo pages, which now fit the number and shape of the photos (untick <em>Fit the layout to the photos</em> for the old layout), and captioned photos, which now have the caption below the photo unless you choose <em>On the photo</em>.</p>
+<h2 id="the-activity-list-follows-the-work-on-site">The activity list follows the work on site</h2>
+<p>One BQ item often pays for several stages that are inspected and photographed separately. A pipe culvert, for example, is excavated, gets a 50 mm lean concrete, BRC A6, the bedding or surround concrete (Type A or Type B, drawing DR-DET-009), and then the pipe is laid and the joints wrapped. In 1.3 all of that was <em>Pipe culvert – excavation &amp; bedding</em> or <em>pipe laying &amp; jointing</em>. Now each stage is its own activity, and the photo of the BRC before concreting says exactly that.</p>
+<p>The same was done for:</p>
+<ul>
+<li><strong>Drainage:</strong> box culvert hardcore and lean concrete, base slab, walls and top slab; the giant segmental box culvert at C19, cast in situ (lean concrete and base slab, rebar and formwork, walls, top slab); culvert inlet and outlet (excavation, apron, wingwall and headwall); sump and its grating.</li>
+<li><strong>Ground treatment:</strong> R&amp;R (excavation, geotextile, replacement fill); pile embankment (pile welding, cut-off, slab in three stages); soil nailing (drilling, bar and grouting, head pad); horizontal drains; reinforced soil wall (levelling pad, panels, reinforced fill, drainage, capping); rock toe.</li>
+<li><strong>Bridges:</strong> bored piling (boring, casing, cage and sonic tubes, concreting, cut-off); abutment excavation, bearing plinth and shear key, abutment backfill; pier column and crosshead; precast beam casting and stressing before launching; deck rebar and concreting; reno mattress and gabion wall.</li>
+<li><strong>Street lighting:</strong> pole foundation, cabling, control panel, solar lights, testing and commissioning.</li>
+<li><strong>Others:</strong> compaction trial, and a new <strong>Maintenance (Bill 4)</strong> group: cleaning, repairs, road marking, road furniture, bridge maintenance and grass cutting.</li>
+</ul>
+<p>Each activity still shows its BQ item no. Where a split activity's stage is paid inside a larger BQ item, it shows that item. Where the BQ has no item for it (the C19 base slab, abutment backfill, compaction trial, pole foundation), it shows none. The fourth bridge is now named <strong>Sg. Taringai / Mandawang</strong>, as both names are used in the documents.</p>
+<p>Search finds the new activities in English or BM, or by BQ item no.</p>
+<p><img loading="lazy" src="../posts/img/v14-activity-list-card.png" alt="Activity list update card: activities by group before and after, the stages that can now be picked, and where each change came from" width="640"></p>
+
+<h2 id="favourites">Favourites</h2>
+<p>Tap <strong>☆</strong> beside any activity in the list to make it a favourite. Next time the list opens on <strong>★ Favourites</strong>, so the five or six activities you tag every day are one tap away. Tap <strong>★</strong> to take one off.</p>
+<h2 id="bridges">Bridges</h2>
+<p>Each bridge has its start and end chainage from the GA drawings (B1 Sg. Sarang CH 62+785–62+830, B2 Sg. Dudar 64+800–64+890, B3 Sg. Taburan 68+740–68+860, B4 Sg. Taringai / Mandawang 77+030–77+075). When the chainage on a photo falls on a bridge and no structure is set, the card says so and offers <strong>Set as the structure</strong>. The chainage you typed stays, and the photo then prints that bridge's own BQ item, e.g. <em>Bored piling – concreting · BQ 13.2.3.5</em> at Sg. Taburan.</p>
+<h2 id="google-earth">Google Earth</h2>
+<p>On the report screen, <strong>Google Earth (KML)</strong> saves a small file with a pin for each photo. A photo with GPS is placed where it was taken (red pin); one without is placed at its chainage on the centreline (grey pin). The file also has the centreline and the four bridges. Open it in Google Earth on a phone or laptop, or send it to someone who wants to see where the work was. The Register has the same button for every photo in its filters, for a week or a month of reports.</p>
+<h2 id="coverage-in-the-register">Coverage in the Register</h2>
+<p>Register → <strong>Coverage</strong> shows the alignment one kilometre per row, in boxes of 200 m. Each box shows how many photos fall in it for the dates and team chosen above, darker for more, with a line under the boxes at the bridges. Above it: how many of the 75 stretches have photos, and the longest stretch without a photo. Use it at the end of a week to see which stretches were not visited.</p>
+<h2 id="report-type-and-subject">Report type and subject</h2>
+<p>Setup → Optional features → <em>Ask for a report type and subject</em>. Report details then has <strong>Report type</strong> (<em>Daily progress</em>, <em>Inspection</em>, <em>Site observation</em>, <em>Site visit</em>) and <strong>Subject</strong> (for example <em>Bored piling at B3</em>). The PDF title follows the type, e.g. <em>SITE INSPECTION PHOTO REPORT</em> / <em>LAPORAN FOTO PEMERIKSAAN TAPAK</em>, the subject is printed under it, and both go into the file name (<em>…-1_INSP_Bored_piling_at_B3_SDR.pdf</em>), the WhatsApp message and the Register.</p>
+<h2 id="cover-page">Cover page</h2>
+<p>On the report screen, tick <strong>Cover page</strong>. Page 1 then shows the report type and subject, the number of photos, activities and RFIs, the chainage range, a contents list with page numbers (summary, map, photos, drawings), the activities in the report, a <em>Prepared by</em> line and a QR code of the report record. It has no signature boxes, because the PDF is shared rather than signed. Use it for reports that go to the S.O.</p>
+<h2 id="map-of-photo-locations">Map of photo locations</h2>
+<p>On the report screen, tick <strong>Map of photo locations</strong>. Page 1 gets a small key map of the whole alignment, with the stretch photographed outlined, and a larger map of that stretch: the centreline with chainages, the ROW after LAP Tambahan 2 (no land data), the bridges, the culverts and a numbered dot for each photo. A full dot is a photo with its own GPS position; a ring is a photo placed at its chainage. The map and the alignment diagram are separate ticks, so you can have either or both. Tick <strong>Small map with each photo</strong> for a 400 m map of each photo's spot, with the ROW, chainages every 100 m, nearby culverts and bridges, a north arrow and a scale. It sits at the right of the caption box under the photo, never in the photo box, and the caption box is made a little taller on those pages so long details still fit. It is in the PDF only, at 1 and 2 per page (at 4 per page it would be too small to read); captioned photos stay clean.</p>
+<p>Two more choices come with the map. <strong>Map background: Streets (OpenStreetMap)</strong> puts OpenStreetMap streets, rivers and villages behind the maps when the phone is online, with the credit <em>© OpenStreetMap contributors</em> on each map; with no signal the PDF is made with the plain map as before. <strong>Google Maps link on each location</strong> adds a blue link after each photo's location (and on the numbered dots of the page-1 map): the S.O. taps it and Google Maps opens at that spot, with satellite view one tap away.</p>
+<h2 id="photo-pages-that-fit-the-photos">Photo pages that fit the photos</h2>
+<p>Phones take photos in different shapes: wide, upright, or the tall full-screen shape. In 1.3 every photo went into the same box, so an upright photo at 4 per page came out small, and a report of one photo at 4 per page used a quarter of the page. Now the report screen has <strong>1 per page</strong> as well as 2 and 4, and <strong>Fit the layout to the photos</strong> (on by default) does the rest: one photo gets the whole page, two photos at 4 per page use 2 per page, and two upright photos one after the other at 2 per page stand side by side at full height. Photos are never trimmed, so nothing at the edge of a photo is lost.</p>
+<p>The PDF options are now in one tinted panel, <strong>1 PDF layout</strong>, with short labels, and the buttons to save or share sit apart under <strong>2 Save or share</strong>.</p>
+<h2 id="captions-that-leave-the-photo-clear">Captions that leave the photo clear</h2>
+<p>The caption printed on a photo used to cover up to about 40 % of it. Captioned photos now have the caption as a table <strong>below the photo</strong> by default, so the whole photo shows. If you prefer <strong>On the photo</strong>, the band is now at most 5 short lines (heading, activity, status and RFI no., remarks on one line), and the location strip moves under the photo.</p>
+<h2 id="mark-up-and-crop-a-photo">Mark up and crop a photo</h2>
+<p>Tap <strong>✎ Mark up</strong> under a photo. Draw an <strong>arrow</strong> (drag from the tail to the tip), a <strong>circle</strong> round the item, a short <strong>note</strong> (type it, then tap where it goes), or <strong>crop</strong> to the part that matters. <strong>Save</strong> keeps it: the marked-up photo is used in the PDF, the captioned photos, Word and the ZIP, and the card shows <em>Marked up</em>. Tap <strong>Mark up</strong> again to change it, or <strong>Back to the original photo</strong> to remove everything.</p>
+<h2 id="register-filters-and-the-weekly-summary">Register filters and the weekly summary</h2>
+<p>In the Register, <strong>More filters</strong> adds a chainage range, a zone, an activity group and a status, on top of the dates, team and search. They apply to every view, the coverage and the Google Earth file. <strong>Weekly summary (PDF)</strong> makes one PDF for the dates and filters chosen (the last 7 days when no dates are set): the coverage of the alignment, the activities photographed with the number of photos, days, chainage range and latest status, and the RFI photo records.</p>
+<h2 id="whats-next">What's next</h2>
+<p><strong>Version 1.5</strong> brings a new main screen with <em>Report</em>, <em>RFI</em>, <em>Register</em> and <em>Map</em> tabs, an RFI tab for Today's RFIs, the RFI list and request tickets, and the map on the phone. At the one-month review on <strong>11 December</strong>, please say what the RFI tab and the map should show first. The list is in the <a href="roadmap.html">roadmap</a>.</p>
+<p><img loading="lazy" src="../posts/img/v15-preview-card.png" alt="What's next card: three mock-up phone screens for version 1.5 (Report tab, RFI tab, map on the phone)" width="640"></p>
+
+<p>Full list of changes: <a href="changelog.html">What changed</a> · <a href="user-guide.html">User guide</a></p>
+<div class="pn"><a href="news.html"><small>Back to</small><b>News</b></a><a href="news-2026-11-29-version-1-3-2.html"><small>Older post</small><b>Version 1.3.2: Save &amp; share fixed, and your work kept safe</b></a></div>
+<footer><span>Made by WPN.</span><span><a href="licences.html">Licences</a> · <a href="https://github.com/cstwp12-admin/wp12-sdr">Repository</a> · <a href="https://cstwp12-admin.github.io/wp12-sdr/">Open the app</a></span></footer></article></main>
+<aside class="toc"><b>On this page</b><a href="#what-changes-for-you">What changes for you</a><a href="#the-activity-list-follows-the-work-on-site">The activity list follows the work on site</a><a href="#favourites">Favourites</a><a href="#bridges">Bridges</a><a href="#google-earth">Google Earth</a><a href="#coverage-in-the-register">Coverage in the Register</a><a href="#report-type-and-subject">Report type and subject</a><a href="#cover-page">Cover page</a><a href="#map-of-photo-locations">Map of photo locations</a><a href="#photo-pages-that-fit-the-photos">Photo pages that fit the photos</a><a href="#captions-that-leave-the-photo-clear">Captions that leave the photo clear</a><a href="#mark-up-and-crop-a-photo">Mark up and crop a photo</a><a href="#register-filters-and-the-weekly-summary">Register filters and the weekly summary</a><a href="#whats-next">What&#x27;s next</a></aside></div><script>
+(function(){
+var d=document,b=d.body,r=d.documentElement;
+try{var t=localStorage.getItem('wp12doc-theme');if(t)r.setAttribute('data-theme',t)}catch(e){}
+d.getElementById('theme').addEventListener('click',function(){var c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wp12doc-theme',n)}catch(e){}});
+d.getElementById('menu').addEventListener('click',function(){b.classList.toggle('nav')});
+d.addEventListener('click',function(e){if(b.classList.contains('nav')&&!e.target.closest('nav.side,#menu'))b.classList.remove('nav');if(!e.target.closest('#res,#q'))d.getElementById('res').style.display='none'});
+var hs=[].slice.call(d.querySelectorAll('article h2[id],article h3[id],.rel[id]')),links=[].slice.call(d.querySelectorAll('aside.toc a,nav.side ol a'));
+function spy(){var y=scrollY+90,cur=null;hs.forEach(function(h){if(h.offsetTop<=y)cur=h.id});links.forEach(function(a){a.classList.toggle('on',cur&&a.getAttribute('href')==='#'+cur)})}
+addEventListener('scroll',spy,{passive:true});spy();
+var idx=null,q=d.getElementById('q'),res=d.getElementById('res');
+function load(c){if(idx)return c();fetch('search.json').then(function(r){return r.json()}).then(function(j){idx=j;c()}).catch(function(){})}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();if(v.length<2){res.style.display='none';return}
+ load(function(){var w=v.split(/\s+/),hits=[];idx.forEach(function(s){var h=(s.t+' '+s.x).toLowerCase(),ok=w.every(function(k){return h.indexOf(k)>=0});if(ok){var sc=(s.t.toLowerCase().indexOf(v)>=0?10:0)+(s.t.toLowerCase().indexOf(w[0])>=0?5:0);hits.push([sc,s])}});
+ hits.sort(function(a,b){return b[0]-a[0]});
+ res.innerHTML=hits.length?hits.slice(0,10).map(function(h){var s=h[1],i=s.x.toLowerCase().indexOf(w[0]),sn=s.x.slice(Math.max(0,i-40),i+90);return '<a href="'+s.u+'"><b>'+esc(s.t)+'</b><small>'+esc(s.p)+' \u00b7 '+esc(sn)+'</small></a>'}).join(''):'<a><small>Nothing found for "'+esc(v)+'".</small></a>';res.style.display='block'})});
+q.addEventListener('keydown',function(e){if(e.key==='Escape'){res.style.display='none';q.blur()}});
+addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA/.test((d.activeElement||{}).tagName||'')){e.preventDefault();q.focus()}});
+})();
+</script></body></html>
